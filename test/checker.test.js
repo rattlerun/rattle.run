@@ -1,65 +1,16 @@
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { fileURLToPath } from 'node:url';
 import { cleanFacts, dockerArguments, limitsFor, readFacts, readLibraries } from '../checker/check.js';
+import { off, rule, runChecker } from './bazel.js';
 
-const INSIDE = fileURLToPath(new URL('../checker/inside.py', import.meta.url));
-
-// Stands in for Bazel: `query` prints the rules in rules.jsonl, and `build` acts on the target's name.
-const BAZEL = `#!/bin/sh
-echo "$@" >> "$STUB/calls"
-echo "$USE_BAZEL_VERSION $BAZELISK_SKIP_WRAPPER" >> "$STUB/environment"
-for last; do case "$last" in --build_event_json_file=*) events=$(echo "$last" | cut -d= -f2) ;; esac; done
-failed() { printf '{"started":{}}\\n{"action":{"exitCode":%s,"type":"%s"}}\\n' "$1" "$2" > "$events"; exit 1; }
-case " $* " in
-  *"source file"*) [ -f sources ] && cat sources ;;
-  *" query "*) [ -f rules.jsonl ] && cat rules.jsonl || exit 7 ;;
-  *" --nobuild "*) case "$last" in *unloadable*) exit 1 ;; esac ;;
-  *" shutdown "*) ;;
-  *) case "$last" in
-    *broken*) failed 1 RattleTheorem ;;
-    *no_tool*) failed 127 Genrule ;;
-    *killed*) failed 137 RattleTheorem ;;
-    *crash*) exit 37 ;;
-    *hungry*) echo "oom_kill 1" > "$STUB/memory"; failed 1 RattleTheorem ;;
-    *slow*) exec sleep 5 ;;
-  esac ;;
-esac
-`;
-
-const rule = (name, ruleClass = '_binary', attribute = []) => JSON.stringify({ type: 'RULE', rule: { name, ruleClass, attribute } });
-const off = { name: 'proved', type: 'BOOLEAN', booleanValue: false };
-
-function check(files, rattle = '') {
-  const folder = mkdtempSync(join(tmpdir(), 'inside-'));
-  try {
-    for (const name of ['src', 'out', 'bin', 'rattle']) mkdirSync(join(folder, name));
-    for (const [path, text] of Object.entries(files)) {
-      mkdirSync(dirname(join(folder, 'src', path)), { recursive: true });
-      writeFileSync(join(folder, 'src', path), text);
-    }
-    writeFileSync(join(folder, 'rattle/MODULE.bazel'), rattle);
-    writeFileSync(join(folder, 'bin/bazel'), BAZEL);
-    chmodSync(join(folder, 'bin/bazel'), 0o755);
-    writeFileSync(join(folder, 'memory'), 'oom_kill 0\n');
-    const done = spawnSync('python3', ['-I', INSIDE], {
-      encoding: 'utf8',
-      env: {
-        PATH: `${join(folder, 'bin')}:${process.env.PATH}`, STUB: folder,
-        CHECK_SOURCE: join(folder, 'src'), CHECK_OUTPUT: join(folder, 'out'), CHECK_WORK: join(folder, 'work'), CHECK_RATTLE: join(folder, 'rattle'),
-        CHECK_MEMORY_EVENTS: join(folder, 'memory'), CHECK_EVENTS: join(folder, 'events'), CHECK_PART_SECONDS: '1',
-      },
-    });
-    assert.equal(done.status, 0, done.stderr);
-    const read = (name) => { try { return readFileSync(join(folder, name), 'utf8'); } catch { return ''; } };
-    return { ...cleanFacts(JSON.parse(read('out/facts.json'))), calls: read('calls'), environment: read('environment') };
-  } finally {
-    rmSync(folder, { recursive: true, force: true });
-  }
+function check(files, rattle) {
+  const { status, stderr, wrote } = runChecker(files, { rattle });
+  assert.equal(status, 0, stderr);
+  return { ...cleanFacts(JSON.parse(wrote['out/facts.json'])), calls: wrote.calls, environment: wrote.environment };
 }
 
 const outcomes = ({ targets }) => Object.fromEntries(targets.map((it) => [it.name, it.outcome]));

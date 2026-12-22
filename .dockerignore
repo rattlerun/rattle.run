@@ -1,0 +1,4 @@
+# The image needs only these.
+*
+!checker
+!src/policy.js

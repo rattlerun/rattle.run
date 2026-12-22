@@ -31,7 +31,8 @@ export function dockerArguments(name, { source, libraries, output }, { memory, c
     '--mount', `type=bind,source=${source},target=/src,readonly`,
     '--mount', `type=bind,source=${libraries},target=/libraries,readonly`,
     '--mount', `type=bind,source=${output},target=/out`,
-    IMAGE,
+    // Without this, the image checks one project for a person. See local.js.
+    '--entrypoint', 'python3', IMAGE, '-I', '/check/inside.py',
   ];
 }
 
