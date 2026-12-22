@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="rattle.run">
+  <rect width="1024" height="1024" fill="#161A22"/>
+  <path d="M166 581h102V740h-102z" fill="#FFFFFF"/>
+  <path d="M166 284h102V563h-102z" fill="#FFFFFF"/>
+  <path d="M286 284H350.5A139.5 139.5 0 0 1 350.5 563H286V461H350.5A37.5 37.5 0 0 0 350.5 386H286z" fill="#FFFFFF"/>
+  <path d="M306 581h122.4L498 740h-122.4z" fill="#FFFFFF"/>
+  <path d="M526 581h102V740h-102z" fill="#FFFFFF"/>
+  <path d="M526 284h102V563h-102z" fill="#FFFFFF"/>
+  <path d="M646 284H710.5A139.5 139.5 0 0 1 710.5 563H646V461H710.5A37.5 37.5 0 0 0 710.5 386H646z" fill="#FFFFFF"/>
+  <path d="M666 581h122.4L858 740h-122.4z" fill="#3DDC97"/>
+</svg>
