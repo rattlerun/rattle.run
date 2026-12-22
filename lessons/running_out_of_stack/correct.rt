@@ -1,0 +1,13 @@
+/// Takes numbers away in turn: 5 - (4 - (3 - (2 - 1))).
+#[total]
+fn take_turns(n: u32) -> u32
+    ensures { result ≡ n / 2 + n % 2 }
+{
+    n / 2 + n % 2
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", take_turns(5));
+    println!("{}", take_turns(100_000_000));
+}

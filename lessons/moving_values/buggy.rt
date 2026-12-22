@@ -1,0 +1,11 @@
+#[unconfined]
+fn send(letter: String) {
+    println!("Sent: {letter}");
+}
+
+#[unconfined]
+fn main() {
+    let letter = String::from("Dear Ada");
+    send(letter);
+    println!("I kept: {letter}");
+}

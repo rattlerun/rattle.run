@@ -1,0 +1,11 @@
+/// Rounds a number down to a whole ten.
+fn round_down(n: u32) -> u32
+    ensures { result ≤ n × n < result + 10 × result % 10 ≡ 0 }
+{
+    n / 10 * 10
+}
+
+#[unconfined]
+fn main() {
+    println!("47 becomes {}", round_down(47));
+}

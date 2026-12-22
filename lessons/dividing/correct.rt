@@ -1,0 +1,12 @@
+/// How many pages to read each day.
+fn pages_a_day(pages: u32, days: u32) -> u32 {
+    if days == 0 {
+        return pages;
+    }
+    pages / days
+}
+
+#[unconfined]
+fn main() {
+    println!("Read {} a day", pages_a_day(300, 0));
+}

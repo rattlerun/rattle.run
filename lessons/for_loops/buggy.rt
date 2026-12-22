@@ -1,0 +1,17 @@
+/// Counts the scores that are 50 or more.
+fn count_passed(scores: &[u8]) -> usize
+    ensures { result ≡ specs.passed scores.now }
+{
+    let mut count = 0;
+    for &score in scores {
+        if score > 50 {
+            count += 1;
+        }
+    }
+    count
+}
+
+#[unconfined]
+fn main() {
+    println!("{} passed", count_passed(&[72, 50, 31]));
+}

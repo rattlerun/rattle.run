@@ -1,0 +1,9 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use main-given
+from std.Option use some
+
+-- The account's lock is at level 0. While you hold it, you can only take locks below that.
+abbrev pub main {𝓁} : main-given {𝓁}
+main = record { with_level-account-ghosts = record { level = some 0 } }

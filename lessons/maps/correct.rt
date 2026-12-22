@@ -1,0 +1,22 @@
+use std::collections::BTreeMap;
+
+#[unconfined]
+fn main() {
+    // A map finds a value by its key. This one keeps its keys in order.
+    let mut ages = BTreeMap::new();
+    ages.insert("Grace", 45);
+    ages.insert("Ada", 36);
+
+    // `get` gives None if the key isn't there.
+    println!("Ada: {:?}", ages.get("Ada"));
+    println!("Alan: {:?}", ages.get("Alan"));
+
+    // Adding a key again replaces its value.
+    ages.insert("Ada", 37);
+    ages.remove("Grace");
+    ages.insert("Zoe", 29);
+
+    for (name, age) in &ages {
+        println!("{name} is {age}");
+    }
+}

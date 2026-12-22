@@ -1,0 +1,24 @@
+#[unconfined]
+fn main() {
+    // `for` goes through a range. The end isn't included.
+    for i in 1..4 {
+        println!("Lap {i}");
+    }
+
+    // `while` goes on for as long as something is true.
+    let mut left = 3;
+    while left > 0 {
+        println!("{left}...");
+        left -= 1;
+    }
+
+    // `loop` goes on until you leave it with `break`.
+    let mut size: u32 = 80;
+    loop {
+        if size < 10 {
+            break;
+        }
+        size /= 2;
+    }
+    println!("Folded down to {size}");
+}

@@ -1,0 +1,12 @@
+/// Doubles a number.
+fn double(n: u8) -> u16
+    ensures { result ≡ n * 2 }
+{
+    n as u16 * 2
+}
+
+#[unconfined]
+fn main() {
+    println!("Double 2 is {}", double(2));
+    println!("Double 5 is {}", double(5));
+}

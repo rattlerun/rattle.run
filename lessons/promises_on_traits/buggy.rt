@@ -1,0 +1,37 @@
+trait Item {
+    ghost cost: { Self → ℕ };
+
+    /// The price in cents.
+    fn price(&self) -> u32
+        ensures { result ≡ cost self.now };
+}
+
+#[derive(Drop)]
+struct Apples {
+    count: u8,
+}
+
+impl Item for Apples {
+    ghost cost = { λ it. it.count * 40 };
+
+    fn price(&self) -> u32 {
+        self.count as u32 * 40
+    }
+}
+
+#[derive(Drop)]
+struct Bread;
+
+impl Item for Bread {
+    ghost cost = { λ it. 350 };
+
+    fn price(&self) -> u32 {
+        35
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("3 apples: {}", Apples { count: 3 }.price());
+    println!("Bread: {}", Bread.price());
+}

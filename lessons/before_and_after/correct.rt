@@ -1,0 +1,16 @@
+/// Swaps two numbers.
+fn swap(a: &mut u32, b: &mut u32)
+    ensures { a.new ≡ b.old × b.new ≡ a.old }
+{
+    let first = *a;
+    *a = *b;
+    *b = first;
+}
+
+#[unconfined]
+fn main() {
+    let mut left = 1;
+    let mut right = 2;
+    swap(&mut left, &mut right);
+    println!("Left {left}, right {right}");
+}

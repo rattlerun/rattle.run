@@ -1,0 +1,9 @@
+/// Adds up the points from two rounds.
+fn total(first: u8, second: u8) -> u16 {
+    first as u16 + second as u16
+}
+
+#[unconfined]
+fn main() {
+    println!("Points: {}", total(200, 100));
+}

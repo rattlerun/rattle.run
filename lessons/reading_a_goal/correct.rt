@@ -1,0 +1,12 @@
+/// How many boxes you need for some eggs.
+fn boxes(eggs: u32, size: u32) -> u32 {
+    if eggs == 0 || size == 0 {
+        return 0;
+    }
+    (eggs - 1) / size + 1
+}
+
+#[unconfined]
+fn main() {
+    println!("13 eggs: {} boxes of 6", boxes(13, 6));
+}

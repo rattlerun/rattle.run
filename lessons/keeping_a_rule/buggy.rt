@@ -1,0 +1,20 @@
+#[derive(Drop)]
+struct Bottle {
+    water: u32,
+    size: u32,
+    ghost fits: { water ≤ size },
+}
+
+impl Bottle {
+    /// Pours some water in. What doesn't fit is lost.
+    fn pour(&mut self, amount: u32) {
+        self.water = self.water.saturating_add(amount);
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut bottle = Bottle { water: 300, size: 500 };
+    bottle.pour(400);
+    println!("{} of {} ml", bottle.water, bottle.size);
+}

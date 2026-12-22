@@ -1,0 +1,9 @@
+/// The first letter of a name.
+fn initial(name: &str) -> &str {
+    &name[..1]
+}
+
+#[unconfined]
+fn main() {
+    println!("Initial: {}", initial("Émile"));
+}

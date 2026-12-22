@@ -1,0 +1,12 @@
+/// How many are left after a sale.
+fn left(stock: u32, sold: u32) -> u32
+    requires { sold ≤ stock }
+{
+    stock - sold
+}
+
+#[unconfined]
+fn main() {
+    println!("Pens: {}", left(8, 3));
+    println!("Cups: {}", left(5, 2));
+}

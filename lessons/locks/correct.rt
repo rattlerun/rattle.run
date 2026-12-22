@@ -1,0 +1,23 @@
+use std::sync::Mutex;
+use std::thread;
+
+#[unconfined]
+fn main() {
+    let guests = Mutex::new(Vec::new());
+
+    thread::scope(|s| {
+        for name in ["Ada", "Alan", "Grace"] {
+            let guests = &guests;
+            s.spawn(move || {
+                // Only one thread at a time can hold the lock.
+                let mut list = guests.lock();
+                list.push(name);
+            });
+        }
+    });
+
+    // The threads can come in any order, so sort the names.
+    let mut names = guests.into_inner();
+    names.sort();
+    println!("{:?}", names);
+}

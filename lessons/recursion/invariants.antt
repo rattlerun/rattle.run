@@ -1,0 +1,8 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ℕ
+
+-- The size has to get smaller with every call.
+abbrev pub is_even-size : ℕ → ℕ
+is_even-size n = n

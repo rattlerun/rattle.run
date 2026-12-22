@@ -1,0 +1,20 @@
+/// The area of a rectangle.
+fn area(width: u8, height: u8) -> u32 {
+    width as u32 * height as u32
+}
+
+/// Gives back two values at once.
+fn in_order(a: u32, b: u32) -> (u32, u32) {
+    if a < b {
+        return (a, b);
+    }
+    (b, a)
+}
+
+#[unconfined]
+fn main() {
+    println!("Area: {}", area(4, 5));
+
+    let (low, high) = in_order(9, 2);
+    println!("From {low} to {high}");
+}

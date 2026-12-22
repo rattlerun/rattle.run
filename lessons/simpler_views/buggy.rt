@@ -1,0 +1,34 @@
+use std::marker::Model;
+
+/// A counter that shows two digits.
+#[derive(Drop)]
+struct Counter {
+    tens: u8,
+    ones: u8,
+    ghost digits: { tens ≤ 9 × ones ≤ 9 },
+}
+
+impl Model for Counter {
+    ghost Value = { ℕ };
+    ghost Counter = { λ tens ones. tens * 10 + ones };
+}
+
+impl Counter {
+    fn add_one(&mut self)
+        requires { self.old < 99 }
+        ensures { self.new ≡ self.old + 1 }
+    {
+        if self.ones < 9 {
+            self.ones += 1;
+        } else {
+            self.ones = 0;
+        }
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut counter = Counter { tens: 1, ones: 9 };
+    counter.add_one();
+    println!("After 19 comes {}{}", counter.tens, counter.ones);
+}

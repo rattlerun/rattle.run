@@ -1,0 +1,26 @@
+use std::thread;
+
+fn highest(numbers: &[u32]) -> u32 {
+    let mut best = 0;
+    for &number in numbers {
+        if number > best {
+            best = number;
+        }
+    }
+    best
+}
+
+#[unconfined]
+fn main() {
+    let numbers = [4, 19, 7, 12, 31, 5];
+    let (left, right) = numbers.split_at(3);
+
+    // Every thread ends before `scope` does, so they can all borrow the list.
+    let (a, b) = thread::scope(|s| {
+        let first = s.spawn(|| highest(left));
+        let second = s.spawn(|| highest(right));
+        (first.join(), second.join())
+    });
+    println!("Left {a}, right {b}");
+    println!("The list is still here: {:?}", numbers);
+}

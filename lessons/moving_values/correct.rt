@@ -1,0 +1,12 @@
+#[unconfined]
+fn send(letter: String) {
+    println!("Sent: {letter}");
+}
+
+#[unconfined]
+fn main() {
+    let letter = String::from("Dear Ada");
+    let copy = letter.clone();
+    send(letter);
+    println!("I kept: {copy}");
+}

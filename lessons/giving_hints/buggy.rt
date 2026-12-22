@@ -1,0 +1,16 @@
+ghost { from native.List use get_or };
+
+/// Changes one item in a list, and no others.
+fn replace(list: &mut [u32], place: usize, value: u32)
+    requires { place < length list.old }
+    ensures { (i : ℕ) → ¬ (i ≡ place) → get_or list.new i 0 ≡ get_or list.old i 0 }
+{
+    list[place] = value;
+}
+
+#[unconfined]
+fn main() {
+    let mut list = [1, 2, 3];
+    replace(&mut list, 1, 9);
+    println!("{:?}", list);
+}

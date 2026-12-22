@@ -1,0 +1,27 @@
+use std::fs;
+use std::io;
+
+/// Saves a list, then reads it back.
+#[unconfined]
+fn save_and_read() -> io::Result<String> {
+    // `?` stops here if the file can't be written.
+    fs::write("list.txt", "Milk\nBread\n")?;
+    fs::read_to_string("list.txt")
+}
+
+#[unconfined]
+fn main() {
+    match save_and_read() {
+        Ok(text) => {
+            for line in text.lines() {
+                println!("- {line}");
+            }
+        }
+        Err(problem) => println!("It didn't work: {problem}"),
+    }
+
+    // A file may always be missing, so you have to handle that.
+    if let Err(problem) = fs::read_to_string("nothing.txt") {
+        println!("Error: {problem}");
+    }
+}

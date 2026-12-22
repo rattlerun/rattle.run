@@ -1,0 +1,19 @@
+/// Reads an age, or says what is wrong with it.
+fn read_age(text: &str) -> Result<u8, String> {
+    // `?` stops here and gives back the error, if there is one.
+    let age = text.parse::<u8>().map_err(|_| format!("{text} isn't an age"))?;
+    if age < 18 {
+        return Err(format!("{age} is too young"));
+    }
+    Ok(age)
+}
+
+#[unconfined]
+fn main() {
+    for text in ["42", "12", "old"] {
+        match read_age(text) {
+            Ok(age) => println!("Welcome, you are {age}"),
+            Err(problem) => println!("Sorry, {problem}"),
+        }
+    }
+}

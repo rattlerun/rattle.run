@@ -1,0 +1,18 @@
+/// A parcel that someone is waiting for.
+struct Parcel {
+    address: String,
+}
+
+#[unconfined]
+fn deliver(parcel: Parcel) {
+    // Taking a value apart uses it up.
+    let Parcel { address } = parcel;
+    println!("Delivered to {address}");
+}
+
+#[unconfined]
+fn main() {
+    let parcel = Parcel { address: String::from("12 Elm Street") };
+    deliver(parcel);
+    println!("Done for today");
+}

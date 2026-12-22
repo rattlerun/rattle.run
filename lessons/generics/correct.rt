@@ -1,0 +1,27 @@
+/// A value with a name. T can be any type.
+#[derive(Drop)]
+struct Labeled<T> {
+    label: String,
+    value: T,
+}
+
+/// Swaps the two sides of a pair.
+fn flip<A, B>(pair: (A, B)) -> (B, A) {
+    (pair.1, pair.0)
+}
+
+/// `Ord` means that values can be put in order, and `Copy` that they can be copied.
+fn largest<T: Ord + Copy>(a: T, b: T) -> T {
+    if a > b { a } else { b }
+}
+
+#[unconfined]
+fn main() {
+    let speed = Labeled { label: String::from("Speed"), value: 88 };
+    let color = Labeled { label: String::from("Color"), value: "red" };
+    println!("{}: {}", speed.label, speed.value);
+    println!("{}: {}", color.label, color.value);
+
+    println!("{:?}", flip((1, "one")));
+    println!("{} and {}", largest(3, 7), largest('x', 'b'));
+}

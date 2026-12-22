@@ -1,0 +1,16 @@
+use std::num::MaybeNan;
+
+/// The average of some whole numbers. With none, it isn't a number.
+fn average(sum: u32, count: u32) -> MaybeNan<f64> {
+    MaybeNan::new(sum as f64) / MaybeNan::new(count as f64)
+}
+
+#[unconfined]
+fn main() {
+    let result = average(0, 0);
+    if result.is_nan() {
+        println!("There's nothing to average");
+    } else {
+        println!("There's an average");
+    }
+}

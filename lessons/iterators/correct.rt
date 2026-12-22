@@ -1,0 +1,20 @@
+#[unconfined]
+fn main() {
+    let prices = [12, 5, 30, 8];
+
+    // `filter` keeps some items, and `collect` puts them in a new list.
+    let cheap: Vec<u32> = prices.iter().copied().filter(|it| *it < 10).collect();
+    println!("Cheap: {:?}", cheap);
+
+    // `map` changes each item.
+    let halves: Vec<u32> = prices.iter().map(|it| it / 2).collect();
+    println!("Half price: {:?}", halves);
+
+    // `enumerate` counts along.
+    for (i, price) in prices.iter().enumerate() {
+        println!("Item {i} costs {price}");
+    }
+
+    println!("Any over 20? {}", prices.iter().any(|it| *it > 20));
+    println!("Highest: {:?}", prices.iter().max());
+}

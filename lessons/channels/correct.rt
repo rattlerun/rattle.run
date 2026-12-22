@@ -1,0 +1,22 @@
+#![dialect(Rust)]
+
+use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (sender, receiver) = mpsc::channel();
+
+    let worker = thread::spawn(move || {
+        for step in ["Mix", "Bake", "Cool"] {
+            sender.send(step).unwrap();
+        }
+        // The channel closes here, when `sender` is dropped.
+    });
+
+    // This waits for each message, and ends when the channel closes.
+    for step in receiver {
+        println!("{step}");
+    }
+    worker.join().unwrap();
+    println!("Done");
+}

@@ -1,0 +1,16 @@
+/// Adds up the numbers from 1 to n.
+fn sum_to(n: u8) -> u32
+    ensures { result * 2 ≡ n * (n + 1) }
+{
+    if n == 0 {
+        return 0;
+    }
+    let before = n - 1;
+    prove! { n ≡ before + 1 };
+    n as u32 + sum_to(before)
+}
+
+#[unconfined]
+fn main() {
+    println!("From 1 to 4: {}", sum_to(4));
+}

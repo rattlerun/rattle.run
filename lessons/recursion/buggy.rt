@@ -1,0 +1,15 @@
+/// Says whether a number is even, by calling itself.
+#[total]
+fn is_even(n: u32) -> bool {
+    if n == 0 {
+        true
+    } else {
+        is_even(n - 2)
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("Is 10 even? {}", is_even(10));
+    println!("Is 7 even? {}", is_even(7));
+}

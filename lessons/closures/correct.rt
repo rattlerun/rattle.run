@@ -1,0 +1,28 @@
+use std::marker::Unconditional;
+
+/// Runs a function twice. `Unconditional` means that it works for every number.
+fn twice<F: Fn(u32) -> u32 + Unconditional>(change: &F, start: u32) -> u32 {
+    change(change(start))
+}
+
+#[unconfined]
+fn main() {
+    // A closure is a small function without a name.
+    let halve = |n: u32| n / 2;
+    println!("{}", halve(10));
+
+    // It can use the variables around it.
+    let limit = 60;
+    let cap = |n: u32| if n > limit { limit } else { n };
+    println!("{} and {}", cap(25), cap(99));
+
+    // You can pass it to a function.
+    println!("{}", twice(&halve, 100));
+
+    // With `mut`, it can also change them.
+    let mut seen = Vec::new();
+    let mut note = |word: &'static str| seen.push(word);
+    note("one");
+    note("two");
+    println!("{:?}", seen);
+}

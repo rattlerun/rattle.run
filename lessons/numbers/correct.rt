@@ -1,0 +1,18 @@
+#[unconfined]
+fn main() {
+    // A u8 goes from 0 to 255, and a u64 goes much higher.
+    let small: u8 = 200;
+    let big: u64 = 5_000_000_000;
+    println!("{small} and {big}");
+
+    // An i32 can be below 0.
+    let morning: i32 = -12;
+    println!("{} degrees", morning + 5);
+
+    // Dividing whole numbers drops the rest. `%` gives you the rest.
+    println!("{} boxes, {} left over", 17 / 5, 17 % 5);
+
+    // An f64 can have decimals.
+    let price: f64 = 2.5;
+    println!("{}", price * 3.0);
+}

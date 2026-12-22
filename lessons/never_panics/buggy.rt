@@ -1,0 +1,11 @@
+/// The first score, or 0 if there are none.
+#[never_panics]
+fn first(scores: &[u32]) -> u32 {
+    *scores.first().unwrap()
+}
+
+#[unconfined]
+fn main() {
+    println!("First: {}", first(&[8, 5]));
+    println!("First: {}", first(&[]));
+}

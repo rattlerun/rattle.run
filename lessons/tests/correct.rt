@@ -1,0 +1,19 @@
+/// Rounds a price in cents up to whole dollars.
+pub fn round_up(cents: u16) -> u32 {
+    (cents as u32 + 99) / 100 * 100
+}
+
+#[cfg(test)]
+mod tests {
+    use super::round_up;
+
+    #[test]
+    fn rounds_up() {
+        assert!(round_up(250) == 300);
+    }
+
+    #[test]
+    fn keeps_whole_dollars() {
+        assert!(round_up(300) == 300);
+    }
+}

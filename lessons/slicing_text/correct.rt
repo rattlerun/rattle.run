@@ -1,0 +1,9 @@
+/// The first letter of a name.
+fn initial(name: &str) -> char {
+    name.chars().next().unwrap_or('?')
+}
+
+#[unconfined]
+fn main() {
+    println!("Initial: {}", initial("Émile"));
+}

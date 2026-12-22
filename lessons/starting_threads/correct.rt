@@ -1,0 +1,16 @@
+use std::thread;
+
+fn count_vowels(text: &str) -> usize {
+    text.chars().filter(|it| "aeiou".contains(*it)).count()
+}
+
+#[unconfined]
+fn main() {
+    // `spawn` starts a thread, and goes on without waiting for it.
+    let worker = thread::spawn(|| count_vowels("a very long book"));
+    println!("Counting...");
+
+    // `join` waits for the thread and takes its result.
+    let vowels = worker.join();
+    println!("{vowels} vowels");
+}

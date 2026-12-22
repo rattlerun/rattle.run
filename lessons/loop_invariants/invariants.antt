@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use multiply-given
+from Prim.Native.Nat use ◌*◌, ◌≤◌
+from std.Path use ◌≡◌
+
+-- True before the first turn, and after every turn.
+abbrev pub multiply {𝓁} : multiply-given {𝓁, _}
+multiply = record {
+  loop-turns = λ now. (now.total ≡ now.a * now.turns) × (now.turns ≤ now.b);
+}

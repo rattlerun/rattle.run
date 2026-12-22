@@ -1,0 +1,18 @@
+#[unconfined]
+fn main() {
+    // An array always has the same length.
+    let days = ["Mon", "Tue", "Wed"];
+    println!("{} days, from {}", days.len(), days[0]);
+
+    // A Vec can grow and shrink.
+    let mut scores = vec![7, 9];
+    scores.push(10);
+    println!("{:?}", scores);
+
+    for score in &scores {
+        println!("Score: {score}");
+    }
+
+    let last = scores.pop();
+    println!("Removed {:?}, {} left", last, scores.len());
+}

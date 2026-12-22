@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use contains-given
+from Prim.Native.Nat use ◌-◌, ◌≤◌
+from native.List use length
+
+-- The number of items left to look at. It has to get smaller on every turn.
+abbrev pub contains {𝓁} : contains-given {𝓁, _}
+contains = record {
+  loop-i = λ now. now.i ≤ length now.list.now;
+  loop-i-measure = λ now. length now.list - now.i;
+}

@@ -1,0 +1,11 @@
+#![dialect(Rust)]
+
+/// The longest word in a text.
+fn longest(text: &str) -> &str {
+    text.split_whitespace().max_by_key(|it| it.len()).unwrap_or("")
+}
+
+fn main() {
+    println!("Longest: {}", longest("the quick brown snake"));
+    println!("Longest: {:?}", longest(""));
+}

@@ -1,0 +1,17 @@
+/// Multiplies by adding again and again.
+fn multiply(a: u8, b: u8) -> u32
+    ensures { result ≡ a * b }
+{
+    let mut total: u32 = 0;
+    let mut turns: u8 = 0;
+    while turns < b {
+        total += a as u32;
+        turns += 1;
+    }
+    total
+}
+
+#[unconfined]
+fn main() {
+    println!("6 times 7 is {}", multiply(6, 7));
+}

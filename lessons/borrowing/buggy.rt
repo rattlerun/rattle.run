@@ -1,0 +1,16 @@
+fn count(word: &str) -> usize {
+    word.chars().count()
+}
+
+fn shout(word: &mut String) {
+    word.push('!');
+}
+
+#[unconfined]
+fn main() {
+    let mut word = String::from("Rattle");
+
+    let reader = &word;
+    shout(&mut word);
+    println!("{reader} has {} letters", count(reader));
+}

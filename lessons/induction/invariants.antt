@@ -1,0 +1,14 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use count_passed-given
+from Rattle.CRATE.specs use passed
+from Prim.Native.Nat use ◌+◌, ◌≤◌
+from native.List use length
+from std.Path use ◌≡◌
+
+-- `score-iterator` is the list of scores that are left.
+abbrev pub count_passed {𝓁} : count_passed-given {𝓁, _}
+count_passed = record {
+  loop-score = λ now. (now.count + passed now.score-iterator ≡ passed now.scores.now) × (now.count + length now.score-iterator ≤ length now.scores.now);
+}

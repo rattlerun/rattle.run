@@ -1,0 +1,18 @@
+/// Says whether a number is in a list.
+#[total]
+fn contains(list: &[u32], wanted: u32) -> bool {
+    let mut i = 0;
+    while i < list.len() {
+        if list[i] == wanted {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+#[unconfined]
+fn main() {
+    println!("Has a 4: {}", contains(&[4, 5, 6], 4));
+    println!("Has a 6: {}", contains(&[4, 5, 6], 6));
+}

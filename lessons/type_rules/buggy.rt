@@ -1,0 +1,15 @@
+#[derive(Drop)]
+struct Percent {
+    value: u8,
+    ghost at_most_100: { value ≤ 100 },
+}
+
+fn percent(value: u8) -> Percent {
+    Percent { value }
+}
+
+#[unconfined]
+fn main() {
+    println!("Battery: {}%", percent(80).value);
+    println!("Battery: {}%", percent(130).value);
+}

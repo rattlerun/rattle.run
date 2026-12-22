@@ -1,0 +1,21 @@
+/// How many pages are left in a book.
+fn pages_left(pages: u32, read: u32) -> u32
+    requires { read ≤ pages }
+{
+    pages - read
+}
+
+#[unconfined]
+fn report(pages: u32, read: u32) {
+    if read <= pages {
+        println!("{} pages left", pages_left(pages, read));
+    } else {
+        println!("That's more than the whole book");
+    }
+}
+
+#[unconfined]
+fn main() {
+    report(300, 120);
+    report(300, 310);
+}

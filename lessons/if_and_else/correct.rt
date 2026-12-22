@@ -1,0 +1,20 @@
+/// The price of a ticket, by age.
+fn price(age: u8) -> u32 {
+    if age < 5 {
+        0
+    } else if age < 18 {
+        8
+    } else {
+        15
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("Child: {}", price(9));
+    println!("Adult: {}", price(30));
+
+    // An `if` has a value, so you can store it.
+    let sign = if price(3) == 0 { "Free" } else { "Paid" };
+    println!("Baby: {sign}");
+}

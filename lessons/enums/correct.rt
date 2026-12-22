@@ -1,0 +1,28 @@
+#[derive(Drop)]
+enum Message {
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+}
+
+fn describe(message: &Message) -> String {
+    match message {
+        Message::Quit => String::from("Quit"),
+        Message::Move { x: 0, y: 0 } => String::from("Stay"),
+        Message::Move { x, y } => format!("Move by {x}, {y}"),
+        Message::Write(text) => format!("Write {text}"),
+    }
+}
+
+#[unconfined]
+fn main() {
+    let messages = [
+        Message::Move { x: 3, y: -1 },
+        Message::Move { x: 0, y: 0 },
+        Message::Write(String::from("hello")),
+        Message::Quit,
+    ];
+    for message in &messages {
+        println!("{}", describe(message));
+    }
+}

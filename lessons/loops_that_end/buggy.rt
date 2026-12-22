@@ -1,0 +1,16 @@
+/// Counts how often you can halve a number before it's 0.
+#[total]
+fn halvings(n: u32) -> u32 {
+    let mut left = n;
+    let mut count = 0;
+    while left > 0 {
+        left -= left / 2;
+        count += 1;
+    }
+    count
+}
+
+#[unconfined]
+fn main() {
+    println!("100 can be halved {} times", halvings(100));
+}

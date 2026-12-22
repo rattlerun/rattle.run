@@ -1,0 +1,23 @@
+#[derive(Drop)]
+struct Book {
+    title: String,
+    pages: u32,
+    finished: bool,
+}
+
+#[unconfined]
+fn main() {
+    let mut book = Book {
+        title: String::from("Emma"),
+        pages: 474,
+        finished: false,
+    };
+    println!("{} has {} pages", book.title, book.pages);
+
+    book.finished = true;
+    println!("Finished: {}", book.finished);
+
+    // Take only the fields that you want.
+    let Book { title, .. } = &book;
+    println!("Next, something like {title}");
+}

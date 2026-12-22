@@ -1,0 +1,17 @@
+/// Runs a function on 255. The caller proves that it can take that.
+fn try_out<F: Fn(u8) -> u8>(change: &F) -> u8
+    requires { F-Fn.pre change.now 255 }
+    ensures { F-Fn.post change.now 255 result }
+{
+    change(255)
+}
+
+#[unconfined]
+fn main() {
+    let next = |n: u8| -> u8
+        requires { n < 255 }
+        ensures { result ≡ n + 1 }
+    { n + 1 };
+
+    println!("{}", try_out(&next));
+}

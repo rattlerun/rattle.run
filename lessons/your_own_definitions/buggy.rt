@@ -1,0 +1,16 @@
+/// What you owe for bringing a book back after some days.
+fn late_fee(days: u16) -> u32
+    ensures { result ≡ specs.fee days }
+{
+    if days > 14 {
+        days as u32 * 2
+    } else {
+        0
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("After 10 days: {}", late_fee(10));
+    println!("After 20 days: {}", late_fee(20));
+}

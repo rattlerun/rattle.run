@@ -1,0 +1,10 @@
+/// The price of a seat, by row.
+fn price(row: usize) -> u32 {
+    let prices = [40, 30, 20];
+    prices[row]
+}
+
+#[unconfined]
+fn main() {
+    println!("Row 3 costs {}", price(3));
+}

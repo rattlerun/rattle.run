@@ -1,0 +1,19 @@
+#[unconfined]
+fn main() {
+    let a: u8 = 200;
+    let b: u8 = 100;
+
+    // `checked_add` gives None if the sum doesn't fit.
+    match a.checked_add(b) {
+        Some(sum) => println!("Sum: {sum}"),
+        None => println!("Too big for a u8"),
+    }
+
+    // These always give a number.
+    println!("Stops at the end: {}", a.saturating_add(b));
+    println!("Starts again: {}", a.wrapping_add(b));
+
+    // `get` gives None if there is no such item.
+    let list = [1, 2, 3];
+    println!("{:?} and {:?}", list.get(0), list.get(9));
+}

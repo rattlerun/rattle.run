@@ -1,0 +1,5 @@
+from Prim.Native.Nat use ℕ, ◌-◌, ◌*◌
+
+-- 2 for each day after the first 14. In math, 10 - 14 is 0.
+abbrev pub fee : ℕ → ℕ
+fee days = (days - 14) * 2

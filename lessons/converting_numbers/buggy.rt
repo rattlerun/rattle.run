@@ -1,0 +1,9 @@
+/// Stores a distance in one byte.
+fn to_byte(meters: u32) -> u8 {
+    meters as u8
+}
+
+#[unconfined]
+fn main() {
+    println!("Stored: {}", to_byte(300));
+}

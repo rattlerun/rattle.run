@@ -1,0 +1,2 @@
+-- Says that a lock's level is low enough to take it now.
+pub from Rattle.std.specs use MayLock

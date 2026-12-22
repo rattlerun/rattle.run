@@ -1,0 +1,44 @@
+trait Animal {
+    fn name(&self) -> String;
+
+    // A type can use this one as it is, or write its own.
+    fn greet(&self) -> String {
+        format!("{} says nothing", self.name())
+    }
+}
+
+#[derive(Drop)]
+struct Dog;
+
+#[derive(Drop)]
+struct Fish {
+    color: String,
+}
+
+impl Animal for Dog {
+    fn name(&self) -> String {
+        String::from("The dog")
+    }
+
+    fn greet(&self) -> String {
+        String::from("Woof!")
+    }
+}
+
+impl Animal for Fish {
+    fn name(&self) -> String {
+        format!("The {} fish", self.color)
+    }
+}
+
+#[unconfined]
+fn main() {
+    let dog = Dog;
+    let fish = Fish { color: String::from("blue") };
+
+    // `dyn` lets one list hold different types.
+    let animals: [&dyn Animal; 2] = [&dog, &fish];
+    for animal in animals {
+        println!("{}", animal.greet());
+    }
+}

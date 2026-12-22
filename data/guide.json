@@ -1,0 +1,1737 @@
+{
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "recordedAt": "2026-12-22",
+  "examples": {
+    "always_finishes": {
+      "extras": {
+        "invariants": "from RattleGenerated.Prelude use ThisTarget\nmod invariants ⦃this_target : ThisTarget⦄ where\n\nfrom Rattle.always_finishes.crate.given use contains-given\nfrom Prim.Native.Nat use ◌-◌, ◌≤◌\nfrom native.List use length\n\n-- The number of items left to look at. It has to get smaller on every turn.\nabbrev pub contains {𝓁} : contains-given {𝓁, _}\ncontains = record {\n  loop-i = λ now. now.i ≤ length now.list.now;\n  loop-i-measure = λ now. length now.list - now.i;\n}\n"
+      },
+      "correct": {
+        "source": "/// Says whether a number is in a list.\n#[total]\nfn contains(list: &[u32], wanted: u32) -> bool {\n    let mut i = 0;\n    while i < list.len() {\n        if list[i] == wanted {\n            return true;\n        }\n        i += 1;\n    }\n    false\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Has a 4: {}\", contains(&[4, 5, 6], 4));\n    println!(\"Has a 6: {}\", contains(&[4, 5, 6], 6));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 8.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Has a 4: true\nHas a 6: true"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Has a 4: true\nHas a 6: true"
+        }
+      },
+      "buggy": {
+        "source": "/// Says whether a number is in a list.\n#[total]\nfn contains(list: &[u32], wanted: u32) -> bool {\n    let mut i = 0;\n    while i < list.len() {\n        if list[i] == wanted {\n            return true;\n        }\n    }\n    false\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Has a 4: {}\", contains(&[4, 5, 6], 4));\n    println!(\"Has a 6: {}\", contains(&[4, 5, 6], 6));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.4,
+          "messages": "error: `contains` has goals that its tactic doesn't prove\n --> always_finishes_buggy_on/src/main.rt:3:1\n  |\n3 | fn contains(list: &[u32], wanted: u32) -> bool {\n  | ^\n    given loop-i : contains-loop-i → Type κ\n    given loop-i-measure : contains-loop-i-measure → ℕ\n      -- contains-loop-i is { this-call : ThisCall; args : { list : slice-RefSlice-Value ℕ; wanted : ℕ; }; list : slice-RefSlice-Value ℕ; wanted : ℕ; i : ℕ; target : Target; }\n      -- contains-loop-i-measure is { args : { list : List ℕ; wanted : ℕ; }; list : List ℕ; wanted : ℕ; i : ℕ; }\n      this-call : ThisCall\n      args : { list : slice-RefSlice-Value ℕ; wanted : ℕ; }\n      target : Target\n      target-width : address_space target ≡ 2 ^ usize_bits\n      ranges : { list-length : (2 * (length args.list.now)) < (address_space target); list-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.list.now; wanted : args.wanted < (2 ^ 32); }\n      loop-i : { invariant : contains.loop-i { this-call = this-call; args = args; list = args.list; wanted = args.wanted; i = 0; target = target; }; }\n      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.list, result = len.result; }; range : len.result < (address_space target); }\n      loop-i-test : { is : 0 < len.result; }\n      element-list : { value : ℕ; is : get_elem? args.list.now 0 ≡ Some element-list.value; }\n      ranges-list : { value : element-list.value < (2 ^ 32); }\n      if-list-wanted : { is : ¬ (element-list.value ≡ args.wanted); }\n    goal loop-i-smaller, line 5 : (contains.loop-i-measure { args = { list = args.list.now; wanted = args.wanted; }; list = args.list.now; wanted = args.wanted; i = 0; }) < (contains.loop-i-measure { args = { list = args.list.now; wanted = args.wanted; }; list = args.list.now; wanted = args.wanted; i = 0; })\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.always_finishes_buggy_on.crate.needs use contains-loop-i-smaller-goal\n      pub contains-loop-i-smaller {𝓁} : contains-loop-i-smaller-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      contains-loop-i-smaller known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "timeout",
+          "printed": ""
+        }
+      }
+    },
+    "avoiding_deadlocks": {
+      "extras": {
+        "specs": "-- Says that a lock's level is low enough to take it now.\npub from Rattle.std.specs use MayLock\n",
+        "invariants": "from RattleGenerated.Prelude use ThisTarget\nmod invariants ⦃this_target : ThisTarget⦄ where\n\nfrom Rattle.avoiding_deadlocks.crate.given use main-given\nfrom std.Option use some\n\n-- The account's lock is at level 0. While you hold it, you can only take locks below that.\nabbrev pub main {𝓁} : main-given {𝓁}\nmain = record { with_level-account-ghosts = record { level = some 0 } }\n"
+      },
+      "correct": {
+        "source": "use std::sync::{Leveled, Mutex};\n\nfn balance(account: &Mutex<u32, Leveled>) -> u32\n    total_if { specs.MayLock account.now this-call.lock_limit }\n{\n    let guard = account.lock();\n    let amount = *guard;\n    guard.unlock();\n    amount\n}\n\n/// Adds money, and gives back the new balance.\nfn deposit(account: &Mutex<u32, Leveled>, amount: u32) -> u32\n    total_if { specs.MayLock account.now this-call.lock_limit }\n{\n    let mut guard = account.lock();\n    *guard = guard.saturating_add(amount);\n    guard.unlock();\n    balance(account)\n}\n\n#[unconfined]\nfn main() {\n    let account = Mutex::with_level(100);\n    println!(\"Balance: {}\", deposit(&account, 50));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 8.3,
+          "messages": "",
+          "ending": "0",
+          "printed": "Balance: 150"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Balance: 150"
+        }
+      },
+      "buggy": {
+        "source": "use std::sync::{Leveled, Mutex};\n\nfn balance(account: &Mutex<u32, Leveled>) -> u32\n    total_if { specs.MayLock account.now this-call.lock_limit }\n{\n    let guard = account.lock();\n    let amount = *guard;\n    guard.unlock();\n    amount\n}\n\n/// Adds money, and gives back the new balance.\nfn deposit(account: &Mutex<u32, Leveled>, amount: u32) -> u32\n    total_if { specs.MayLock account.now this-call.lock_limit }\n{\n    let mut guard = account.lock();\n    *guard = guard.saturating_add(amount);\n    let now = balance(account);\n    guard.unlock();\n    now\n}\n\n#[unconfined]\nfn main() {\n    let account = Mutex::with_level(100);\n    println!(\"Balance: {}\", deposit(&account, 50));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.6,
+          "messages": "error: `deposit` has goals that its tactic doesn't prove\n  --> avoiding_deadlocks_buggy_on/src/main.rt:13:1\n   |\n13 | fn deposit(account: &Mutex<u32, Leveled>, amount: u32) -> u32\n   | ^\n      this-call : ThisCall\n      args : { account : RefValue (sync-mutex-Mutex-Value ℕ sync-mutex-Leveled-Value); amount : ℕ; }\n      ranges : { amount : args.amount < (2 ^ 32); }\n      lock-guard : { result : sync-mutex-MutexGuard-Value ℕ; lock_limit : ℕ; ensures : { value : sync-mutex-impl-Mutex-T-Leveled-lock-ensures-as-written ℕ { } (with_lock_limit this-call lock-guard.lock_limit) args.account lock-guard.result; }; }\n      deref-guard : { result : RefValue ℕ; ensures : { value : ⟦deref_gives self.now result.now⟧ where self = { now = lock-guard.result; }, result = deref-guard.result; }; range : deref-guard.result.now < (2 ^ 32); }\n      saturating_add-guard : { result : ℕ; ensures : ⟦value : $at usize_bits λ bits. result ≡ min (self + other) (2 ^ bits - 1); bounds : self ≤ result × other ≤ result × result ≤ self + other⟧ where self = deref-guard.result.now, other = args.amount, result = saturating_add-guard.result; range : saturating_add-guard.result < (2 ^ 32); }\n      borrow-deref_mut : { new : sync-mutex-MutexGuard-Value ℕ; }\n      deref_mut-guard : { result : MutValue ℕ; ensures : ⟦value : deref_mut_gives self.old result.old; writes_back self.old result.new self.new⟧ where self = { old = lock-guard.result; new = borrow-deref_mut.new; }, result = deref_mut-guard.result; range : deref_mut-guard.result.old < (2 ^ 32); }\n      end-value : deref_mut-guard.result.new ≡ saturating_add-guard.result\n    goal balance-now-ends, line 18 : ((⟦specs.MayLock account.now this-call.lock_limit⟧ where account = args.account) ⊎ (IsOwing ((sync-mutex-impl-Mutex-T-Leveled-lock-debt ℕ lock-guard.result) ∷ []))) → (⟦specs.MayLock account.now this-call.lock_limit⟧ where this-call = while_holding this-call ((sync-mutex-impl-Mutex-T-Leveled-lock-debt ℕ lock-guard.result) ∷ []), account = args.account)\n      -- to rule out deadlock, a thread takes locks in order of falling level\n      -- so this call may take only locks with a level below that of any lock that is still held: `lock-guard`\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for\n      -- `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.suc x'') (RattleChecker.Proofs.Locking.Guards.while_holding {𝓁} known.this-call (RattleTyping.Proofs.Citations.cons {𝓁, 0} (Rattle.std.contracts.sync-mutex-impl-Mutex-T-Leveled-lock-debt {𝓁} Prim.Native.Nat.ℕ known.lock-guard.result) (RattleTyping.Proofs.Citations.empty_list {𝓁, 0} {A = RattleDescriptions.Locking.Debt}))).lock_limit`\n      -- at `(RattleChecker.Proofs.Locking.Guards.while_holding {𝓁} known.this-call (RattleTyping.Proofs.Citations.cons {𝓁, 0} (Rattle.std.contracts.sync-mutex-impl-Mutex-T-Leveled-lock-debt {𝓁} Prim.Native.Nat.ℕ known.lock-guard.result) (RattleTyping.Proofs.Citations.empty_list {𝓁, 0} {A = RattleD…`\n      -- = `1`, `known.lock-guard.result.debt.is_owed` = `std.Bool.true`, `known.this-call.lock_limit` = `2`, `x''` = `0`, `known.lock-guard.result.debt.level` = `0`, `known.args.account.now` = `std.Option.some 0`, `RattleLanguage.Options.is_some known.args.account.now` = `std.Bool.true`, `known.deref_mut-guard.result.new` = `0`, `known.saturating_add-guard.result` = `0`, `known.deref-guard.result.now`\n      -- = `0`, `known.deref_mut-guard.result.old` = `0`, `known.args.amount` = `0`, and 3 more terms\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.avoiding_deadlocks_buggy_on.crate.needs use deposit-balance-now-ends-goal\n      pub deposit-balance-now-ends {𝓁} : deposit-balance-now-ends-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      deposit-balance-now-ends known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "timeout",
+          "printed": ""
+        }
+      }
+    },
+    "before_and_after": {
+      "extras": {},
+      "correct": {
+        "source": "/// Swaps two numbers.\nfn swap(a: &mut u32, b: &mut u32)\n    ensures { a.new ≡ b.old × b.new ≡ a.old }\n{\n    let first = *a;\n    *a = *b;\n    *b = first;\n}\n\n#[unconfined]\nfn main() {\n    let mut left = 1;\n    let mut right = 2;\n    swap(&mut left, &mut right);\n    println!(\"Left {left}, right {right}\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 8.7,
+          "messages": "",
+          "ending": "0",
+          "printed": "Left 2, right 1"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Left 2, right 1"
+        }
+      },
+      "buggy": {
+        "source": "/// Swaps two numbers.\nfn swap(a: &mut u32, b: &mut u32)\n    ensures { a.new ≡ b.old × b.new ≡ a.old }\n{\n    *a = *b;\n    *b = *a;\n}\n\n#[unconfined]\nfn main() {\n    let mut left = 1;\n    let mut right = 2;\n    swap(&mut left, &mut right);\n    println!(\"Left {left}, right {right}\");\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.2,
+          "messages": "error: `swap` has goals that its tactic doesn't prove\n --> before_and_after_buggy_on/src/main.rt:2:1\n  |\n2 | fn swap(a: &mut u32, b: &mut u32)\n  | ^\n      this-call : ThisCall\n      args : { a : MutValue ℕ; b : MutValue ℕ; }\n      ranges : { a : args.a.old < (2 ^ 32); b : args.b.old < (2 ^ 32); }\n      end-b : args.b.new ≡ args.b.old\n      end-a : args.a.new ≡ args.b.old\n    goal returns, line 6 : ⟦a.new ≡ b.old × b.new ≡ a.old⟧ where a = args.a, b = args.b\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.args.b.new known.args.a.old`, at `known.args.b.new` = `1`, `known.args.a.old` = `0`, `known.args.a.new` = `1`, `known.args.b.old` = `1`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.before_and_after_buggy_on.crate.needs use swap-returns-goal\n      pub swap-returns {𝓁} : swap-returns-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      swap-returns known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Left 2, right 2"
+        }
+      }
+    },
+    "borrowing": {
+      "extras": {},
+      "correct": {
+        "source": "fn count(word: &str) -> usize {\n    word.chars().count()\n}\n\nfn shout(word: &mut String) {\n    word.push('!');\n}\n\n#[unconfined]\nfn main() {\n    let mut word = String::from(\"Rattle\");\n\n    // `&` lends it for reading.\n    println!(\"{} letters\", count(&word));\n\n    // `&mut` lends it for changing.\n    shout(&mut word);\n    println!(\"{word}\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 8.2,
+          "messages": "",
+          "ending": "0",
+          "printed": "6 letters\nRattle!"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "6 letters\nRattle!"
+        }
+      },
+      "buggy": {
+        "source": "fn count(word: &str) -> usize {\n    word.chars().count()\n}\n\nfn shout(word: &mut String) {\n    word.push('!');\n}\n\n#[unconfined]\nfn main() {\n    let mut word = String::from(\"Rattle\");\n\n    let reader = &word;\n    shout(&mut word);\n    println!(\"{reader} has {} letters\", count(reader));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 0.5,
+          "messages": "error: this is mutably borrowed while it is already borrowed\n  --> borrowing_buggy_on/src/main.rt:14:11\n   |\n14 |     shout(&mut word);\n   |           ^^^^^^^^^\nnote: the borrow is at borrowing_buggy_on/src/main.rt:13:18\n   |\n13 |     let reader = &word;\n   |                  ^^^^^\nfound 1 error"
+        },
+        "off": {
+          "built": false,
+          "seconds": 0.4,
+          "messages": "error: this is mutably borrowed while it is already borrowed\n  --> borrowing_buggy_off/src/main.rt:14:11\n   |\n14 |     shout(&mut word);\n   |           ^^^^^^^^^\nnote: the borrow is at borrowing_buggy_off/src/main.rt:13:18\n   |\n13 |     let reader = &word;\n   |                  ^^^^^\nfound 1 error"
+        }
+      }
+    },
+    "channels": {
+      "extras": {},
+      "correct": {
+        "source": "#![dialect(Rust)]\n\nuse std::sync::mpsc;\nuse std::thread;\n\nfn main() {\n    let (sender, receiver) = mpsc::channel();\n\n    let worker = thread::spawn(move || {\n        for step in [\"Mix\", \"Bake\", \"Cool\"] {\n            sender.send(step).unwrap();\n        }\n        // The channel closes here, when `sender` is dropped.\n    });\n\n    // This waits for each message, and ends when the channel closes.\n    for step in receiver {\n        println!(\"{step}\");\n    }\n    worker.join().unwrap();\n    println!(\"Done\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 6.1,
+          "messages": "",
+          "ending": "0",
+          "printed": "Mix\nBake\nCool\nDone"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Mix\nBake\nCool\nDone"
+        }
+      }
+    },
+    "checking_as_you_run": {
+      "extras": {},
+      "correct": {
+        "source": "#[unconfined]\nfn main() {\n    let a: u8 = 200;\n    let b: u8 = 100;\n\n    // `checked_add` gives None if the sum doesn't fit.\n    match a.checked_add(b) {\n        Some(sum) => println!(\"Sum: {sum}\"),\n        None => println!(\"Too big for a u8\"),\n    }\n\n    // These always give a number.\n    println!(\"Stops at the end: {}\", a.saturating_add(b));\n    println!(\"Starts again: {}\", a.wrapping_add(b));\n\n    // `get` gives None if there is no such item.\n    let list = [1, 2, 3];\n    println!(\"{:?} and {:?}\", list.get(0), list.get(9));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "Too big for a u8\nStops at the end: 255\nStarts again: 44\nSome(1) and None"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Too big for a u8\nStops at the end: 255\nStarts again: 44\nSome(1) and None"
+        }
+      }
+    },
+    "closures": {
+      "extras": {},
+      "correct": {
+        "source": "use std::marker::Unconditional;\n\n/// Runs a function twice. `Unconditional` means that it works for every number.\nfn twice<F: Fn(u32) -> u32 + Unconditional>(change: &F, start: u32) -> u32 {\n    change(change(start))\n}\n\n#[unconfined]\nfn main() {\n    // A closure is a small function without a name.\n    let halve = |n: u32| n / 2;\n    println!(\"{}\", halve(10));\n\n    // It can use the variables around it.\n    let limit = 60;\n    let cap = |n: u32| if n > limit { limit } else { n };\n    println!(\"{} and {}\", cap(25), cap(99));\n\n    // You can pass it to a function.\n    println!(\"{}\", twice(&halve, 100));\n\n    // With `mut`, it can also change them.\n    let mut seen = Vec::new();\n    let mut note = |word: &'static str| seen.push(word);\n    note(\"one\");\n    note(\"two\");\n    println!(\"{:?}\", seen);\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 6.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "5\n25 and 60\n25\n[\"one\", \"two\"]"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "5\n25 and 60\n25\n[\"one\", \"two\"]"
+        }
+      }
+    },
+    "converting_numbers": {
+      "extras": {},
+      "correct": {
+        "source": "/// Stores a distance in one byte.\nfn to_byte(meters: u32) -> u8 {\n    if meters > 255 {\n        return 255;\n    }\n    meters as u8\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Stored: {}\", to_byte(300));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.8,
+          "messages": "",
+          "ending": "0",
+          "printed": "Stored: 255"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Stored: 255"
+        }
+      },
+      "buggy": {
+        "source": "/// Stores a distance in one byte.\nfn to_byte(meters: u32) -> u8 {\n    meters as u8\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Stored: {}\", to_byte(300));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.6,
+          "messages": "error: `to_byte` has goals that its tactic doesn't prove\n --> converting_numbers_buggy_on/src/main.rt:2:1\n  |\n2 | fn to_byte(meters: u32) -> u8 {\n  | ^\n      this-call : ThisCall\n      args : { meters : ℕ; }\n      ranges : { meters : args.meters < (2 ^ 32); }\n    goal cast-result, line 3 : args.meters < (2 ^ 8)\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ known.args.meters (Prim.Native.Nat.◌^◌ 2 8)`, at `known.args.meters` = `256`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.converting_numbers_buggy_on.crate.needs use to_byte-cast-result-goal\n      pub to_byte-cast-result {𝓁} : to_byte-cast-result-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      to_byte-cast-result known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Stored: 44"
+        }
+      }
+    },
+    "dividing": {
+      "extras": {},
+      "correct": {
+        "source": "/// How many pages to read each day.\nfn pages_a_day(pages: u32, days: u32) -> u32 {\n    if days == 0 {\n        return pages;\n    }\n    pages / days\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Read {} a day\", pages_a_day(300, 0));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.2,
+          "messages": "",
+          "ending": "0",
+          "printed": "Read 300 a day"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Read 300 a day"
+        }
+      },
+      "buggy": {
+        "source": "/// How many pages to read each day.\nfn pages_a_day(pages: u32, days: u32) -> u32 {\n    pages / days\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Read {} a day\", pages_a_day(300, 0));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.2,
+          "messages": "error: `pages_a_day` has goals that its tactic doesn't prove\n --> dividing_buggy_on/src/main.rt:2:1\n  |\n2 | fn pages_a_day(pages: u32, days: u32) -> u32 {\n  | ^\n      this-call : ThisCall\n      args : { pages : ℕ; days : ℕ; }\n      ranges : { pages : args.pages < (2 ^ 32); days : args.days < (2 ^ 32); }\n    goal nonzero_div-result, line 3 : 0 < args.days\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ 0 known.args.days`, at `known.args.days` = `0`, `known.args.pages` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.dividing_buggy_on.crate.needs use pages_a_day-nonzero_div-result-goal\n      pub pages_a_day-nonzero_div-result {𝓁} : pages_a_day-nonzero_div-result-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      pages_a_day-nonzero_div-result known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "SIGFPE",
+          "printed": ""
+        }
+      }
+    },
+    "enums": {
+      "extras": {},
+      "correct": {
+        "source": "#[derive(Drop)]\nenum Message {\n    Quit,\n    Move { x: i32, y: i32 },\n    Write(String),\n}\n\nfn describe(message: &Message) -> String {\n    match message {\n        Message::Quit => String::from(\"Quit\"),\n        Message::Move { x: 0, y: 0 } => String::from(\"Stay\"),\n        Message::Move { x, y } => format!(\"Move by {x}, {y}\"),\n        Message::Write(text) => format!(\"Write {text}\"),\n    }\n}\n\n#[unconfined]\nfn main() {\n    let messages = [\n        Message::Move { x: 3, y: -1 },\n        Message::Move { x: 0, y: 0 },\n        Message::Write(String::from(\"hello\")),\n        Message::Quit,\n    ];\n    for message in &messages {\n        println!(\"{}\", describe(message));\n    }\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "Move by 3, -1\nStay\nWrite hello\nQuit"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Move by 3, -1\nStay\nWrite hello\nQuit"
+        }
+      }
+    },
+    "errors": {
+      "extras": {},
+      "correct": {
+        "source": "/// Reads an age, or says what is wrong with it.\nfn read_age(text: &str) -> Result<u8, String> {\n    // `?` stops here and gives back the error, if there is one.\n    let age = text.parse::<u8>().map_err(|_| format!(\"{text} isn't an age\"))?;\n    if age < 18 {\n        return Err(format!(\"{age} is too young\"));\n    }\n    Ok(age)\n}\n\n#[unconfined]\nfn main() {\n    for text in [\"42\", \"12\", \"old\"] {\n        match read_age(text) {\n            Ok(age) => println!(\"Welcome, you are {age}\"),\n            Err(problem) => println!(\"Sorry, {problem}\"),\n        }\n    }\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 6.1,
+          "messages": "",
+          "ending": "0",
+          "printed": "Welcome, you are 42\nSorry, 12 is too young\nSorry, old isn't an age"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Welcome, you are 42\nSorry, 12 is too young\nSorry, old isn't an age"
+        }
+      }
+    },
+    "files": {
+      "extras": {},
+      "correct": {
+        "source": "use std::fs;\nuse std::io;\n\n/// Saves a list, then reads it back.\n#[unconfined]\nfn save_and_read() -> io::Result<String> {\n    // `?` stops here if the file can't be written.\n    fs::write(\"list.txt\", \"Milk\\nBread\\n\")?;\n    fs::read_to_string(\"list.txt\")\n}\n\n#[unconfined]\nfn main() {\n    match save_and_read() {\n        Ok(text) => {\n            for line in text.lines() {\n                println!(\"- {line}\");\n            }\n        }\n        Err(problem) => println!(\"It didn't work: {problem}\"),\n    }\n\n    // A file may always be missing, so you have to handle that.\n    if let Err(problem) = fs::read_to_string(\"nothing.txt\") {\n        println!(\"Error: {problem}\");\n    }\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 6.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "- Milk\n- Bread\nError: No such file or directory (os error 2)"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "- Milk\n- Bread\nError: No such file or directory (os error 2)"
+        }
+      }
+    },
+    "for_loops": {
+      "extras": {
+        "specs": "from Prim.Native.Nat use ℕ, ◌+◌\nfrom native.Bool use ltb\nfrom std.List use List, [], ◌∷◌\nfrom std.Bool use cond\n\n-- How many scores in a list are above 49. `x ∷ rest` is a list that starts with x.\nabbrev pub passed : List ℕ → ℕ\npassed [] = 0\npassed (x ∷ rest) = cond (ltb 49 x) 1 0 + passed rest\n",
+        "invariants": "from RattleGenerated.Prelude use ThisTarget\nmod invariants ⦃this_target : ThisTarget⦄ where\n\nfrom Rattle.for_loops.crate.given use count_passed-given\nfrom Rattle.for_loops.specs use passed\nfrom Prim.Native.Nat use ◌+◌, ◌≤◌\nfrom native.List use length\nfrom std.Path use ◌≡◌\n\n-- `score-iterator` is the list of scores that are left.\nabbrev pub count_passed {𝓁} : count_passed-given {𝓁, _}\ncount_passed = record {\n  loop-score = λ now. (now.count + passed now.score-iterator ≡ passed now.scores.now) × (now.count + length now.score-iterator ≤ length now.scores.now);\n}\n"
+      },
+      "correct": {
+        "source": "/// Counts the scores that are 50 or more.\nfn count_passed(scores: &[u8]) -> usize\n    ensures { result ≡ specs.passed scores.now }\n{\n    let mut count = 0;\n    for &score in scores {\n        if score >= 50 {\n            count += 1;\n        }\n    }\n    count\n}\n\n#[unconfined]\nfn main() {\n    println!(\"{} passed\", count_passed(&[72, 50, 31]));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "2 passed"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "2 passed"
+        }
+      },
+      "buggy": {
+        "source": "/// Counts the scores that are 50 or more.\nfn count_passed(scores: &[u8]) -> usize\n    ensures { result ≡ specs.passed scores.now }\n{\n    let mut count = 0;\n    for &score in scores {\n        if score > 50 {\n            count += 1;\n        }\n    }\n    count\n}\n\n#[unconfined]\nfn main() {\n    println!(\"{} passed\", count_passed(&[72, 50, 31]));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.4,
+          "messages": "error: `count_passed` has goals that its tactic doesn't prove\n --> for_loops_buggy_on/src/main.rt:2:1\n  |\n2 | fn count_passed(scores: &[u8]) -> usize\n  | ^\n    given loop-score : count_passed-loop-score → Type κ\n      -- count_passed-loop-score is { this-call : ThisCall; args : { scores : slice-RefSlice-Value ℕ; }; scores : slice-RefSlice-Value ℕ; count : ℕ; count-initial : ℕ; score-iterator : slice-iter-Iter-Value ℕ; score-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }\n      this-call : ThisCall\n      args : { scores : slice-RefSlice-Value ℕ; }\n      target : Target\n      target-width : address_space target ≡ 2 ^ usize_bits\n      ranges : { scores-length : (2 * (length args.scores.now)) < (address_space target); scores-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scores.now; }\n      into_iter : { result : slice-iter-Iter-Value ℕ; ensures : { value : ⟦into_iter_gives self result⟧ where self = args.scores, result = into_iter.result; }; }\n      loop-score : { count : ℕ; score-iterator : slice-iter-Iter-Value ℕ; invariant : count_passed.loop-score { this-call = this-call; args = args; scores = args.scores; count = loop-score.count; score-iterator = loop-score.score-iterator; count-initial = 0; score-iterator-initial = into_iter.result; target = target; }; }\n      ranges-loop-score : { count : loop-score.count < (address_space target); }\n      borrow-next : { new : slice-iter-Iter-Value ℕ; }\n      next : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-score.score-iterator; new = borrow-next.new; }, result = next.result; }; range-variants : { Some : (this-field-0 : RefValue ℕ) → (next.result ≡ option-Option-make-Some (RefValue ℕ) this-field-0) → this-field-0.now < (2 ^ 8); }; }\n      in-Some : { field-0 : RefValue ℕ; is : next.result ≡ option-Option-make-Some (RefValue ℕ) in-Some.field-0; }\n      ranges-score : { score : in-Some.field-0.now < (2 ^ 8); }\n      if-score-gt50 : { is : 50 < in-Some.field-0.now; }\n      -- no longer known: if-score-gt50\n      if-score-gt50 : { count : ℕ; branch :\n      | inl way\n        if-score-gt50 : { is : 50 < in-Some.field-0.now; }\n        count : { result : ℕ; is : count.result ≡ loop-score.count + 1; range : count.result < (address_space target); }\n        count-is : if-score-gt50.count ≡ count.result\n      | inr way\n        if-score-gt50 : { is : in-Some.field-0.now ≤ 50; }\n        count-is : if-score-gt50.count ≡ loop-score.count\n      }\n      ranges-if-score-gt50 : { count : if-score-gt50.count < (address_space target); }\n    goal loop-score-preserved, line 6 : count_passed.loop-score { this-call = this-call; args = args; scores = args.scores; count = if-score-gt50.count; score-iterator = borrow-next.new; count-initial = 0; score-iterator-initial = into_iter.result; target = target; }\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.for_loops_buggy_on.crate.needs use count_passed-loop-score-preserved-goal\n      pub count_passed-loop-score-preserved {𝓁} : count_passed-loop-score-preserved-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      count_passed-loop-score-preserved known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "1 passed"
+        }
+      }
+    },
+    "functions": {
+      "extras": {},
+      "correct": {
+        "source": "/// The area of a rectangle.\nfn area(width: u8, height: u8) -> u32 {\n    width as u32 * height as u32\n}\n\n/// Gives back two values at once.\nfn in_order(a: u32, b: u32) -> (u32, u32) {\n    if a < b {\n        return (a, b);\n    }\n    (b, a)\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Area: {}\", area(4, 5));\n\n    let (low, high) = in_order(9, 2);\n    println!(\"From {low} to {high}\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Area: 20\nFrom 2 to 9"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Area: 20\nFrom 2 to 9"
+        }
+      }
+    },
+    "generics": {
+      "extras": {},
+      "correct": {
+        "source": "/// A value with a name. T can be any type.\n#[derive(Drop)]\nstruct Labeled<T> {\n    label: String,\n    value: T,\n}\n\n/// Swaps the two sides of a pair.\nfn flip<A, B>(pair: (A, B)) -> (B, A) {\n    (pair.1, pair.0)\n}\n\n/// `Ord` means that values can be put in order, and `Copy` that they can be copied.\nfn largest<T: Ord + Copy>(a: T, b: T) -> T {\n    if a > b { a } else { b }\n}\n\n#[unconfined]\nfn main() {\n    let speed = Labeled { label: String::from(\"Speed\"), value: 88 };\n    let color = Labeled { label: String::from(\"Color\"), value: \"red\" };\n    println!(\"{}: {}\", speed.label, speed.value);\n    println!(\"{}: {}\", color.label, color.value);\n\n    println!(\"{:?}\", flip((1, \"one\")));\n    println!(\"{} and {}\", largest(3, 7), largest('x', 'b'));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.8,
+          "messages": "",
+          "ending": "0",
+          "printed": "Speed: 88\nColor: red\n(\"one\", 1)\n7 and x"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Speed: 88\nColor: red\n(\"one\", 1)\n7 and x"
+        }
+      }
+    },
+    "giving_hints": {
+      "extras": {
+        "correct_proofs": "from RattleGenerated.Prelude use ThisTarget\nmod proofs ⦃this_target : ThisTarget⦄ where\n\npub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic\nfrom Rattle.giving_hints.crate.needs use replace-returns-goal\nfrom native.List use elements, lengths\n\npub replace-returns {𝓁} : replace-returns-goal {𝓁}\nreplace-returns known = grind (elements, lengths)\n"
+      },
+      "correct": {
+        "source": "ghost { from native.List use get_or };\n\n/// Changes one item in a list, and no others.\nfn replace(list: &mut [u32], place: usize, value: u32)\n    requires { place < length list.old }\n    ensures { (i : ℕ) → ¬ (i ≡ place) → get_or list.new i 0 ≡ get_or list.old i 0 }\n{\n    list[place] = value;\n}\n\n#[unconfined]\nfn main() {\n    let mut list = [1, 2, 3];\n    replace(&mut list, 1, 9);\n    println!(\"{:?}\", list);\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "[1, 9, 3]"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "[1, 9, 3]"
+        }
+      },
+      "buggy": {
+        "source": "ghost { from native.List use get_or };\n\n/// Changes one item in a list, and no others.\nfn replace(list: &mut [u32], place: usize, value: u32)\n    requires { place < length list.old }\n    ensures { (i : ℕ) → ¬ (i ≡ place) → get_or list.new i 0 ≡ get_or list.old i 0 }\n{\n    list[place] = value;\n}\n\n#[unconfined]\nfn main() {\n    let mut list = [1, 2, 3];\n    replace(&mut list, 1, 9);\n    println!(\"{:?}\", list);\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.4,
+          "messages": "error: `replace` has goals that its tactic doesn't prove\n --> giving_hints_buggy_on/src/main.rt:4:1\n  |\n4 | fn replace(list: &mut [u32], place: usize, value: u32)\n  | ^\n      this-call : ThisCall\n      args : { list : slice-MutSlice-Value ℕ; place : ℕ; value : ℕ; }\n      requires : ⟦place < length list.old⟧ where list = args.list, place = args.place\n      target : Target\n      target-width : address_space target ≡ 2 ^ usize_bits\n      ranges : { list-last_length : length args.list.new ≡ length args.list.old; list-length : (2 * (length args.list.old)) < (address_space target); list-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.list.old; place : args.place < (address_space target); value : args.value < (2 ^ 32); }\n      element-list : { value : ℕ; is : get_elem? args.list.old args.place ≡ Some element-list.value; }\n      end-list : args.list.new ≡ set args.list.old args.place args.value\n    goal returns, line 8 : ⟦(i : ℕ) → ¬ (i ≡ place) → get_or list.new i 0 ≡ get_or list.old i 0⟧ where list = args.list, place = args.place\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.giving_hints_buggy_on.crate.needs use replace-returns-goal\n      pub replace-returns {𝓁} : replace-returns-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      replace-returns known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "[1, 9, 3]"
+        }
+      }
+    },
+    "hello_world": {
+      "extras": {},
+      "correct": {
+        "source": "#[unconfined]\nfn main() {\n    println!(\"Hello, world!\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.0,
+          "messages": "",
+          "ending": "0",
+          "printed": "Hello, world!"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Hello, world!"
+        }
+      }
+    },
+    "if_and_else": {
+      "extras": {},
+      "correct": {
+        "source": "/// The price of a ticket, by age.\nfn price(age: u8) -> u32 {\n    if age < 5 {\n        0\n    } else if age < 18 {\n        8\n    } else {\n        15\n    }\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Child: {}\", price(9));\n    println!(\"Adult: {}\", price(30));\n\n    // An `if` has a value, so you can store it.\n    let sign = if price(3) == 0 { \"Free\" } else { \"Paid\" };\n    println!(\"Baby: {sign}\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Child: 8\nAdult: 15\nBaby: Free"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Child: 8\nAdult: 15\nBaby: Free"
+        }
+      }
+    },
+    "indexing": {
+      "extras": {},
+      "correct": {
+        "source": "/// The price of a seat, by row.\nfn price(row: usize) -> u32 {\n    let prices = [40, 30, 20];\n    if row < prices.len() {\n        prices[row]\n    } else {\n        10\n    }\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Row 3 costs {}\", price(3));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Row 3 costs 10"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Row 3 costs 10"
+        }
+      },
+      "buggy": {
+        "source": "/// The price of a seat, by row.\nfn price(row: usize) -> u32 {\n    let prices = [40, 30, 20];\n    prices[row]\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Row 3 costs {}\", price(3));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.5,
+          "messages": "error: `price` has goals that its tactic doesn't prove\n --> indexing_buggy_on/src/main.rt:2:1\n  |\n2 | fn price(row: usize) -> u32 {\n  | ^\n      this-call : ThisCall\n      args : { row : ℕ; }\n      target : Target\n      target-width : address_space target ≡ 2 ^ usize_bits\n      ranges : { row : args.row < (address_space target); }\n    goal in_bounds-prices, line 4 : args.row < 3\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.indexing_buggy_on.crate.needs use price-in_bounds-prices-goal\n      pub price-in_bounds-prices {𝓁} : price-in_bounds-prices-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      price-in_bounds-prices known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Row 3 costs 0"
+        }
+      }
+    },
+    "induction": {
+      "extras": {
+        "specs": "from Prim.Native.Nat use ℕ, ◌+◌\nfrom native.Bool use ltb\nfrom std.List use List, [], ◌∷◌\nfrom std.Bool use cond\n\n-- How many scores in a list are above 49.\nabbrev pub passed : List ℕ → ℕ\npassed [] = 0\npassed (x ∷ rest) = cond (ltb 49 x) 1 0 + passed rest\n",
+        "invariants": "from RattleGenerated.Prelude use ThisTarget\nmod invariants ⦃this_target : ThisTarget⦄ where\n\nfrom Rattle.induction.crate.given use count_passed-given\nfrom Rattle.induction.specs use passed\nfrom Prim.Native.Nat use ◌+◌, ◌≤◌\nfrom native.List use length\nfrom std.Path use ◌≡◌\n\n-- `score-iterator` is the list of scores that are left.\nabbrev pub count_passed {𝓁} : count_passed-given {𝓁, _}\ncount_passed = record {\n  loop-score = λ now. (now.count + passed now.score-iterator ≡ passed now.scores.now) × (now.count + length now.score-iterator ≤ length now.scores.now);\n}\n",
+        "correct_proofs": "from RattleGenerated.Prelude use ThisTarget\nmod proofs ⦃this_target : ThisTarget⦄ where\n\npub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic\nfrom Rattle.induction.crate.needs use count_failed-overflow_sub-result-goal\nfrom Rattle.induction.specs use passed\nfrom Prim.Native.Nat use ℕ, ◌≤◌\nfrom native.List use length\nfrom std.List use List, [], ◌∷◌\n\n-- No list has more passed scores than scores.\npassed_fits : (scores : List ℕ) → passed scores ≤ length scores\npassed_fits [] = omega\npassed_fits (score ∷ rest) = grind_qf (passed_fits rest)\n\npub count_failed-overflow_sub-result {𝓁} : count_failed-overflow_sub-result-goal {𝓁}\ncount_failed-overflow_sub-result known = grind_qf (passed_fits known.args.scores.now)\n"
+      },
+      "correct": {
+        "source": "/// Counts the scores that are 50 or more.\nfn count_passed(scores: &[u8]) -> usize\n    ensures { result ≡ specs.passed scores.now }\n{\n    let mut count = 0;\n    for &score in scores {\n        if score >= 50 {\n            count += 1;\n        }\n    }\n    count\n}\n\n/// Counts the others.\nfn count_failed(scores: &[u8]) -> usize {\n    scores.len() - count_passed(scores)\n}\n\n#[unconfined]\nfn main() {\n    println!(\"{} failed\", count_failed(&[72, 50, 31]));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.7,
+          "messages": "",
+          "ending": "0",
+          "printed": "1 failed"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "1 failed"
+        }
+      },
+      "buggy": {
+        "source": "/// Counts the scores that are 50 or more.\nfn count_passed(scores: &[u8]) -> usize\n    ensures { result ≡ specs.passed scores.now }\n{\n    let mut count = 0;\n    for &score in scores {\n        if score >= 50 {\n            count += 1;\n        }\n    }\n    count\n}\n\n/// Counts the others.\nfn count_failed(scores: &[u8]) -> usize {\n    scores.len() - count_passed(scores)\n}\n\n#[unconfined]\nfn main() {\n    println!(\"{} failed\", count_failed(&[72, 50, 31]));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.4,
+          "messages": "error: `count_failed` has goals that its tactic doesn't prove\n  --> induction_buggy_on/src/main.rt:15:1\n   |\n15 | fn count_failed(scores: &[u8]) -> usize {\n   | ^\n      this-call : ThisCall\n      args : { scores : slice-RefSlice-Value ℕ; }\n      target : Target\n      target-width : address_space target ≡ 2 ^ usize_bits\n      ranges : { scores-length : (2 * (length args.scores.now)) < (address_space target); scores-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scores.now; }\n      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.scores, result = len.result; }; range : len.result < (address_space target); }\n      count_passed : { result : ℕ; ensures : { value : ⟦result ≡ specs.passed scores.now⟧ where scores = args.scores, result = count_passed.result; }; range : count_passed.result < (address_space target); }\n    goal overflow_sub-result, line 16 : count_passed.result ≤ len.result\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.induction_buggy_on.crate.needs use count_failed-overflow_sub-result-goal\n      pub count_failed-overflow_sub-result {𝓁} : count_failed-overflow_sub-result-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      count_failed-overflow_sub-result known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "1 failed"
+        }
+      }
+    },
+    "iterators": {
+      "extras": {},
+      "correct": {
+        "source": "#[unconfined]\nfn main() {\n    let prices = [12, 5, 30, 8];\n\n    // `filter` keeps some items, and `collect` puts them in a new list.\n    let cheap: Vec<u32> = prices.iter().copied().filter(|it| *it < 10).collect();\n    println!(\"Cheap: {:?}\", cheap);\n\n    // `map` changes each item.\n    let halves: Vec<u32> = prices.iter().map(|it| it / 2).collect();\n    println!(\"Half price: {:?}\", halves);\n\n    // `enumerate` counts along.\n    for (i, price) in prices.iter().enumerate() {\n        println!(\"Item {i} costs {price}\");\n    }\n\n    println!(\"Any over 20? {}\", prices.iter().any(|it| *it > 20));\n    println!(\"Highest: {:?}\", prices.iter().max());\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 6.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Cheap: [5, 8]\nHalf price: [6, 2, 15, 4]\nItem 0 costs 12\nItem 1 costs 5\nItem 2 costs 30\nItem 3 costs 8\nAny over 20? true\nHighest: Some(30)"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Cheap: [5, 8]\nHalf price: [6, 2, 15, 4]\nItem 0 costs 12\nItem 1 costs 5\nItem 2 costs 30\nItem 3 costs 8\nAny over 20? true\nHighest: Some(30)"
+        }
+      }
+    },
+    "keeping_a_rule": {
+      "extras": {},
+      "correct": {
+        "source": "#[derive(Drop)]\nstruct Bottle {\n    water: u32,\n    size: u32,\n    ghost fits: { water ≤ size },\n}\n\nimpl Bottle {\n    /// Pours some water in. What doesn't fit is lost.\n    fn pour(&mut self, amount: u32) {\n        self.water = self.water.saturating_add(amount);\n        if self.water > self.size {\n            self.water = self.size;\n        }\n    }\n}\n\n#[unconfined]\nfn main() {\n    let mut bottle = Bottle { water: 300, size: 500 };\n    bottle.pour(400);\n    println!(\"{} of {} ml\", bottle.water, bottle.size);\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "500 of 500 ml"
+        },
+        "off": {
+          "built": true,
+          "seconds": 1.0,
+          "messages": "",
+          "ending": "0",
+          "printed": "500 of 500 ml"
+        }
+      },
+      "buggy": {
+        "source": "#[derive(Drop)]\nstruct Bottle {\n    water: u32,\n    size: u32,\n    ghost fits: { water ≤ size },\n}\n\nimpl Bottle {\n    /// Pours some water in. What doesn't fit is lost.\n    fn pour(&mut self, amount: u32) {\n        self.water = self.water.saturating_add(amount);\n    }\n}\n\n#[unconfined]\nfn main() {\n    let mut bottle = Bottle { water: 300, size: 500 };\n    bottle.pour(400);\n    println!(\"{} of {} ml\", bottle.water, bottle.size);\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.1,
+          "messages": "error: `impl-Bottle-pour` has goals that its tactic doesn't prove\n  --> keeping_a_rule_buggy_on/src/main.rt:10:5\n   |\n10 |     fn pour(&mut self, amount: u32) {\n   |     ^\n      this-call : ThisCall\n      args : { self : MutValue Bottle-Value; amount : ℕ; }\n      ranges : { self-invariant : Bottle-invariant-as-written args.self.old; self-water : args.self.old.water < (2 ^ 32); self-size : args.self.old.size < (2 ^ 32); amount : args.amount < (2 ^ 32); }\n      saturating_add-water : { result : ℕ; ensures : ⟦value : $at usize_bits λ bits. result ≡ min (self + other) (2 ^ bits - 1); bounds : self ≤ result × other ≤ result × result ≤ self + other⟧ where self = args.self.old.water, other = args.amount, result = saturating_add-water.result; range : saturating_add-water.result < (2 ^ 32); }\n    goal invariant_of-self, line 11 : Bottle-invariant-as-written { water = saturating_add-water.result; size = args.self.old.size; }\n      -- the invariant of `Bottle` is ⟦fits : water ≤ size⟧\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.saturating_add-water.result known.args.self.old.size`, at `known.args.self.old.size` = `0`\n      -- `known.saturating_add-water.result` = `1`, `known.args.amount` = `1`, `Prim.Native.Nat.min (Prim.Native.Nat.◌+◌ known.args.self.old.water known.args.amount) 4294967295` = `1`\n      -- `known.args.self.old.water` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.keeping_a_rule_buggy_on.crate.needs use impl-Bottle-pour-invariant_of-self-goal\n      pub impl-Bottle-pour-invariant_of-self {𝓁} : impl-Bottle-pour-invariant_of-self-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      impl-Bottle-pour-invariant_of-self known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "700 of 500 ml"
+        }
+      }
+    },
+    "lists": {
+      "extras": {},
+      "correct": {
+        "source": "#[unconfined]\nfn main() {\n    // An array always has the same length.\n    let days = [\"Mon\", \"Tue\", \"Wed\"];\n    println!(\"{} days, from {}\", days.len(), days[0]);\n\n    // A Vec can grow and shrink.\n    let mut scores = vec![7, 9];\n    scores.push(10);\n    println!(\"{:?}\", scores);\n\n    for score in &scores {\n        println!(\"Score: {score}\");\n    }\n\n    let last = scores.pop();\n    println!(\"Removed {:?}, {} left\", last, scores.len());\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.7,
+          "messages": "",
+          "ending": "0",
+          "printed": "3 days, from Mon\n[7, 9, 10]\nScore: 7\nScore: 9\nScore: 10\nRemoved Some(10), 2 left"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "3 days, from Mon\n[7, 9, 10]\nScore: 7\nScore: 9\nScore: 10\nRemoved Some(10), 2 left"
+        }
+      }
+    },
+    "locks": {
+      "extras": {},
+      "correct": {
+        "source": "use std::sync::Mutex;\nuse std::thread;\n\n#[unconfined]\nfn main() {\n    let guests = Mutex::new(Vec::new());\n\n    thread::scope(|s| {\n        for name in [\"Ada\", \"Alan\", \"Grace\"] {\n            let guests = &guests;\n            s.spawn(move || {\n                // Only one thread at a time can hold the lock.\n                let mut list = guests.lock();\n                list.push(name);\n            });\n        }\n    });\n\n    // The threads can come in any order, so sort the names.\n    let mut names = guests.into_inner();\n    names.sort();\n    println!(\"{:?}\", names);\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 6.1,
+          "messages": "",
+          "ending": "0",
+          "printed": "[\"Ada\", \"Alan\", \"Grace\"]"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "[\"Ada\", \"Alan\", \"Grace\"]"
+        }
+      }
+    },
+    "loop_invariants": {
+      "extras": {
+        "invariants": "from RattleGenerated.Prelude use ThisTarget\nmod invariants ⦃this_target : ThisTarget⦄ where\n\nfrom Rattle.loop_invariants.crate.given use multiply-given\nfrom Prim.Native.Nat use ◌*◌, ◌≤◌\nfrom std.Path use ◌≡◌\n\n-- True before the first turn, and after every turn.\nabbrev pub multiply {𝓁} : multiply-given {𝓁, _}\nmultiply = record {\n  loop-turns = λ now. (now.total ≡ now.a * now.turns) × (now.turns ≤ now.b);\n}\n"
+      },
+      "correct": {
+        "source": "/// Multiplies by adding again and again.\nfn multiply(a: u8, b: u8) -> u32\n    ensures { result ≡ a * b }\n{\n    let mut total: u32 = 0;\n    let mut turns: u8 = 0;\n    while turns < b {\n        total += a as u32;\n        turns += 1;\n    }\n    total\n}\n\n#[unconfined]\nfn main() {\n    println!(\"6 times 7 is {}\", multiply(6, 7));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "6 times 7 is 42"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "6 times 7 is 42"
+        }
+      },
+      "buggy": {
+        "source": "/// Multiplies by adding again and again.\nfn multiply(a: u8, b: u8) -> u32\n    ensures { result ≡ a * b }\n{\n    let mut total: u32 = 0;\n    let mut turns: u8 = 0;\n    while turns <= b {\n        total += a as u32;\n        turns += 1;\n    }\n    total\n}\n\n#[unconfined]\nfn main() {\n    println!(\"6 times 7 is {}\", multiply(6, 7));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.2,
+          "messages": "error: `multiply` has goals that its tactic doesn't prove\n --> loop_invariants_buggy_on/src/main.rt:2:1\n  |\n2 | fn multiply(a: u8, b: u8) -> u32\n  | ^\n    given loop-turns : multiply-loop-turns → Type κ\n      -- multiply-loop-turns is { this-call : ThisCall; args : { a : ℕ; b : ℕ; }; a : ℕ; b : ℕ; total : ℕ; total-initial : ℕ; turns : ℕ; turns-initial : ℕ; }\n      this-call : ThisCall\n      args : { a : ℕ; b : ℕ; }\n      ranges : { a : args.a < (2 ^ 8); b : args.b < (2 ^ 8); }\n      loop-turns : { total : ℕ; turns : ℕ; invariant : multiply.loop-turns { this-call = this-call; args = args; a = args.a; b = args.b; total = loop-turns.total; turns = loop-turns.turns; total-initial = 0; turns-initial = 0; }; }\n      ranges-loop-turns : { total : loop-turns.total < (2 ^ 32); turns : loop-turns.turns < (2 ^ 8); }\n      loop-turns-test : { is : loop-turns.turns ≤ args.b; }\n      total : { result : ℕ; is : total.result ≡ loop-turns.total + args.a; range : total.result < (2 ^ 32); }\n    goal overflow_add-turns, line 9 : (loop-turns.turns + 1) < (2 ^ 8)\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.loop-turns.turns 1) (Prim.Native.Nat.◌^◌ 2 8)`, at `known.loop-turns.turns`\n      -- = `255`, `known.args.b` = `255`, `known.total.result` = `0`, `known.loop-turns.total` = `0`, `known.args.a` = `0`, `Prim.Native.Nat.◌*◌ known.args.a known.loop-turns.turns` = `0`, `Prim.Native.Nat.◌*◌ known.loop-turns.turns known.args.a` = `0`\n      turns : { result : ℕ; is : turns.result ≡ loop-turns.turns + 1; range : turns.result < (2 ^ 8); }\n    goal loop-turns-preserved, line 7 : multiply.loop-turns { this-call = this-call; args = args; a = args.a; b = args.b; total = total.result; turns = turns.result; total-initial = 0; turns-initial = 0; }\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.turns.result known.args.b`, at `known.args.b` = `0`, `known.turns.result` = `1`, `known.total.result` = `0`, `known.args.a` = `0`, `known.loop-turns.turns` = `0`, `known.loop-turns.total` = `0`, `Prim.Native.Nat.◌*◌ known.args.a known.loop-turns.turns` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.loop_invariants_buggy_on.crate.needs use multiply-overflow_add-turns-goal\n      pub multiply-overflow_add-turns {𝓁} : multiply-overflow_add-turns-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      multiply-overflow_add-turns known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "6 times 7 is 48"
+        }
+      }
+    },
+    "loops": {
+      "extras": {},
+      "correct": {
+        "source": "#[unconfined]\nfn main() {\n    // `for` goes through a range. The end isn't included.\n    for i in 1..4 {\n        println!(\"Lap {i}\");\n    }\n\n    // `while` goes on for as long as something is true.\n    let mut left = 3;\n    while left > 0 {\n        println!(\"{left}...\");\n        left -= 1;\n    }\n\n    // `loop` goes on until you leave it with `break`.\n    let mut size: u32 = 80;\n    loop {\n        if size < 10 {\n            break;\n        }\n        size /= 2;\n    }\n    println!(\"Folded down to {size}\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Lap 1\nLap 2\nLap 3\n3...\n2...\n1...\nFolded down to 5"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Lap 1\nLap 2\nLap 3\n3...\n2...\n1...\nFolded down to 5"
+        }
+      }
+    },
+    "loops_that_end": {
+      "extras": {
+        "invariants": "from RattleGenerated.Prelude use ThisTarget\nmod invariants ⦃this_target : ThisTarget⦄ where\n\nfrom Rattle.loops_that_end.crate.given use halvings-given\nfrom Prim.Native.Nat use ◌+◌, ◌≤◌\n\n-- The measure has to get smaller on every turn.\nabbrev pub halvings {𝓁} : halvings-given {𝓁, _}\nhalvings = record {\n  loop-left = λ now. now.count + now.left ≤ now.n;\n  loop-left-measure = λ now. now.left;\n}\n"
+      },
+      "correct": {
+        "source": "/// Counts how often you can halve a number before it's 0.\n#[total]\nfn halvings(n: u32) -> u32 {\n    let mut left = n;\n    let mut count = 0;\n    while left > 0 {\n        left /= 2;\n        count += 1;\n    }\n    count\n}\n\n#[unconfined]\nfn main() {\n    println!(\"100 can be halved {} times\", halvings(100));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "100 can be halved 7 times"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "100 can be halved 7 times"
+        }
+      },
+      "buggy": {
+        "source": "/// Counts how often you can halve a number before it's 0.\n#[total]\nfn halvings(n: u32) -> u32 {\n    let mut left = n;\n    let mut count = 0;\n    while left > 0 {\n        left -= left / 2;\n        count += 1;\n    }\n    count\n}\n\n#[unconfined]\nfn main() {\n    println!(\"100 can be halved {} times\", halvings(100));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.4,
+          "messages": "error: `halvings` has goals that its tactic doesn't prove\n --> loops_that_end_buggy_on/src/main.rt:3:1\n  |\n3 | fn halvings(n: u32) -> u32 {\n  | ^\n    given loop-left : halvings-loop-left → Type κ\n    given loop-left-measure : halvings-loop-left-measure → ℕ\n      -- halvings-loop-left is { this-call : ThisCall; args : { n : ℕ; }; n : ℕ; left : ℕ; left-initial : ℕ; count : ℕ; count-initial : ℕ; }\n      -- halvings-loop-left-measure is { args : { n : ℕ; }; left : ℕ; count : ℕ; }\n      this-call : ThisCall\n      args : { n : ℕ; }\n      ranges : { n : args.n < (2 ^ 32); }\n      loop-left : { left : ℕ; count : ℕ; invariant : halvings.loop-left { this-call = this-call; args = args; n = args.n; left = loop-left.left; count = loop-left.count; left-initial = args.n; count-initial = 0; }; }\n      ranges-loop-left : { left : loop-left.left < (2 ^ 32); count : loop-left.count < (2 ^ 32); }\n      loop-left-test : { is : 0 < loop-left.left; }\n      left : { result : ℕ; is : left.result ≡ loop-left.left - (loop-left.left / 2); range : left.result < (2 ^ 32); }\n      count : { result : ℕ; is : count.result ≡ loop-left.count + 1; range : count.result < (2 ^ 32); }\n    goal loop-left-preserved, line 6 : halvings.loop-left { this-call = this-call; args = args; n = args.n; left = left.result; count = count.result; left-initial = args.n; count-initial = 0; }\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ (Prim.Native.Nat.◌+◌ known.count.result known.left.result) known.args.n`, at `known.args.n` = `1`\n      -- `known.left.result` = `1`, `known.count.result` = `1`, `known.loop-left.left` = `1`, `Prim.Native.Nat.◌-◌ known.loop-left.left (Prim.Native.Nat.◌/◌ known.loop-left.left 2)` = `1`\n      -- `Prim.Native.Nat.◌%◌ known.loop-left.left 2` = `1`, `known.loop-left.count` = `0`, `Prim.Native.Nat.◌/◌ known.loop-left.left 2` = `0`\n      -- long terms are shown computed here, as a hole's goal is\n    goal loop-left-smaller, line 6 : (halvings.loop-left-measure { args = { n = args.n; }; left = left.result; count = count.result; }) < (halvings.loop-left-measure { args = { n = args.n; }; left = loop-left.left; count = loop-left.count; })\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `RattleTyping.Proofs.Citations.Less {𝓁} known.left.result known.loop-left.left`, at `known.loop-left.left` = `1`, `known.left.result`\n      -- = `1`, `known.count.result` = `1`, `Prim.Native.Nat.◌-◌ known.loop-left.left (Prim.Native.Nat.◌/◌ known.loop-left.left 2)` = `1`, `Prim.Native.Nat.◌%◌ known.loop-left.left 2` = `1`\n      -- `known.args.n` = `1`, `known.loop-left.count` = `0`, `Prim.Native.Nat.◌/◌ known.loop-left.left 2` = `0`\n      -- long terms are shown computed here, as a hole's goal is\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.loops_that_end_buggy_on.crate.needs use halvings-loop-left-preserved-goal\n      pub halvings-loop-left-preserved {𝓁} : halvings-loop-left-preserved-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      halvings-loop-left-preserved known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "timeout",
+          "printed": ""
+        }
+      }
+    },
+    "maps": {
+      "extras": {},
+      "correct": {
+        "source": "use std::collections::BTreeMap;\n\n#[unconfined]\nfn main() {\n    // A map finds a value by its key. This one keeps its keys in order.\n    let mut ages = BTreeMap::new();\n    ages.insert(\"Grace\", 45);\n    ages.insert(\"Ada\", 36);\n\n    // `get` gives None if the key isn't there.\n    println!(\"Ada: {:?}\", ages.get(\"Ada\"));\n    println!(\"Alan: {:?}\", ages.get(\"Alan\"));\n\n    // Adding a key again replaces its value.\n    ages.insert(\"Ada\", 37);\n    ages.remove(\"Grace\");\n    ages.insert(\"Zoe\", 29);\n\n    for (name, age) in &ages {\n        println!(\"{name} is {age}\");\n    }\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 6.3,
+          "messages": "",
+          "ending": "0",
+          "printed": "Ada: Some(36)\nAlan: None\nAda is 37\nZoe is 29"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Ada: Some(36)\nAlan: None\nAda is 37\nZoe is 29"
+        }
+      }
+    },
+    "methods": {
+      "extras": {},
+      "correct": {
+        "source": "#[derive(Drop)]\nstruct Garden {\n    width: u8,\n    length: u8,\n}\n\nimpl Garden {\n    // With no `self`, you call it on the type.\n    fn square(size: u8) -> Garden {\n        Garden { width: size, length: size }\n    }\n\n    // `&self` only looks at the garden.\n    fn area(&self) -> u32 {\n        self.width as u32 * self.length as u32\n    }\n\n    // `&mut self` can change it.\n    fn turn(&mut self) {\n        let width = self.width;\n        self.width = self.length;\n        self.length = width;\n    }\n}\n\n#[unconfined]\nfn main() {\n    let small = Garden::square(3);\n    println!(\"Small: {}\", small.area());\n\n    let mut long = Garden { width: 2, length: 10 };\n    long.turn();\n    println!(\"Long: {} wide, area {}\", long.width, long.area());\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Small: 9\nLong: 10 wide, area 20"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Small: 9\nLong: 10 wide, area 20"
+        }
+      }
+    },
+    "moving_values": {
+      "extras": {},
+      "correct": {
+        "source": "#[unconfined]\nfn send(letter: String) {\n    println!(\"Sent: {letter}\");\n}\n\n#[unconfined]\nfn main() {\n    let letter = String::from(\"Dear Ada\");\n    let copy = letter.clone();\n    send(letter);\n    println!(\"I kept: {copy}\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Sent: Dear Ada\nI kept: Dear Ada"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Sent: Dear Ada\nI kept: Dear Ada"
+        }
+      },
+      "buggy": {
+        "source": "#[unconfined]\nfn send(letter: String) {\n    println!(\"Sent: {letter}\");\n}\n\n#[unconfined]\nfn main() {\n    let letter = String::from(\"Dear Ada\");\n    send(letter);\n    println!(\"I kept: {letter}\");\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 0.3,
+          "messages": "error: this value may have been moved\n  --> moving_values_buggy_on/src/main.rt:10:5\n   |\n10 |     println!(\"I kept: {letter}\");\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nnote: the move is at moving_values_buggy_on/src/main.rt:9:5\n  |\n9 |     send(letter);\n  |     ^^^^^^^^^^^^\nfound 1 error"
+        },
+        "off": {
+          "built": false,
+          "seconds": 0.4,
+          "messages": "error: this value may have been moved\n  --> moving_values_buggy_off/src/main.rt:10:5\n   |\n10 |     println!(\"I kept: {letter}\");\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nnote: the move is at moving_values_buggy_off/src/main.rt:9:5\n  |\n9 |     send(letter);\n  |     ^^^^^^^^^^^^\nfound 1 error"
+        }
+      }
+    },
+    "never_panics": {
+      "extras": {},
+      "correct": {
+        "source": "/// The first score, or 0 if there are none.\n#[never_panics]\nfn first(scores: &[u32]) -> u32 {\n    match scores.first() {\n        Some(score) => *score,\n        None => 0,\n    }\n}\n\n#[unconfined]\nfn main() {\n    println!(\"First: {}\", first(&[8, 5]));\n    println!(\"First: {}\", first(&[]));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "First: 8\nFirst: 0"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "First: 8\nFirst: 0"
+        }
+      },
+      "buggy": {
+        "source": "/// The first score, or 0 if there are none.\n#[never_panics]\nfn first(scores: &[u32]) -> u32 {\n    *scores.first().unwrap()\n}\n\n#[unconfined]\nfn main() {\n    println!(\"First: {}\", first(&[8, 5]));\n    println!(\"First: {}\", first(&[]));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.4,
+          "messages": "error: `first` has goals that its tactic doesn't prove\n --> never_panics_buggy_on/src/main.rt:3:1\n  |\n3 | fn first(scores: &[u32]) -> u32 {\n  | ^\n      this-call : ThisCall\n      args : { scores : slice-RefSlice-Value ℕ; }\n      target : Target\n      target-width : address_space target ≡ 2 ^ usize_bits\n      ranges : { scores-length : (2 * (length args.scores.now)) < (address_space target); scores-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.scores.now; }\n      first : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. specs.slice.HasAt self.now 0 it.now) result⟧ where self = args.scores, result = first.result; }; range-variants : { Some : (this-field-0 : RefValue ℕ) → (first.result ≡ option-Option-make-Some (RefValue ℕ) this-field-0) → this-field-0.now < (2 ^ 32); }; }\n    goal unwrap-allowed, line 4 : (⟦self ≡ None⟧ where self = first.result) → (first-panics_only_if this-call args.scores)\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.never_panics_buggy_on.crate.needs use first-unwrap-allowed-goal\n      pub first-unwrap-allowed {𝓁} : first-unwrap-allowed-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      first-unwrap-allowed known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "SIGILL",
+          "printed": "First: 8\npanicked: called `Option::unwrap()` on a `None` value"
+        }
+      }
+    },
+    "not_a_number": {
+      "extras": {},
+      "correct": {
+        "source": "use std::num::MaybeNan;\n\n/// The average of some whole numbers. With none, it isn't a number.\nfn average(sum: u32, count: u32) -> MaybeNan<f64> {\n    MaybeNan::new(sum as f64) / MaybeNan::new(count as f64)\n}\n\n#[unconfined]\nfn main() {\n    let result = average(0, 0);\n    if result.is_nan() {\n        println!(\"There's nothing to average\");\n    } else {\n        println!(\"There's an average\");\n    }\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.3,
+          "messages": "",
+          "ending": "0",
+          "printed": "There's nothing to average"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "There's nothing to average"
+        }
+      },
+      "buggy": {
+        "source": "/// The average of some whole numbers.\nfn average(sum: u32, count: u32) -> f64 {\n    sum as f64 / count as f64\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Average: {}\", average(0, 0));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.2,
+          "messages": "error: `average` has goals that its tactic doesn't prove\n --> not_a_number_buggy_on/src/main.rt:2:1\n  |\n2 | fn average(sum: u32, count: u32) -> f64 {\n  | ^\n      this-call : ThisCall\n      args : { sum : ℕ; count : ℕ; }\n      ranges : { sum : args.sum < (2 ^ 32); count : args.count < (2 ^ 32); }\n    goal not_nan_div-result, line 3 : NotNan (float_div binary64 (converted exactly (int_sort u32) (floats (plain_float binary64)) args.sum).result (converted exactly (int_sort u32) (floats (plain_float binary64)) args.count).result)\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `⊥`, at `Prim.Native.Nat.compare (Prim.Native.Nat.suc (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌*◌ known.args.sum 2024022533073106183524953467189173070495566497641421183569013580274303395679953468919603837014371244951870778643168119113898087373857934768670133999407385099215174242765663613644669077420932…`\n      -- = `Prim.Native.Nat.lt`, `native.Bool.ltb (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌*◌ known.args.sum (Prim.Native.Nat.◌^◌ 2 (RattleIeee.Float.low (RattleOwnership.Values.plain RattleIeee.Float.binary64).format))) 1) 2`\n      -- = `std.Bool.true`, `Prim.Native.Nat.◌^◌ 2 (Prim.Native.Nat.◌-◌ (RattleIeee.Round.size (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌*◌ known.args.sum (Prim.Native.Nat.◌^◌ 2 (RattleIeee.Float.low (RattleOwnership.Values.plain RattleIeee.Float.binary64).format))) 1)) 53)`\n      -- = `1`, `RattleIeee.Round.round RattleIeee.Float.binary64 std.Bool.false known.args.sum 1` = `RattleIeee.Float.fin std.Bool.false 0 (RattleIntegers.Integer.pos 0)`\n      -- `Prim.Native.Nat.compare (Prim.Native.Nat.suc (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌*◌ known.args.count 20240225330731061835249534671891730704955664976414211835690135802743033956799534689196038370143712449518707786431681191138980873738579347686701339994073850992151742427656636136446690774209…`\n      -- = `Prim.Native.Nat.lt`, `native.Bool.ltb (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌*◌ known.args.count (Prim.Native.Nat.◌^◌ 2 (RattleIeee.Float.low (RattleOwnership.Values.plain RattleIeee.Float.binary64).format))) 1) 2`\n      -- = `std.Bool.true`, `Prim.Native.Nat.◌^◌ 2 (Prim.Native.Nat.◌-◌ (RattleIeee.Round.size (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌*◌ known.args.count (Prim.Native.Nat.◌^◌ 2 (RattleIeee.Float.low (RattleOwnership.Values.plain RattleIeee.Float.binary64).format))) 1)) 53)`\n      -- = `1`, `RattleIeee.Round.round RattleIeee.Float.binary64 std.Bool.false known.args.count 1` = `RattleIeee.Float.fin std.Bool.false 0 (RattleIntegers.Integer.pos 0)`\n      -- `RattleIeee.Arithmetic.div RattleIeee.Float.binary64 (RattleIeee.Round.round RattleIeee.Float.binary64 std.Bool.false known.args.sum 1) (RattleIeee.Round.round RattleIeee.Float.binary64 std.Bool.false known.args.count 1)`\n      -- = `RattleIeee.Float.nan std.Bool.false std.Bool.true 0`, `known.args.sum` = `0`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌*◌ known.args.sum 20240225330731061835249534671891730704955664976414211835690135802743033956799534689196038370143712449518707786431681191138980873738579347686701339994073850992151742427656636136446690774209321634123976767847274506856200748342469269861810…`\n      -- = `0`, `known.args.count` = `0`, and 28 more terms\n      -- long terms are shown computed here, as a hole's goal is\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.not_a_number_buggy_on.crate.needs use average-not_nan_div-result-goal\n      pub average-not_nan_div-result {𝓁} : average-not_nan_div-result-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      average-not_nan_div-result known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Average: NaN"
+        }
+      }
+    },
+    "numbers": {
+      "extras": {},
+      "correct": {
+        "source": "#[unconfined]\nfn main() {\n    // A u8 goes from 0 to 255, and a u64 goes much higher.\n    let small: u8 = 200;\n    let big: u64 = 5_000_000_000;\n    println!(\"{small} and {big}\");\n\n    // An i32 can be below 0.\n    let morning: i32 = -12;\n    println!(\"{} degrees\", morning + 5);\n\n    // Dividing whole numbers drops the rest. `%` gives you the rest.\n    println!(\"{} boxes, {} left over\", 17 / 5, 17 % 5);\n\n    // An f64 can have decimals.\n    let price: f64 = 2.5;\n    println!(\"{}\", price * 3.0);\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.7,
+          "messages": "",
+          "ending": "0",
+          "printed": "200 and 5000000000\n-7 degrees\n3 boxes, 2 left over\n7.5"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "200 and 5000000000\n-7 degrees\n3 boxes, 2 left over\n7.5"
+        }
+      }
+    },
+    "option": {
+      "extras": {},
+      "correct": {
+        "source": "/// Finds the name behind a number, if there is one.\nfn name_of(id: u32) -> Option<&'static str> {\n    match id {\n        1 => Some(\"Ada\"),\n        2 => Some(\"Alan\"),\n        _ => None,\n    }\n}\n\n#[unconfined]\nfn main() {\n    // `match` makes you handle both cases.\n    match name_of(1) {\n        Some(name) => println!(\"1 is {name}\"),\n        None => println!(\"1 is nobody\"),\n    }\n\n    // `if let` is for when you only care about one.\n    if let Some(name) = name_of(2) {\n        println!(\"2 is {name}\");\n    }\n\n    // `unwrap_or` gives a value to use in place of None.\n    println!(\"3 is {}\", name_of(3).unwrap_or(\"nobody\"));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.3,
+          "messages": "",
+          "ending": "0",
+          "printed": "1 is Ada\n2 is Alan\n3 is nobody"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "1 is Ada\n2 is Alan\n3 is nobody"
+        }
+      }
+    },
+    "overflow": {
+      "extras": {},
+      "correct": {
+        "source": "/// Adds up the points from two rounds.\nfn total(first: u8, second: u8) -> u16 {\n    first as u16 + second as u16\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Points: {}\", total(200, 100));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.3,
+          "messages": "",
+          "ending": "0",
+          "printed": "Points: 300"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Points: 300"
+        }
+      },
+      "buggy": {
+        "source": "/// Adds up the points from two rounds.\nfn total(first: u8, second: u8) -> u8 {\n    first + second\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Points: {}\", total(200, 100));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.3,
+          "messages": "error: `total` has goals that its tactic doesn't prove\n --> overflow_buggy_on/src/main.rt:2:1\n  |\n2 | fn total(first: u8, second: u8) -> u8 {\n  | ^\n      this-call : ThisCall\n      args : { first : ℕ; second : ℕ; }\n      ranges : { first : args.first < (2 ^ 8); second : args.second < (2 ^ 8); }\n    goal overflow_add-result, line 3 : (args.first + args.second) < (2 ^ 8)\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.first known.args.second) (Prim.Native.Nat.◌^◌ 2 8)`, at `known.args.first`\n      -- = `255`, `known.args.second` = `1`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.overflow_buggy_on.crate.needs use total-overflow_add-result-goal\n      pub total-overflow_add-result {𝓁} : total-overflow_add-result-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      total-overflow_add-result known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Points: 44"
+        }
+      }
+    },
+    "promises_on_closures": {
+      "extras": {},
+      "correct": {
+        "source": "/// Runs a function on 100. The caller proves that it can take that.\nfn try_out<F: Fn(u8) -> u8>(change: &F) -> u8\n    requires { F-Fn.pre change.now 100 }\n    ensures { F-Fn.post change.now 100 result }\n{\n    change(100)\n}\n\n#[unconfined]\nfn main() {\n    let next = |n: u8| -> u8\n        requires { n < 255 }\n        ensures { result ≡ n + 1 }\n    { n + 1 };\n\n    println!(\"{}\", try_out(&next));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 8.9,
+          "messages": "",
+          "ending": "0",
+          "printed": "101"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "101"
+        }
+      },
+      "buggy": {
+        "source": "/// Runs a function on 255. The caller proves that it can take that.\nfn try_out<F: Fn(u8) -> u8>(change: &F) -> u8\n    requires { F-Fn.pre change.now 255 }\n    ensures { F-Fn.post change.now 255 result }\n{\n    change(255)\n}\n\n#[unconfined]\nfn main() {\n    let next = |n: u8| -> u8\n        requires { n < 255 }\n        ensures { result ≡ n + 1 }\n    { n + 1 };\n\n    println!(\"{}\", try_out(&next));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.9,
+          "messages": "error: `main` has goals that its tactic doesn't prove\n  --> promises_on_closures_buggy_on/src/main.rt:10:1\n   |\n10 | fn main() {\n   | ^\n      this-call : ThisCall\n      lock_limit : main-lock_limit ≤ this-call.lock_limit\n      target : Target\n      target-width : address_space target ≡ 2 ^ usize_bits\n      enter_main : { result : ⊤; }\n    goal println!try_out-requires, line 16 : ⟦F-Fn.pre change.now 255⟧ where change = { now = { }; }\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.promises_on_closures_buggy_on.crate.needs use main-println!try_out-requires-goal\n      pub main-println!try_out-requires {𝓁} : main-println!try_out-requires-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      main-println!try_out-requires known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "0"
+        }
+      }
+    },
+    "promises_on_traits": {
+      "extras": {},
+      "correct": {
+        "source": "trait Item {\n    ghost cost: { Self → ℕ };\n\n    /// The price in cents.\n    fn price(&self) -> u32\n        ensures { result ≡ cost self.now };\n}\n\n#[derive(Drop)]\nstruct Apples {\n    count: u8,\n}\n\nimpl Item for Apples {\n    ghost cost = { λ it. it.count * 40 };\n\n    fn price(&self) -> u32 {\n        self.count as u32 * 40\n    }\n}\n\n#[derive(Drop)]\nstruct Bread;\n\nimpl Item for Bread {\n    ghost cost = { λ it. 350 };\n\n    fn price(&self) -> u32 {\n        350\n    }\n}\n\n#[unconfined]\nfn main() {\n    println!(\"3 apples: {}\", Apples { count: 3 }.price());\n    println!(\"Bread: {}\", Bread.price());\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "3 apples: 120\nBread: 350"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "3 apples: 120\nBread: 350"
+        }
+      },
+      "buggy": {
+        "source": "trait Item {\n    ghost cost: { Self → ℕ };\n\n    /// The price in cents.\n    fn price(&self) -> u32\n        ensures { result ≡ cost self.now };\n}\n\n#[derive(Drop)]\nstruct Apples {\n    count: u8,\n}\n\nimpl Item for Apples {\n    ghost cost = { λ it. it.count * 40 };\n\n    fn price(&self) -> u32 {\n        self.count as u32 * 40\n    }\n}\n\n#[derive(Drop)]\nstruct Bread;\n\nimpl Item for Bread {\n    ghost cost = { λ it. 350 };\n\n    fn price(&self) -> u32 {\n        35\n    }\n}\n\n#[unconfined]\nfn main() {\n    println!(\"3 apples: {}\", Apples { count: 3 }.price());\n    println!(\"Bread: {}\", Bread.price());\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.2,
+          "messages": "error: `impl-Item-for-Bread-price` has goals that its tactic doesn't prove\n  --> promises_on_traits_buggy_on/src/main.rt:28:5\n   |\n28 |     fn price(&self) -> u32 {\n   |     ^\n      this-call : ThisCall\n      args : { self : RefValue Bread-Value; }\n    goal returns, line 29 : ⟦result ≡ cost self.now⟧ where self = args.self, result = 35\n      -- change the statement, or bring in a hypothesis that makes it hold — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.promises_on_traits_buggy_on.contracts.impl-Item-for-Bread-price-ensures-as-written {𝓁} record {} known.this-call known.args.self 35`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.promises_on_traits_buggy_on.crate.needs use impl-Item-for-Bread-price-returns-goal\n      pub impl-Item-for-Bread-price-returns {𝓁} : impl-Item-for-Bread-price-returns-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      impl-Item-for-Bread-price-returns known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "3 apples: 120\nBread: 35"
+        }
+      }
+    },
+    "proving_a_step": {
+      "extras": {},
+      "correct": {
+        "source": "/// Adds up the numbers from 1 to n.\nfn sum_to(n: u8) -> u32\n    ensures { result * 2 ≡ n * (n + 1) }\n{\n    if n == 0 {\n        return 0;\n    }\n    let before = n - 1;\n    prove! { n ≡ before + 1 };\n    n as u32 + sum_to(before)\n}\n\n#[unconfined]\nfn main() {\n    println!(\"From 1 to 4: {}\", sum_to(4));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.3,
+          "messages": "",
+          "ending": "0",
+          "printed": "From 1 to 4: 10"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "From 1 to 4: 10"
+        }
+      },
+      "buggy": {
+        "source": "/// Adds up the numbers from 1 to n.\nfn sum_to(n: u8) -> u32\n    ensures { result * 2 ≡ n * (n + 1) }\n{\n    if n == 0 {\n        return 0;\n    }\n    let before = n - 1;\n    n as u32 + sum_to(before)\n}\n\n#[unconfined]\nfn main() {\n    println!(\"From 1 to 4: {}\", sum_to(4));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.2,
+          "messages": "error: `sum_to` has goals that its tactic doesn't prove\n --> proving_a_step_buggy_on/src/main.rt:2:1\n  |\n2 | fn sum_to(n: u8) -> u32\n  | ^\n      this-call : ThisCall\n      args : { n : ℕ; }\n      ranges : { n : args.n < (2 ^ 8); }\n      if-n-eq0 : { is : args.n ≡ 0; }\n      -- no longer known: if-n-eq0\n      if-n-eq0 : { is : ¬ (args.n ≡ 0); }\n      before-2 : { result : ℕ; is : before-2.result ≡ args.n - 1; range : before-2.result < (2 ^ 8); }\n      sum_to : { result : ℕ; ensures : { value : ⟦result * 2 ≡ n * (n + 1)⟧ where n = before-2.result, result = sum_to.result; }; range : sum_to.result < (2 ^ 32); }\n    goal returns, line 9 : ⟦result * 2 ≡ n * (n + 1)⟧ where n = args.n, result = args.n + sum_to.result\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.proving_a_step_buggy_on.crate.needs use sum_to-returns-goal\n      pub sum_to-returns {𝓁} : sum_to-returns-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      sum_to-returns known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "From 1 to 4: 10"
+        }
+      }
+    },
+    "reading_a_goal": {
+      "extras": {},
+      "correct": {
+        "source": "/// How many boxes you need for some eggs.\nfn boxes(eggs: u32, size: u32) -> u32 {\n    if eggs == 0 || size == 0 {\n        return 0;\n    }\n    (eggs - 1) / size + 1\n}\n\n#[unconfined]\nfn main() {\n    println!(\"13 eggs: {} boxes of 6\", boxes(13, 6));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.3,
+          "messages": "",
+          "ending": "0",
+          "printed": "13 eggs: 3 boxes of 6"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "13 eggs: 3 boxes of 6"
+        }
+      },
+      "buggy": {
+        "source": "/// How many boxes you need for some eggs.\nfn boxes(eggs: u32, size: u32) -> u32 {\n    (eggs + size - 1) / size\n}\n\n#[unconfined]\nfn main() {\n    println!(\"13 eggs: {} boxes of 6\", boxes(13, 6));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.3,
+          "messages": "error: `boxes` has goals that its tactic doesn't prove\n --> reading_a_goal_buggy_on/src/main.rt:2:1\n  |\n2 | fn boxes(eggs: u32, size: u32) -> u32 {\n  | ^\n      this-call : ThisCall\n      args : { eggs : ℕ; size : ℕ; }\n      ranges : { eggs : args.eggs < (2 ^ 32); size : args.size < (2 ^ 32); }\n    goal overflow_add-result, line 3 : (args.eggs + args.size) < (2 ^ 32)\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.eggs known.args.size) (Prim.Native.Nat.◌^◌ 2 32)`, at `known.args.eggs`\n      -- = `4294967295`, `known.args.size` = `1`\n    goal overflow_sub-result, line 3 : 1 ≤ (args.eggs + args.size)\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ 1 (Prim.Native.Nat.◌+◌ known.args.eggs known.args.size)`, at `known.args.eggs` = `0`, `known.args.size`\n      -- = `0`\n    goal nonzero_div-result, line 3 : 0 < args.size\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ 0 known.args.size`, at `known.args.size` = `0`, `known.args.eggs` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.reading_a_goal_buggy_on.crate.needs use boxes-overflow_add-result-goal\n      pub boxes-overflow_add-result {𝓁} : boxes-overflow_add-result-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      boxes-overflow_add-result known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "13 eggs: 3 boxes of 6"
+        }
+      }
+    },
+    "recursion": {
+      "extras": {
+        "invariants": "from RattleGenerated.Prelude use ThisTarget\nmod invariants ⦃this_target : ThisTarget⦄ where\n\nfrom Prim.Native.Nat use ℕ\n\n-- The size has to get smaller with every call.\nabbrev pub is_even-size : ℕ → ℕ\nis_even-size n = n\n"
+      },
+      "correct": {
+        "source": "/// Says whether a number is even, by calling itself.\n#[total]\nfn is_even(n: u32) -> bool {\n    if n == 0 {\n        true\n    } else if n == 1 {\n        false\n    } else {\n        is_even(n - 2)\n    }\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Is 10 even? {}\", is_even(10));\n    println!(\"Is 7 even? {}\", is_even(7));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "Is 10 even? true\nIs 7 even? false"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Is 10 even? true\nIs 7 even? false"
+        }
+      },
+      "buggy": {
+        "source": "/// Says whether a number is even, by calling itself.\n#[total]\nfn is_even(n: u32) -> bool {\n    if n == 0 {\n        true\n    } else {\n        is_even(n - 2)\n    }\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Is 10 even? {}\", is_even(10));\n    println!(\"Is 7 even? {}\", is_even(7));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.2,
+          "messages": "error: `is_even` has goals that its tactic doesn't prove\n --> recursion_buggy_on/src/main.rt:3:1\n  |\n3 | fn is_even(n: u32) -> bool {\n  | ^\n      this-call : ThisCall\n      args : { n : ℕ; }\n      ranges : { n : args.n < (2 ^ 32); }\n      if-n-eq0 : { is : ¬ (args.n ≡ 0); }\n    goal overflow_sub-result, line 7 : 2 ≤ args.n\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ 2 known.args.n`, at `known.args.n` = `1`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.recursion_buggy_on.crate.needs use is_even-overflow_sub-result-goal\n      pub is_even-overflow_sub-result {𝓁} : is_even-overflow_sub-result-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      is_even-overflow_sub-result known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "SIGTRAP",
+          "printed": "Is 10 even? true"
+        }
+      }
+    },
+    "requirements": {
+      "extras": {},
+      "correct": {
+        "source": "/// How many pages are left in a book.\nfn pages_left(pages: u32, read: u32) -> u32\n    requires { read ≤ pages }\n{\n    pages - read\n}\n\n#[unconfined]\nfn report(pages: u32, read: u32) {\n    if read <= pages {\n        println!(\"{} pages left\", pages_left(pages, read));\n    } else {\n        println!(\"That's more than the whole book\");\n    }\n}\n\n#[unconfined]\nfn main() {\n    report(300, 120);\n    report(300, 310);\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.3,
+          "messages": "",
+          "ending": "0",
+          "printed": "180 pages left\nThat's more than the whole book"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "180 pages left\nThat's more than the whole book"
+        }
+      },
+      "buggy": {
+        "source": "/// How many pages are left in a book.\nfn pages_left(pages: u32, read: u32) -> u32\n    requires { read ≤ pages }\n{\n    pages - read\n}\n\n#[unconfined]\nfn report(pages: u32, read: u32) {\n    println!(\"{} pages left\", pages_left(pages, read));\n}\n\n#[unconfined]\nfn main() {\n    report(300, 120);\n    report(300, 310);\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.3,
+          "messages": "error: `report` has goals that its tactic doesn't prove\n --> requirements_buggy_on/src/main.rt:9:1\n  |\n9 | fn report(pages: u32, read: u32) {\n  | ^\n      this-call : ThisCall\n      args : { pages : ℕ; read : ℕ; }\n      target : Target\n      target-width : address_space target ≡ 2 ^ usize_bits\n      ranges : { pages : args.pages < (2 ^ 32); read : args.read < (2 ^ 32); }\n    goal println!pages_left-requires, line 10 : ⟦read ≤ pages⟧ where pages = args.pages, read = args.read\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.requirements_buggy_on.crate.needs use report-println!pages_left-requires-goal\n      pub report-println!pages_left-requires {𝓁} : report-println!pages_left-requires-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      report-println!pages_left-requires known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "180 pages left\n4294967286 pages left"
+        }
+      }
+    },
+    "running_out_of_stack": {
+      "extras": {
+        "invariants": "from RattleGenerated.Prelude use ThisTarget\nmod invariants ⦃this_target : ThisTarget⦄ where\n\nfrom Prim.Native.Nat use ℕ\n\n-- The size has to get smaller with every call.\nabbrev pub take_turns-size : ℕ → ℕ\ntake_turns-size n = n\n"
+      },
+      "correct": {
+        "source": "/// Takes numbers away in turn: 5 - (4 - (3 - (2 - 1))).\n#[total]\nfn take_turns(n: u32) -> u32\n    ensures { result ≡ n / 2 + n % 2 }\n{\n    n / 2 + n % 2\n}\n\n#[unconfined]\nfn main() {\n    println!(\"{}\", take_turns(5));\n    println!(\"{}\", take_turns(100_000_000));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "3\n50000000"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "3\n50000000"
+        }
+      },
+      "buggy": {
+        "source": "/// Takes numbers away in turn: 5 - (4 - (3 - (2 - 1))).\n#[total]\nfn take_turns(n: u32) -> u32\n    ensures { result ≡ n / 2 + n % 2 }\n{\n    if n == 0 {\n        return 0;\n    }\n    n - take_turns(n - 1)\n}\n\n#[unconfined]\nfn main() {\n    println!(\"{}\", take_turns(5));\n    println!(\"{}\", take_turns(100_000_000));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.5,
+          "messages": "",
+          "ending": "SIGTRAP",
+          "printed": "3"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "SIGTRAP",
+          "printed": "3"
+        }
+      }
+    },
+    "sharing_data": {
+      "extras": {},
+      "correct": {
+        "source": "use std::thread;\n\nfn highest(numbers: &[u32]) -> u32 {\n    let mut best = 0;\n    for &number in numbers {\n        if number > best {\n            best = number;\n        }\n    }\n    best\n}\n\n#[unconfined]\nfn main() {\n    let numbers = [4, 19, 7, 12, 31, 5];\n    let (left, right) = numbers.split_at(3);\n\n    // Every thread ends before `scope` does, so they can all borrow the list.\n    let (a, b) = thread::scope(|s| {\n        let first = s.spawn(|| highest(left));\n        let second = s.spawn(|| highest(right));\n        (first.join(), second.join())\n    });\n    println!(\"Left {a}, right {b}\");\n    println!(\"The list is still here: {:?}\", numbers);\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.7,
+          "messages": "",
+          "ending": "0",
+          "printed": "Left 19, right 31\nThe list is still here: [4, 19, 7, 12, 31, 5]"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Left 19, right 31\nThe list is still here: [4, 19, 7, 12, 31, 5]"
+        }
+      }
+    },
+    "simpler_views": {
+      "extras": {},
+      "correct": {
+        "source": "use std::marker::Model;\n\n/// A counter that shows two digits.\n#[derive(Drop)]\nstruct Counter {\n    tens: u8,\n    ones: u8,\n    ghost digits: { tens ≤ 9 × ones ≤ 9 },\n}\n\nimpl Model for Counter {\n    ghost Value = { ℕ };\n    ghost Counter = { λ tens ones. tens * 10 + ones };\n}\n\nimpl Counter {\n    fn add_one(&mut self)\n        requires { self.old < 99 }\n        ensures { self.new ≡ self.old + 1 }\n    {\n        if self.ones < 9 {\n            self.ones += 1;\n        } else {\n            self.ones = 0;\n            self.tens += 1;\n        }\n    }\n}\n\n#[unconfined]\nfn main() {\n    let mut counter = Counter { tens: 1, ones: 9 };\n    counter.add_one();\n    println!(\"After 19 comes {}{}\", counter.tens, counter.ones);\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "After 19 comes 20"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "After 19 comes 20"
+        }
+      },
+      "buggy": {
+        "source": "use std::marker::Model;\n\n/// A counter that shows two digits.\n#[derive(Drop)]\nstruct Counter {\n    tens: u8,\n    ones: u8,\n    ghost digits: { tens ≤ 9 × ones ≤ 9 },\n}\n\nimpl Model for Counter {\n    ghost Value = { ℕ };\n    ghost Counter = { λ tens ones. tens * 10 + ones };\n}\n\nimpl Counter {\n    fn add_one(&mut self)\n        requires { self.old < 99 }\n        ensures { self.new ≡ self.old + 1 }\n    {\n        if self.ones < 9 {\n            self.ones += 1;\n        } else {\n            self.ones = 0;\n        }\n    }\n}\n\n#[unconfined]\nfn main() {\n    let mut counter = Counter { tens: 1, ones: 9 };\n    counter.add_one();\n    println!(\"After 19 comes {}{}\", counter.tens, counter.ones);\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.2,
+          "messages": "error: `impl-Counter-add_one` has goals that its tactic doesn't prove\n  --> simpler_views_buggy_on/src/main.rt:17:5\n   |\n17 |     fn add_one(&mut self)\n   |     ^\n      this-call : ThisCall\n      args : { self : MutValue Counter-Value; }\n      requires : ⟦self.old < 99⟧ where self = args.self\n      fields_of-self : { tens : ℕ; ones : ℕ; is : args.self.old ≡ Counter-make-Counter fields_of-self.tens fields_of-self.ones; }\n      ranges-fields_of-self : { self-tens : fields_of-self.tens < (2 ^ 8); self-ones : fields_of-self.ones < (2 ^ 8); }\n      invariant_of-self : Counter-invariant-Counter-as-written fields_of-self.tens fields_of-self.ones\n      if-ones-lt9 : { is : fields_of-self.ones < 9; }\n      -- no longer known: if-ones-lt9\n      if-ones-lt9 : { self-ones : ℕ; branch :\n      | inl way\n        if-ones-lt9 : { is : fields_of-self.ones < 9; }\n        self-ones-is : if-ones-lt9.self-ones ≡ fields_of-self.ones + 1\n      | inr way\n        if-ones-lt9 : { is : 9 ≤ fields_of-self.ones; }\n        self-ones-is : if-ones-lt9.self-ones ≡ 0\n      }\n      ranges-if-ones-lt9 : { self-ones : if-ones-lt9.self-ones < (2 ^ 8); }\n      end-self : args.self.new ≡ Counter-make-Counter fields_of-self.tens if-ones-lt9.self-ones\n    goal returns, line 25 : ⟦self.new ≡ self.old + 1⟧ where self = args.self\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.simpler_views_buggy_on.crate.contracts.impl-Counter-add_one-ensures-as-written {𝓁} record {} known.this-call known.args.self record {}`\n      -- at `known.args.self.old` = `9`, `known.args.self.new` = `0`, `known.fields_of-self.ones` = `9`, `known.fields_of-self.tens` = `0`, `known.if-ones-lt9.self-ones` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.simpler_views_buggy_on.crate.needs use impl-Counter-add_one-returns-goal\n      pub impl-Counter-add_one-returns {𝓁} : impl-Counter-add_one-returns-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      impl-Counter-add_one-returns known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "After 19 comes 10"
+        }
+      }
+    },
+    "skipped_proofs": {
+      "extras": {},
+      "correct": {
+        "source": "/// How many are left after a sale.\nfn left(stock: u32, sold: u32) -> u32\n    requires { sold ≤ stock }\n{\n    stock - sold\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Pens: {}\", left(8, 3));\n    println!(\"Cups: {}\", left(5, 2));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "Pens: 5\nCups: 3"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Pens: 5\nCups: 3"
+        }
+      },
+      "buggy": {
+        "source": "/// How many are left after a sale.\nfn left(stock: u32, sold: u32) -> u32\n    requires { sold ≤ stock }\n{\n    stock - sold\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Pens: {}\", left(8, 3));\n    println!(\"Cups: {}\", left(2, 5));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.4,
+          "messages": "error: `main` has goals that its tactic doesn't prove\n --> skipped_proofs_buggy_on/src/main.rt:9:1\n  |\n9 | fn main() {\n  | ^\n      this-call : ThisCall\n      lock_limit : main-lock_limit ≤ this-call.lock_limit\n      target : Target\n      target-width : address_space target ≡ 2 ^ usize_bits\n      enter_main : { result : ⊤; }\n      println!left : { result : ℕ; range : println!left.result < (2 ^ 32); }\n      println!borrow-begin : { new : option-Option-Value fmt-printing-Printer-Value; }\n      println!begin : { result : MutValue fmt-printing-Printer-Value; range-invariant : fmt-printing-Printer-invariant-as-written println!begin.result.old; }\n      println!display : { result : MutValue fmt-printing-Printer-Value; range-invariant; }\n      println!print : { result : ⊤; }\n      drop-value : ⟦dropped self⟧ where self = println!borrow-begin.new\n    goal println!left-2-requires, line 11 : ⟦sold ≤ stock⟧ where stock = 2, sold = 5\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.skipped_proofs_buggy_on.crate.needs use main-println!left-2-requires-goal\n      pub main-println!left-2-requires {𝓁} : main-println!left-2-requires-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      main-println!left-2-requires known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Pens: 5\nCups: 4294967293"
+        }
+      }
+    },
+    "slices": {
+      "extras": {},
+      "correct": {
+        "source": "#[unconfined]\nfn show(name: &str, numbers: &[u32]) {\n    println!(\"{name}: {:?}\", numbers);\n}\n\n#[unconfined]\nfn main() {\n    let numbers = [10, 20, 30, 40, 50];\n\n    show(\"All\", &numbers);\n    show(\"From 1, up to 3\", &numbers[1..3]);\n    show(\"From 3 on\", &numbers[3..]);\n\n    // Text has slices too.\n    let word = \"Rattlesnake\";\n    println!(\"{}\", &word[..6]);\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "All: [10, 20, 30, 40, 50]\nFrom 1, up to 3: [20, 30]\nFrom 3 on: [40, 50]\nRattle"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "All: [10, 20, 30, 40, 50]\nFrom 1, up to 3: [20, 30]\nFrom 3 on: [40, 50]\nRattle"
+        }
+      }
+    },
+    "slicing_text": {
+      "extras": {},
+      "correct": {
+        "source": "/// The first letter of a name.\nfn initial(name: &str) -> char {\n    name.chars().next().unwrap_or('?')\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Initial: {}\", initial(\"Émile\"));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Initial: É"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Initial: É"
+        }
+      },
+      "buggy": {
+        "source": "/// The first letter of a name.\nfn initial(name: &str) -> &str {\n    &name[..1]\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Initial: {}\", initial(\"Émile\"));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.3,
+          "messages": "error: `initial` has goals that its tactic doesn't prove\n --> slicing_text_buggy_on/src/main.rt:2:1\n  |\n2 | fn initial(name: &str) -> &str {\n  | ^\n      this-call : ThisCall\n      args : { name : str-RefStr-Value; }\n      target : Target\n      target-width : address_space target ≡ 2 ^ usize_bits\n      ranges : { name-facts : str-RefStr-facts target args.name; }\n    goal index-requires, line 3 : ⟦fits self slice⟧ where self = { end = 1; }, slice = args.name\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.slicing_text_buggy_on.crate.needs use initial-index-requires-goal\n      pub initial-index-requires {𝓁} : initial-index-requires-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      initial-index-requires known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Initial: �"
+        }
+      }
+    },
+    "starting_from_rust": {
+      "extras": {},
+      "correct": {
+        "source": "#![dialect(Rust)]\n\n/// The longest word in a text.\nfn longest(text: &str) -> &str {\n    text.split_whitespace().max_by_key(|it| it.len()).unwrap_or(\"\")\n}\n\nfn main() {\n    println!(\"Longest: {}\", longest(\"the quick brown snake\"));\n    println!(\"Longest: {:?}\", longest(\"\"));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 6.8,
+          "messages": "",
+          "ending": "0",
+          "printed": "Longest: snake\nLongest: \"\""
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Longest: snake\nLongest: \"\""
+        }
+      },
+      "buggy": {
+        "source": "#![dialect(Rust)]\n\n/// The longest word in a text.\nfn longest(text: &str) -> &str {\n    text.split_whitespace().max_by_key(|it| it.len()).unwrap()\n}\n\nfn main() {\n    println!(\"Longest: {}\", longest(\"the quick brown snake\"));\n    println!(\"Longest: {:?}\", longest(\"\"));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 7.0,
+          "messages": "",
+          "ending": "SIGILL",
+          "printed": "Longest: snake\npanicked at src/main.rt:5:55:\ncalled `Option::unwrap()` on a `None` value"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "SIGILL",
+          "printed": "Longest: snake\npanicked at src/main.rt:5:55:\ncalled `Option::unwrap()` on a `None` value"
+        }
+      }
+    },
+    "starting_threads": {
+      "extras": {},
+      "correct": {
+        "source": "use std::thread;\n\nfn count_vowels(text: &str) -> usize {\n    text.chars().filter(|it| \"aeiou\".contains(*it)).count()\n}\n\n#[unconfined]\nfn main() {\n    // `spawn` starts a thread, and goes on without waiting for it.\n    let worker = thread::spawn(|| count_vowels(\"a very long book\"));\n    println!(\"Counting...\");\n\n    // `join` waits for the thread and takes its result.\n    let vowels = worker.join();\n    println!(\"{vowels} vowels\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.7,
+          "messages": "",
+          "ending": "0",
+          "printed": "Counting...\n5 vowels"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Counting...\n5 vowels"
+        }
+      }
+    },
+    "structs": {
+      "extras": {},
+      "correct": {
+        "source": "#[derive(Drop)]\nstruct Book {\n    title: String,\n    pages: u32,\n    finished: bool,\n}\n\n#[unconfined]\nfn main() {\n    let mut book = Book {\n        title: String::from(\"Emma\"),\n        pages: 474,\n        finished: false,\n    };\n    println!(\"{} has {} pages\", book.title, book.pages);\n\n    book.finished = true;\n    println!(\"Finished: {}\", book.finished);\n\n    // Take only the fields that you want.\n    let Book { title, .. } = &book;\n    println!(\"Next, something like {title}\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Emma has 474 pages\nFinished: true\nNext, something like Emma"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Emma has 474 pages\nFinished: true\nNext, something like Emma"
+        }
+      }
+    },
+    "tests": {
+      "extras": {},
+      "correct": {
+        "source": "/// Rounds a price in cents up to whole dollars.\npub fn round_up(cents: u16) -> u32 {\n    (cents as u32 + 99) / 100 * 100\n}\n\n#[cfg(test)]\nmod tests {\n    use super::round_up;\n\n    #[test]\n    fn rounds_up() {\n        assert!(round_up(250) == 300);\n    }\n\n    #[test]\n    fn keeps_whole_dollars() {\n        assert!(round_up(300) == 300);\n    }\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 11.8,
+          "messages": "",
+          "ending": "0",
+          "printed": "ok      tests::rounds_up\nok      tests::keeps_whole_dollars\n2 passed, 0 failed"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "ok      tests::rounds_up\nok      tests::keeps_whole_dollars\n2 passed, 0 failed"
+        }
+      },
+      "buggy": {
+        "source": "/// Rounds a price in cents up to whole dollars.\npub fn round_up(cents: u16) -> u32 {\n    (cents as u32 / 100 + 1) * 100\n}\n\n#[cfg(test)]\nmod tests {\n    use super::round_up;\n\n    #[test]\n    fn rounds_up() {\n        assert!(round_up(250) == 300);\n    }\n\n    #[test]\n    fn keeps_whole_dollars() {\n        assert!(round_up(300) == 300);\n    }\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 11.3,
+          "messages": "",
+          "ending": "1",
+          "printed": "ok      tests::rounds_up\nFAILED  tests::keeps_whole_dollars: panicked\n1 passed, 1 failed"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.6,
+          "messages": "",
+          "ending": "1",
+          "printed": "ok      tests::rounds_up\nFAILED  tests::keeps_whole_dollars: panicked\n1 passed, 1 failed"
+        }
+      }
+    },
+    "text": {
+      "extras": {},
+      "correct": {
+        "source": "#[unconfined]\nfn main() {\n    // A String can grow.\n    let mut greeting = String::from(\"Good\");\n    greeting.push_str(\" morning\");\n    greeting.push('!');\n    println!(\"{greeting}\");\n\n    // A &str is text that you only look at.\n    let name: &str = \"Zoé\";\n    println!(\"{name} has {} letters in {} bytes\", name.chars().count(), name.len());\n\n    // `format!` puts text together without printing it.\n    let line = format!(\"{greeting} {name}\");\n    println!(\"{}\", line.to_uppercase());\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 6.0,
+          "messages": "",
+          "ending": "0",
+          "printed": "Good morning!\nZoé has 3 letters in 4 bytes\nGOOD MORNING! ZOÉ"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Good morning!\nZoé has 3 letters in 4 bytes\nGOOD MORNING! ZOÉ"
+        }
+      }
+    },
+    "traits": {
+      "extras": {},
+      "correct": {
+        "source": "trait Animal {\n    fn name(&self) -> String;\n\n    // A type can use this one as it is, or write its own.\n    fn greet(&self) -> String {\n        format!(\"{} says nothing\", self.name())\n    }\n}\n\n#[derive(Drop)]\nstruct Dog;\n\n#[derive(Drop)]\nstruct Fish {\n    color: String,\n}\n\nimpl Animal for Dog {\n    fn name(&self) -> String {\n        String::from(\"The dog\")\n    }\n\n    fn greet(&self) -> String {\n        String::from(\"Woof!\")\n    }\n}\n\nimpl Animal for Fish {\n    fn name(&self) -> String {\n        format!(\"The {} fish\", self.color)\n    }\n}\n\n#[unconfined]\nfn main() {\n    let dog = Dog;\n    let fish = Fish { color: String::from(\"blue\") };\n\n    // `dyn` lets one list hold different types.\n    let animals: [&dyn Animal; 2] = [&dog, &fish];\n    for animal in animals {\n        println!(\"{}\", animal.greet());\n    }\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "Woof!\nThe blue fish says nothing"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Woof!\nThe blue fish says nothing"
+        }
+      }
+    },
+    "type_rules": {
+      "extras": {},
+      "correct": {
+        "source": "#[derive(Drop)]\nstruct Percent {\n    value: u8,\n    ghost at_most_100: { value ≤ 100 },\n}\n\nfn percent(value: u8) -> Percent {\n    if value > 100 {\n        return Percent { value: 100 };\n    }\n    Percent { value }\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Battery: {}%\", percent(80).value);\n    println!(\"Battery: {}%\", percent(130).value);\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Battery: 80%\nBattery: 100%"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Battery: 80%\nBattery: 100%"
+        }
+      },
+      "buggy": {
+        "source": "#[derive(Drop)]\nstruct Percent {\n    value: u8,\n    ghost at_most_100: { value ≤ 100 },\n}\n\nfn percent(value: u8) -> Percent {\n    Percent { value }\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Battery: {}%\", percent(80).value);\n    println!(\"Battery: {}%\", percent(130).value);\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.1,
+          "messages": "error: `percent` has goals that its tactic doesn't prove\n --> type_rules_buggy_on/src/main.rt:7:1\n  |\n7 | fn percent(value: u8) -> Percent {\n  | ^\n      this-call : ThisCall\n      args : { value : ℕ; }\n      ranges : { value : args.value < (2 ^ 8); }\n    goal invariant_of-result, line 8 : Percent-invariant-as-written { value = args.value; }\n      -- the invariant of `Percent` is ⟦at_most_100 : value ≤ 100⟧\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.value 100`, at `known.args.value` = `101`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.type_rules_buggy_on.crate.needs use percent-invariant_of-result-goal\n      pub percent-invariant_of-result {𝓁} : percent-invariant_of-result-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      percent-invariant_of-result known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Battery: 80%\nBattery: 130%"
+        }
+      }
+    },
+    "using_values_up": {
+      "extras": {},
+      "correct": {
+        "source": "/// A parcel that someone is waiting for.\nstruct Parcel {\n    address: String,\n}\n\n#[unconfined]\nfn deliver(parcel: Parcel) {\n    // Taking a value apart uses it up.\n    let Parcel { address } = parcel;\n    println!(\"Delivered to {address}\");\n}\n\n#[unconfined]\nfn main() {\n    let parcel = Parcel { address: String::from(\"12 Elm Street\") };\n    deliver(parcel);\n    println!(\"Done for today\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Delivered to 12 Elm Street\nDone for today"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Delivered to 12 Elm Street\nDone for today"
+        }
+      },
+      "buggy": {
+        "source": "/// A parcel that someone is waiting for.\nstruct Parcel {\n    address: String,\n}\n\n#[unconfined]\nfn deliver(parcel: Parcel) {\n    // Taking a value apart uses it up.\n    let Parcel { address } = parcel;\n    println!(\"Delivered to {address}\");\n}\n\n#[unconfined]\nfn main() {\n    let parcel = Parcel { address: String::from(\"12 Elm Street\") };\n    println!(\"Done for today\");\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 0.5,
+          "messages": "error: a value that can't be dropped is lost here; pass it on, or give its type `Drop` by a derive or a bound\n  --> using_values_up_buggy_on/src/main.rt:16:5\n   |\n16 |     println!(\"Done for today\");\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^\nnote: the value is at using_values_up_buggy_on/src/main.rt:15:9\n   |\n15 |     let parcel = Parcel { address: String::from(\"12 Elm Street\") };\n   |         ^^^^^^\nfound 1 error"
+        },
+        "off": {
+          "built": false,
+          "seconds": 0.4,
+          "messages": "error: a value that can't be dropped is lost here; pass it on, or give its type `Drop` by a derive or a bound\n  --> using_values_up_buggy_off/src/main.rt:16:5\n   |\n16 |     println!(\"Done for today\");\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^\nnote: the value is at using_values_up_buggy_off/src/main.rt:15:9\n   |\n15 |     let parcel = Parcel { address: String::from(\"12 Elm Street\") };\n   |         ^^^^^^\nfound 1 error"
+        }
+      }
+    },
+    "variables": {
+      "extras": {},
+      "correct": {
+        "source": "const LIVES: u8 = 3;\n\n#[unconfined]\nfn main() {\n    let name = \"Ada\";\n    println!(\"Hello, {name}!\");\n\n    // `mut` lets a variable change.\n    let mut score = 10;\n    score += 5;\n    println!(\"Score: {score}\");\n\n    // You can use a name again, even for another type.\n    let score = \"fifteen\";\n    println!(\"Score: {score}\");\n\n    // You can also write the type yourself.\n    let level: u32 = 7;\n    println!(\"Level {level}, {LIVES} lives\");\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.3,
+          "messages": "",
+          "ending": "0",
+          "printed": "Hello, Ada!\nScore: 15\nScore: fifteen\nLevel 7, 3 lives"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Hello, Ada!\nScore: 15\nScore: fifteen\nLevel 7, 3 lives"
+        }
+      }
+    },
+    "weak_promises": {
+      "extras": {},
+      "stronger": {
+        "source": "/// Rounds a number down to a whole ten.\nfn round_down(n: u32) -> u32\n    ensures { result ≤ n × n < result + 10 × result % 10 ≡ 0 }\n{\n    n / 10\n}\n\n#[unconfined]\nfn main() {\n    println!(\"47 becomes {}\", round_down(47));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.2,
+          "messages": "error: `round_down` has goals that its tactic doesn't prove\n --> weak_promises_stronger_on/src/main.rt:2:1\n  |\n2 | fn round_down(n: u32) -> u32\n  | ^\n      this-call : ThisCall\n      args : { n : ℕ; }\n      ranges : { n : args.n < (2 ^ 32); }\n    goal returns, line 5 : ⟦result ≤ n × n < result + 10 × result % 10 ≡ 0⟧ where n = args.n, result = args.n / 10\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ known.args.n (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌/◌ known.args.n 10) 10)`\n      -- at `Prim.Native.Nat.◌/◌ known.args.n 10` = `1`, `known.args.n` = `11`, `Prim.Native.Nat.◌%◌ known.args.n 10` = `1`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.weak_promises_stronger_on.crate.needs use round_down-returns-goal\n      pub round_down-returns {𝓁} : round_down-returns-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      round_down-returns known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "47 becomes 4"
+        }
+      },
+      "correct": {
+        "source": "/// Rounds a number down to a whole ten.\nfn round_down(n: u32) -> u32\n    ensures { result ≤ n × n < result + 10 × result % 10 ≡ 0 }\n{\n    n / 10 * 10\n}\n\n#[unconfined]\nfn main() {\n    println!(\"47 becomes {}\", round_down(47));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "47 becomes 40"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "47 becomes 40"
+        }
+      },
+      "buggy": {
+        "source": "/// Rounds a number down to a whole ten.\nfn round_down(n: u32) -> u32\n    ensures { result ≤ n }\n{\n    n / 10\n}\n\n#[unconfined]\nfn main() {\n    println!(\"47 becomes {}\", round_down(47));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.6,
+          "messages": "",
+          "ending": "0",
+          "printed": "47 becomes 4"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "47 becomes 4"
+        }
+      }
+    },
+    "your_first_promise": {
+      "extras": {},
+      "correct": {
+        "source": "/// Doubles a number.\nfn double(n: u8) -> u16\n    ensures { result ≡ n * 2 }\n{\n    n as u16 * 2\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Double 2 is {}\", double(2));\n    println!(\"Double 5 is {}\", double(5));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 5.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "Double 2 is 4\nDouble 5 is 10"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Double 2 is 4\nDouble 5 is 10"
+        }
+      },
+      "buggy": {
+        "source": "/// Doubles a number.\nfn double(n: u8) -> u16\n    ensures { result ≡ n * 2 }\n{\n    n as u16 + 2\n}\n\n#[unconfined]\nfn main() {\n    println!(\"Double 2 is {}\", double(2));\n    println!(\"Double 5 is {}\", double(5));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.3,
+          "messages": "error: `double` has goals that its tactic doesn't prove\n --> your_first_promise_buggy_on/src/main.rt:2:1\n  |\n2 | fn double(n: u8) -> u16\n  | ^\n      this-call : ThisCall\n      args : { n : ℕ; }\n      ranges : { n : args.n < (2 ^ 8); }\n    goal returns, line 5 : ⟦result ≡ n * 2⟧ where n = args.n, result = args.n + 2\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.your_first_promise_buggy_on.crate.contracts.double-ensures-as-written {𝓁} record {} known.this-call known.args.n (Prim.Native.Nat.◌+◌ known.args.n 2)`\n      -- at `known.args.n` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.your_first_promise_buggy_on.crate.needs use double-returns-goal\n      pub double-returns {𝓁} : double-returns-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      double-returns known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "Double 2 is 4\nDouble 5 is 7"
+        }
+      }
+    },
+    "your_own_definitions": {
+      "extras": {
+        "specs": "from Prim.Native.Nat use ℕ, ◌-◌, ◌*◌\n\n-- 2 for each day after the first 14. In math, 10 - 14 is 0.\nabbrev pub fee : ℕ → ℕ\nfee days = (days - 14) * 2\n"
+      },
+      "correct": {
+        "source": "/// What you owe for bringing a book back after some days.\nfn late_fee(days: u16) -> u32\n    ensures { result ≡ specs.fee days }\n{\n    if days > 14 {\n        (days as u32 - 14) * 2\n    } else {\n        0\n    }\n}\n\n#[unconfined]\nfn main() {\n    println!(\"After 10 days: {}\", late_fee(10));\n    println!(\"After 20 days: {}\", late_fee(20));\n}\n",
+        "on": {
+          "built": true,
+          "seconds": 6.3,
+          "messages": "",
+          "ending": "0",
+          "printed": "After 10 days: 0\nAfter 20 days: 12"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.4,
+          "messages": "",
+          "ending": "0",
+          "printed": "After 10 days: 0\nAfter 20 days: 12"
+        }
+      },
+      "buggy": {
+        "source": "/// What you owe for bringing a book back after some days.\nfn late_fee(days: u16) -> u32\n    ensures { result ≡ specs.fee days }\n{\n    if days > 14 {\n        days as u32 * 2\n    } else {\n        0\n    }\n}\n\n#[unconfined]\nfn main() {\n    println!(\"After 10 days: {}\", late_fee(10));\n    println!(\"After 20 days: {}\", late_fee(20));\n}\n",
+        "on": {
+          "built": false,
+          "seconds": 2.5,
+          "messages": "error: `late_fee` has goals that its tactic doesn't prove\n --> your_own_definitions_buggy_on/src/main.rt:2:1\n  |\n2 | fn late_fee(days: u16) -> u32\n  | ^\n      this-call : ThisCall\n      args : { days : ℕ; }\n      ranges : { days : args.days < (2 ^ 16); }\n      if-days-gt14 : { is : 14 < args.days; }\n      -- no longer known: if-days-gt14\n      if-days-gt14 : { value : ℕ; branch :\n      | inl way\n        if-days-gt14 : { is : 14 < args.days; }\n        value-is : if-days-gt14.value ≡ args.days * 2\n      | inr way\n        if-days-gt14 : { is : args.days ≤ 14; }\n        value-is : if-days-gt14.value ≡ 0\n      }\n      ranges-if-days-gt14 : { value : if-days-gt14.value < (2 ^ 32); }\n    goal returns, line 9 : ⟦result ≡ specs.fee days⟧ where days = args.days, result = if-days-gt14.value\n      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.your_own_definitions_buggy_on.crate.contracts.late_fee-ensures-as-written {𝓁} record {} known.this-call known.args.days known.if-days-gt14.value`\n      -- at `Prim.Native.Nat.◌-◌ known.args.days 14` = `1`, `known.args.days` = `15`, `known.if-days-gt14.value` = `30`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs ⦃this_target : ThisTarget⦄ where\n      from Rattle.your_own_definitions_buggy_on.crate.needs use late_fee-returns-goal\n      pub late_fee-returns {𝓁} : late_fee-returns-goal {𝓁}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      late_fee-returns known = grind_qf\nfound 1 error"
+        },
+        "off": {
+          "built": true,
+          "seconds": 0.5,
+          "messages": "",
+          "ending": "0",
+          "printed": "After 10 days: 0\nAfter 20 days: 40"
+        }
+      }
+    }
+  }
+}

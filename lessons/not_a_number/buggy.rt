@@ -1,0 +1,9 @@
+/// The average of some whole numbers.
+fn average(sum: u32, count: u32) -> f64 {
+    sum as f64 / count as f64
+}
+
+#[unconfined]
+fn main() {
+    println!("Average: {}", average(0, 0));
+}

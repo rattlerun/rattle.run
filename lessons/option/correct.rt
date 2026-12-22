@@ -1,0 +1,25 @@
+/// Finds the name behind a number, if there is one.
+fn name_of(id: u32) -> Option<&'static str> {
+    match id {
+        1 => Some("Ada"),
+        2 => Some("Alan"),
+        _ => None,
+    }
+}
+
+#[unconfined]
+fn main() {
+    // `match` makes you handle both cases.
+    match name_of(1) {
+        Some(name) => println!("1 is {name}"),
+        None => println!("1 is nobody"),
+    }
+
+    // `if let` is for when you only care about one.
+    if let Some(name) = name_of(2) {
+        println!("2 is {name}");
+    }
+
+    // `unwrap_or` gives a value to use in place of None.
+    println!("3 is {}", name_of(3).unwrap_or("nobody"));
+}

@@ -1,0 +1,27 @@
+use std::sync::{Leveled, Mutex};
+
+fn balance(account: &Mutex<u32, Leveled>) -> u32
+    total_if { specs.MayLock account.now this-call.lock_limit }
+{
+    let guard = account.lock();
+    let amount = *guard;
+    guard.unlock();
+    amount
+}
+
+/// Adds money, and gives back the new balance.
+fn deposit(account: &Mutex<u32, Leveled>, amount: u32) -> u32
+    total_if { specs.MayLock account.now this-call.lock_limit }
+{
+    let mut guard = account.lock();
+    *guard = guard.saturating_add(amount);
+    let now = balance(account);
+    guard.unlock();
+    now
+}
+
+#[unconfined]
+fn main() {
+    let account = Mutex::with_level(100);
+    println!("Balance: {}", deposit(&account, 50));
+}

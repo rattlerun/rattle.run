@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ, ◌+◌
+from native.Bool use ltb
+from std.List use List, [], ◌∷◌
+from std.Bool use cond
+
+-- How many scores in a list are above 49.
+abbrev pub passed : List ℕ → ℕ
+passed [] = 0
+passed (x ∷ rest) = cond (ltb 49 x) 1 0 + passed rest

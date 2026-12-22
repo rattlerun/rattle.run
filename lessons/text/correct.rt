@@ -1,0 +1,16 @@
+#[unconfined]
+fn main() {
+    // A String can grow.
+    let mut greeting = String::from("Good");
+    greeting.push_str(" morning");
+    greeting.push('!');
+    println!("{greeting}");
+
+    // A &str is text that you only look at.
+    let name: &str = "Zoé";
+    println!("{name} has {} letters in {} bytes", name.chars().count(), name.len());
+
+    // `format!` puts text together without printing it.
+    let line = format!("{greeting} {name}");
+    println!("{}", line.to_uppercase());
+}
