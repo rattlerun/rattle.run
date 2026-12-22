@@ -1,0 +1,3 @@
+# GitHub doesn't know Rattle or its proof language yet. These are the closest that it can count and color.
+*.rt linguist-language=Rust
+*.antt linguist-language=Agda
