@@ -1,0 +1,11 @@
+/// Counts one more view of a video.
+fn add_view(views: i32) -> i64
+    ensures { result ≡ views +ℤ pos 1 }
+{
+    (views + 1) as i64
+}
+
+#[unconfined]
+fn main() {
+    println!("Views: {}", add_view(2_147_483_647));
+}

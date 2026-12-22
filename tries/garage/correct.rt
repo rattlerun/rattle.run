@@ -1,0 +1,22 @@
+#[derive(Drop)]
+struct Garage {
+    cars: u32,
+    spaces: u32,
+    ghost fits: { cars ≤ spaces },
+}
+
+/// Lets a car in, if there's a space for it.
+fn enter(garage: &mut Garage) -> bool {
+    if garage.cars == garage.spaces {
+        return false;
+    }
+    garage.cars += 1;
+    true
+}
+
+#[unconfined]
+fn main() {
+    let mut garage = Garage { cars: 40, spaces: 40 };
+    enter(&mut garage);
+    println!("{} cars in {} spaces", garage.cars, garage.spaces);
+}

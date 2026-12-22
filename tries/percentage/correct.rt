@@ -1,0 +1,21 @@
+#[derive(Drop)]
+struct Percentage {
+    value: u8,
+    ghost in_range: { value ≤ 100 },
+}
+
+/// Adds to a percentage, up to 100.
+fn add(it: &mut Percentage, more: u8) {
+    if more <= 100 - it.value {
+        it.value += more;
+    } else {
+        it.value = 100;
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut done = Percentage { value: 90 };
+    add(&mut done, 30);
+    println!("{}%", done.value);
+}

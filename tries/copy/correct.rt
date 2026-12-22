@@ -1,0 +1,16 @@
+/// Copies one list into another that has at least as much room.
+fn copy(from: &[u8], to: &mut [u8])
+    requires { length from.now ≤ length to.old }
+{
+    for i in 0..from.len() {
+        to[i] = from[i];
+    }
+}
+
+#[unconfined]
+fn main() {
+    let numbers = [1, 2, 3, 99];
+    let mut memory = [0; 4];
+    copy(&numbers[..3], &mut memory[..3]);
+    println!("{:?}", memory);
+}

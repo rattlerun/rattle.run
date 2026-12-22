@@ -1,0 +1,12 @@
+/// Splits a bill evenly.
+fn share(bill: u32, people: u32) -> u32 {
+    if people == 0 {
+        return bill;
+    }
+    bill / people
+}
+
+#[unconfined]
+fn main() {
+    println!("Each person pays: {}", share(90, 0));
+}

@@ -1,0 +1,9 @@
+/// Turns degrees Celsius into Fahrenheit.
+fn fahrenheit(celsius: i8) -> i16 {
+    (celsius * 9 / 5 + 32) as i16
+}
+
+#[unconfined]
+fn main() {
+    println!("100°C is {}°F", fahrenheit(100));
+}

@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use common_divisor-given
+
+-- `b` gets smaller each time, so the loop ends.
+abbrev pub common_divisor {𝓁} : common_divisor-given {𝓁, 0}
+common_divisor = record {
+  loop-b = λ now. Unit;
+  loop-b-measure = λ now. now.b;
+}

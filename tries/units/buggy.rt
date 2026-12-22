@@ -1,0 +1,12 @@
+/// Says whether a lander is low enough to start its engine.
+fn should_brake(meters: u32) -> bool
+    ensures { (result ≡ true) ↔ (meters ≤ 300) }
+{
+    meters <= 300
+}
+
+#[unconfined]
+fn main() {
+    let height_in_feet = 900;
+    println!("Start the engine? {}", should_brake(height_in_feet));
+}

@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use largest-given
+use Rattle.CRATE.specs as specs
+from Prim.Native.Nat use max
+from std.Path use ◌≡◌
+
+-- The answer is either the largest so far, or in the part that is left.
+abbrev pub largest {𝓁} : largest-given {𝓁, _}
+largest = record {
+  loop-x = λ now. max now.most (specs.largest now.x-iterator) ≡ specs.largest now.list.now;
+}

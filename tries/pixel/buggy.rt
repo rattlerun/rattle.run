@@ -1,0 +1,12 @@
+/// Reads a pixel of an image that is 4 wide and 3 high.
+fn pixel(image: &[u8; 12], x: usize, y: usize) -> u8
+    requires { x < 4 × y < 3 }
+{
+    image[x * 4 + y]
+}
+
+#[unconfined]
+fn main() {
+    let image = [10, 11, 12, 13, 20, 21, 22, 23, 30, 31, 32, 33];
+    println!("Pixel: {}", pixel(&image, 3, 2));
+}

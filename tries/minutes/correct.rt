@@ -1,0 +1,12 @@
+/// Turns a time of day into minutes since midnight.
+fn since_midnight(hours: u8, minutes: u8) -> u16
+    requires { hours < 24 × minutes < 60 }
+    ensures { result ≡ hours * 60 + minutes }
+{
+    hours as u16 * 60 + minutes as u16
+}
+
+#[unconfined]
+fn main() {
+    println!("18:30 is minute {}", since_midnight(18, 30));
+}

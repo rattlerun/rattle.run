@@ -1,0 +1,9 @@
+/// Puts a rocket's speed in 16 bits, or the closest number that fits.
+fn to_16_bits(speed: i32) -> i16 {
+    speed as i16
+}
+
+#[unconfined]
+fn main() {
+    println!("Speed: {}", to_16_bits(40_000));
+}

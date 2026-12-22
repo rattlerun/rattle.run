@@ -1,0 +1,24 @@
+#[derive(Clone, Copy, Debug)]
+enum Light {
+    Green,
+    Yellow,
+    Red,
+}
+
+/// Finds which light comes next.
+fn next(light: Light) -> Light
+    ensures after_green { light ≡ types.Light.Green → result ≡ types.Light.Yellow }
+    ensures after_yellow { light ≡ types.Light.Yellow → result ≡ types.Light.Red }
+    ensures after_red { light ≡ types.Light.Red → result ≡ types.Light.Green }
+{
+    match light {
+        Light::Green => Light::Yellow,
+        Light::Yellow => Light::Red,
+        Light::Red => Light::Yellow,
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("After red: {:?}", next(Light::Red));
+}

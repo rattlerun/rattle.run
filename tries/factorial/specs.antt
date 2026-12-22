@@ -1,0 +1,5 @@
+from Prim.Native.Nat use ℕ, suc, zero, ◌*◌
+
+abbrev pub factorial : ℕ → ℕ
+factorial zero = 1
+factorial (suc n) = factorial n * suc n

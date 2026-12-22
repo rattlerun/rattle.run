@@ -1,0 +1,11 @@
+/// Says whether a year has a 29 February.
+fn is_leap(year: u32) -> bool
+    ensures { (result ≡ true) ↔ (((year % 4 ≡ 0) × ¬ (year % 100 ≡ 0)) ⊎ (year % 400 ≡ 0)) }
+{
+    year % 4 == 0
+}
+
+#[unconfined]
+fn main() {
+    println!("Was 1900 a leap year? {}", is_leap(1900));
+}

@@ -1,0 +1,27 @@
+ghost { from native.List use get_elem? };
+
+/// Finds where a number is in a sorted list, by halving the part to look at.
+#[total]
+fn search(list: &[u32], wanted: u32) -> Option<usize>
+    ensures { (place : ℕ) → result ≡ Some place → get_elem? list.now place ≡ Some wanted }
+{
+    let mut low = 0;
+    let mut high = list.len();
+    while low < high {
+        let middle = low + (high - low) / 2;
+        if list[middle] == wanted {
+            return Some(middle);
+        }
+        if list[middle] < wanted {
+            low = middle + 1;
+        } else {
+            high = middle;
+        }
+    }
+    None
+}
+
+#[unconfined]
+fn main() {
+    println!("25 is at {:?}", search(&[10, 20], 25));
+}

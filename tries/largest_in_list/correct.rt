@@ -1,0 +1,18 @@
+/// Finds the largest number in a list.
+fn largest(list: &[u32]) -> u32
+    requires { 0 < length list.now }
+    ensures { result ≡ specs.largest list.now }
+{
+    let mut most = 0;
+    for &x in list {
+        if x > most {
+            most = x;
+        }
+    }
+    most
+}
+
+#[unconfined]
+fn main() {
+    println!("Largest: {}", largest(&[10, 20, 30]));
+}

@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use twos-given
+from Prim.Native.Nat use ◌+◌, ◌≤◌
+
+-- `left` gets smaller each time, so the loop ends.
+abbrev pub twos {𝓁} : twos-given {𝓁, _}
+twos = record {
+  loop-left = λ now. now.count + now.left ≤ now.number;
+  loop-left-measure = λ now. now.left;
+}

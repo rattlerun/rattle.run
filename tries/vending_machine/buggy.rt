@@ -1,0 +1,14 @@
+/// Finds what a button on a vending machine costs.
+#[never_panics]
+fn price(button: u8) -> Option<u8> {
+    match button {
+        1 => Some(2),
+        2 => Some(3),
+        _ => panic!(),
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("Button 9 costs {:?}", price(9));
+}

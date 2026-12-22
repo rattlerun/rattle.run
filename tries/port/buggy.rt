@@ -1,0 +1,10 @@
+/// Reads a port number from a setting, or uses 8080.
+#[never_panics]
+fn port(setting: &str) -> u16 {
+    setting.parse().unwrap()
+}
+
+#[unconfined]
+fn main() {
+    println!("Port: {}", port("abc"));
+}

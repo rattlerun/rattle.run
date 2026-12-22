@@ -1,0 +1,19 @@
+ghost { from native.List use get_or };
+
+/// Sets every item in a list to the same value.
+fn fill(list: &mut [u32], value: u32)
+    ensures { (i : ℕ) → i < length list.old → get_or list.new i 0 ≡ value }
+{
+    let mut done = 0;
+    while done + 1 < list.len() {
+        list[done] = value;
+        done += 1;
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut list = [1, 2, 3];
+    fill(&mut list, 7);
+    println!("{:?}", list);
+}

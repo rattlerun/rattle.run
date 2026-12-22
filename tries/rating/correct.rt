@@ -1,0 +1,12 @@
+/// Works out a film's average rating.
+fn average(stars: u32, votes: u32) -> u32 {
+    if votes == 0 {
+        return 0;
+    }
+    stars / votes
+}
+
+#[unconfined]
+fn main() {
+    println!("Average: {}", average(0, 0));
+}

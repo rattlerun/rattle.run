@@ -1,0 +1,9 @@
+/// Skips a message's header, which is 4 bytes long.
+fn body(message: &[u8]) -> &[u8] {
+    &message[4..]
+}
+
+#[unconfined]
+fn main() {
+    println!("The body has {} bytes", body(b"hi").len());
+}

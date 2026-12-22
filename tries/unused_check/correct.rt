@@ -1,0 +1,16 @@
+/// Says whether there's enough money for a price.
+fn can_pay(balance: u32, price: u32) -> bool
+    ensures { (result ≡ true) ↔ (price ≤ balance) }
+{
+    price <= balance
+}
+
+#[unconfined]
+fn main() {
+    let (balance, price) = (20, 50);
+    if can_pay(balance, price) {
+        println!("Paid {price} with {balance}");
+    } else {
+        println!("Not enough money");
+    }
+}

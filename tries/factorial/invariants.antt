@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use factorial-given
+use Rattle.CRATE.specs as specs
+from Prim.Native.Nat use ◌≤◌
+from std.Path use ◌≡◌
+
+-- After `i` turns, the answer is the factorial of `i`.
+abbrev pub factorial {𝓁} : factorial-given {𝓁, _}
+factorial = record {
+  loop-i = λ now. (now.answer ≡ specs.factorial now.i) × (now.i ≤ now.n);
+}

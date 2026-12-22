@@ -1,0 +1,11 @@
+/// Picks the larger of two numbers.
+fn larger(a: u32, b: u32) -> u32
+    ensures { (a ≤ result) × (b ≤ result) }
+{
+    if a < b { a } else { b }
+}
+
+#[unconfined]
+fn main() {
+    println!("Larger of 3 and 7: {}", larger(3, 7));
+}

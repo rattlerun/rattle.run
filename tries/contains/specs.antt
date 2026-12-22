@@ -1,0 +1,8 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use eqb
+from std.Bool use Bool, false, ◌||◌
+from std.List use List, [], ◌∷◌
+
+abbrev pub has : ℕ → List ℕ → Bool
+has _ [] = false
+has wanted (x ∷ rest) = eqb x wanted || has wanted rest

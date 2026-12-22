@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use fibonacci-given
+use Rattle.CRATE.specs as specs
+from Prim.Native.Nat use ◌+◌, ◌≤◌
+from std.Path use ◌≡◌
+
+-- After `i` turns, `a` is number `i` and `b` is the one after it.
+abbrev pub fibonacci {𝓁} : fibonacci-given {𝓁, _}
+fibonacci = record {
+  loop-i = λ now. (now.a ≡ specs.fibonacci now.i) × (now.b ≡ specs.fibonacci (now.i + 1)) × (now.i ≤ now.n);
+}

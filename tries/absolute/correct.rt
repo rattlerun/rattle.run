@@ -1,0 +1,11 @@
+/// Removes the minus sign from a number.
+fn without_sign(n: i32) -> i64
+    ensures { result ≡ n ⊎ result ≡ pos 0 -ℤ n }
+{
+    if n < 0 { -(n as i64) } else { n as i64 }
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", without_sign(-2_147_483_648));
+}

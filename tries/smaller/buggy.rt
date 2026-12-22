@@ -1,0 +1,11 @@
+/// Picks the smaller of two numbers.
+fn smaller(a: u32, b: u32) -> u32
+    ensures { (result ≤ a) × (result ≤ b) }
+{
+    if a > b { a } else { b }
+}
+
+#[unconfined]
+fn main() {
+    println!("Smaller of 3 and 7: {}", smaller(3, 7));
+}

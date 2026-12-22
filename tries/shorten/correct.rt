@@ -1,0 +1,13 @@
+/// Shortens some text to a number of bytes, if that doesn't cut a letter in half.
+fn shorten(text: &str, length: usize) -> &str {
+    if text.is_char_boundary(length) {
+        &text[..length]
+    } else {
+        text
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", shorten("café au lait", 4));
+}

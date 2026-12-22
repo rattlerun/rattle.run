@@ -1,0 +1,19 @@
+#[derive(Drop)]
+struct Even {
+    n: u32,
+    ghost is_even: { n % 2 ≡ 0 },
+}
+
+/// Moves to the next even number, if there's room for it.
+fn next(it: &mut Even) {
+    if it.n < 4_000_000_000 {
+        it.n += 1;
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut number = Even { n: 8 };
+    next(&mut number);
+    println!("After 8: {}", number.n);
+}

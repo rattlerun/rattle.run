@@ -1,0 +1,9 @@
+/// Puts a number in 8 bits, or the largest one that fits.
+fn shrink(n: u32) -> u8 {
+    n as u8
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", shrink(300));
+}

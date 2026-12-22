@@ -1,0 +1,15 @@
+/// Finds the item to the left, or 0 if there isn't one.
+fn left_of(list: &[u32], place: usize) -> u32
+    requires { place < length list.now }
+{
+    if place == 0 {
+        return 0;
+    }
+    list[place - 1]
+}
+
+#[unconfined]
+fn main() {
+    let memory = [99, 10, 20, 30];
+    println!("To the left of 10: {}", left_of(&memory[1..], 0));
+}

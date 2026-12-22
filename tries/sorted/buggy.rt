@@ -1,0 +1,21 @@
+/// Says whether a list goes from low to high.
+fn is_sorted(list: &[u32]) -> bool
+    ensures { result ≡ specs.rises_from 0 list.now }
+{
+    if list.is_empty() {
+        return true;
+    }
+    let mut previous = 0;
+    for &x in &list[..list.len() - 1] {
+        if x < previous {
+            return false;
+        }
+        previous = x;
+    }
+    true
+}
+
+#[unconfined]
+fn main() {
+    println!("Is 1, 5, 3 sorted? {}", is_sorted(&[1, 5, 3]));
+}

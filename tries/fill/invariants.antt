@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use fill-given
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌
+from native.List use get_or, length
+from std.Path use ◌≡◌
+
+-- Every item before `done` is set.
+abbrev pub fill {𝓁} : fill-given {𝓁, _}
+fill = record {
+  loop-done = λ now. (now.done ≤ length now.list.old) × (length now.list.old ≡ length now.args.list.old) × ((i : ℕ) → i < now.done → get_or now.list.old i 0 ≡ now.value);
+}

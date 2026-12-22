@@ -1,0 +1,15 @@
+/// Reads a square on a chessboard, or 0 if it's off the board.
+fn square(board: &[u8; 64], row: usize, column: usize) -> u8 {
+    if row < 8 && column < 8 {
+        board[row * 8 + column]
+    } else {
+        0
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut board = [0; 64];
+    board[24] = 5;
+    println!("Row 2, column 8: {}", square(&board, 2, 8));
+}

@@ -1,0 +1,17 @@
+/// Adds up the numbers from 1 to n.
+fn add_up(n: u8) -> u32
+    ensures { result * 2 ≡ n * (n + 1) }
+{
+    let mut total = 0;
+    let mut i = 0;
+    while i + 1 < n as u32 {
+        i += 1;
+        total += i;
+    }
+    total
+}
+
+#[unconfined]
+fn main() {
+    println!("From 1 to 100: {}", add_up(100));
+}

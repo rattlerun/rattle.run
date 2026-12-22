@@ -1,0 +1,13 @@
+/// Says who wins, with rock as 0, paper as 1 and scissors as 2.
+fn winners(first: u8, second: u8) -> (bool, bool)
+    requires { (first < 3) × (second < 3) }
+    ensures { ¬ ((result.0 ≡ true) × (result.1 ≡ true)) }
+{
+    (first == (second + 1) % 3, second != first)
+}
+
+#[unconfined]
+fn main() {
+    let (first, second) = winners(1, 0);
+    println!("Paper wins: {first}, rock wins: {second}");
+}

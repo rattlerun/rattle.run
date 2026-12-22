@@ -1,0 +1,6 @@
+from Prim.Native.Nat use ℕ, suc, zero, ◌+◌
+
+abbrev pub fibonacci : ℕ → ℕ
+fibonacci zero = 0
+fibonacci (suc zero) = 1
+fibonacci (suc (suc n)) = fibonacci n + fibonacci (suc n)

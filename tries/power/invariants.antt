@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use power-given
+from Prim.Native.Nat use ◌^◌, ◌≤◌
+from std.Path use ◌≡◌
+
+-- After `i` turns, the answer is `base` to the power `i`.
+abbrev pub power {𝓁} : power-given {𝓁, _}
+power = record {
+  loop-i = λ now. (now.answer ≡ now.base ^ now.i) × (now.i ≤ now.exponent);
+}

@@ -1,0 +1,16 @@
+/// Counts the steps down to 0, by calling itself.
+#[total]
+fn steps(from: u32) -> u32
+    ensures { result ≡ from }
+{
+    if from == 0 {
+        0
+    } else {
+        1 + steps(from)
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("Steps from 5: {}", steps(5));
+}

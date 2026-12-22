@@ -1,0 +1,16 @@
+/// Counts how many times 2 can be taken away.
+#[total]
+fn twos(number: u32) -> u32 {
+    let mut left = number;
+    let mut count = 0;
+    while left > 1 {
+        left -= 2;
+        count += 1;
+    }
+    count
+}
+
+#[unconfined]
+fn main() {
+    println!("Twos in 7: {}", twos(7));
+}

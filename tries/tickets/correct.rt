@@ -1,0 +1,19 @@
+#[derive(Drop)]
+struct Concert {
+    sold: u32,
+    ghost has_seats: { sold ≤ 100 },
+}
+
+/// Sells tickets, if there are enough of the 100 seats left.
+fn sell(concert: &mut Concert, tickets: u32) {
+    if tickets <= 100 - concert.sold {
+        concert.sold += tickets;
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut concert = Concert { sold: 98 };
+    sell(&mut concert, 3);
+    println!("Sold {} of 100 seats", concert.sold);
+}

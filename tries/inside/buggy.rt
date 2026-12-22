@@ -1,0 +1,11 @@
+/// Says whether a point is in a box that goes from 10 to 20 both ways.
+fn is_inside(x: u32, y: u32) -> bool
+    ensures { (result ≡ true) ↔ ((10 ≤ x) × (x ≤ 20) × (10 ≤ y) × (y ≤ 20)) }
+{
+    x >= 10 && x <= 20 && y >= 10
+}
+
+#[unconfined]
+fn main() {
+    println!("Is (15, 99) inside? {}", is_inside(15, 99));
+}

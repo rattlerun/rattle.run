@@ -1,0 +1,11 @@
+/// Adds up the price of several items.
+fn total(price: u16, quantity: u8) -> u32
+    ensures { result ≡ price * quantity }
+{
+    price as u32 * quantity as u32
+}
+
+#[unconfined]
+fn main() {
+    println!("Total: {}", total(1000, 70));
+}

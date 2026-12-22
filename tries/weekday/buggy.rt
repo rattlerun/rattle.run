@@ -1,0 +1,10 @@
+/// Names a day of the week, from 0 for Monday to 6 for Sunday.
+fn letter(day: usize) -> u8 {
+    let letters = *b"MTWTFSS";
+    if day <= 7 { letters[day] } else { b'?' }
+}
+
+#[unconfined]
+fn main() {
+    println!("Day 7: {:?}", letter(7) as char);
+}

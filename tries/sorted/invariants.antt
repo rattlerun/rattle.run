@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use is_sorted-given
+from Rattle.CRATE.specs use rises_from
+from std.Path use ◌≡◌
+
+-- The list is sorted if the part that is left rises from the previous number.
+abbrev pub is_sorted {𝓁} : is_sorted-given {𝓁, _}
+is_sorted = record {
+  loop-x = λ now. rises_from now.previous now.x-iterator ≡ rises_from 0 now.list.now;
+}

@@ -1,0 +1,10 @@
+/// Counts how many full pages some items make.
+fn full_pages(items: u32, page_size: u32) -> u32 {
+    let page_size = page_size;
+    items / page_size
+}
+
+#[unconfined]
+fn main() {
+    println!("Pages: {}", full_pages(50, 0));
+}

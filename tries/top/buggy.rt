@@ -1,0 +1,9 @@
+/// Takes the top scores from a sorted list.
+fn top(scores: &[u32], count: usize) -> &[u32] {
+    &scores[..count]
+}
+
+#[unconfined]
+fn main() {
+    println!("Top 5: {} scores", top(&[92, 85, 70], 5).len());
+}

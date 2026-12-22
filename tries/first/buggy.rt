@@ -1,0 +1,10 @@
+/// Finds the first score in a list, or 0 if there isn't one.
+fn first(scores: &[u32]) -> u32 {
+    scores[0]
+}
+
+#[unconfined]
+fn main() {
+    let scores = [70, 85, 92];
+    println!("First of no scores: {}", first(&scores[..0]));
+}

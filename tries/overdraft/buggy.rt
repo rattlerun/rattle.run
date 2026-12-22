@@ -1,0 +1,17 @@
+#[derive(Drop)]
+struct Account {
+    balance: i32,
+    ghost within_limit: { pos 0 ≤ℤ balance +ℤ pos 100 },
+}
+
+/// Charges a fee, unless it goes past the limit of -100.
+fn charge(account: &mut Account, fee: u8) {
+    account.balance -= fee as i32;
+}
+
+#[unconfined]
+fn main() {
+    let mut account = Account { balance: -90 };
+    charge(&mut account, 25);
+    println!("Balance: {}", account.balance);
+}

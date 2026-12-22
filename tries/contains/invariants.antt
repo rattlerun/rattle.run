@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use contains-given
+from Rattle.CRATE.specs use has
+from std.Path use ◌≡◌
+
+-- If it's in the list, it's in the part that is left.
+abbrev pub contains {𝓁} : contains-given {𝓁, _}
+contains = record {
+  loop-x = λ now. has now.wanted now.x-iterator ≡ has now.wanted now.list.now;
+}

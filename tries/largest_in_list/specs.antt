@@ -1,0 +1,6 @@
+from Prim.Native.Nat use ℕ, max
+from std.List use List, [], ◌∷◌
+
+abbrev pub largest : List ℕ → ℕ
+largest [] = 0
+largest (x ∷ rest) = max x (largest rest)

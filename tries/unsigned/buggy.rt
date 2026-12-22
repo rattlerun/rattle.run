@@ -1,0 +1,9 @@
+/// Turns a number of items into one that can't be negative.
+fn count(items: i32) -> u32 {
+    items as u32
+}
+
+#[unconfined]
+fn main() {
+    println!("Items: {}", count(-1));
+}

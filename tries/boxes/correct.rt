@@ -1,0 +1,12 @@
+/// Works out how many boxes of 12 to order.
+fn boxes(items: u32) -> u32
+    ensures enough { items ≤ result * 12 }
+    ensures none_spare { result * 12 < items + 12 }
+{
+    items / 12 + if items % 12 == 0 { 0 } else { 1 }
+}
+
+#[unconfined]
+fn main() {
+    println!("Boxes for 24 items: {}", boxes(24));
+}

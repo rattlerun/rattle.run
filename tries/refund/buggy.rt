@@ -1,0 +1,11 @@
+/// Decides how much to pay back.
+fn refund(paid: u32, asked: u32) -> u32
+    ensures { result ≤ paid }
+{
+    asked
+}
+
+#[unconfined]
+fn main() {
+    println!("Refund: {}", refund(20, 500));
+}

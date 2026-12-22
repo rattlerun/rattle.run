@@ -1,0 +1,17 @@
+/// Multiplies the numbers from 1 to n, unless the answer gets too big.
+fn factorial(n: u32) -> Option<u32>
+    ensures { (answer : ℕ) → result ≡ Some answer → answer ≡ specs.factorial n }
+{
+    let mut answer: u32 = 1;
+    let mut i = 0;
+    while i < n {
+        i += 1;
+        answer = answer.checked_mul(i)?;
+    }
+    Some(answer)
+}
+
+#[unconfined]
+fn main() {
+    println!("5 factorial: {:?}", factorial(5));
+}

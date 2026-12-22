@@ -1,0 +1,15 @@
+/// Divides two numbers, if the answer fits.
+fn divide(a: i32, b: i32) -> Option<i32> {
+    if b == 0 {
+        return None;
+    }
+    Some(a / b)
+}
+
+#[unconfined]
+fn main() {
+    match divide(-2_147_483_648, -1) {
+        Some(answer) => println!("{answer}"),
+        None => println!("No answer fits"),
+    }
+}

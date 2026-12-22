@@ -1,0 +1,15 @@
+/// Swaps two items in a list, if it has both.
+fn swap(list: &mut [u32], a: usize, b: usize) {
+    if a < list.len() && b < list.len() {
+        let kept = list[a];
+        list[a] = list[b];
+        list[b] = kept;
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut list = [1, 2, 3];
+    swap(&mut list, 0, 3);
+    println!("{:?}", list);
+}

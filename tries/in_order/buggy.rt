@@ -1,0 +1,13 @@
+/// Puts two numbers in order.
+fn in_order(a: u32, b: u32) -> (u32, u32)
+    ensures sorted { result.0 ≤ result.1 }
+    ensures same_numbers { result.0 + result.1 ≡ a + b }
+{
+    if a <= b { (a, b) } else { (b, b) }
+}
+
+#[unconfined]
+fn main() {
+    let (first, second) = in_order(9, 4);
+    println!("{first} {second}");
+}

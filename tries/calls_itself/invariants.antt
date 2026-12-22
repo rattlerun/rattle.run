@@ -1,0 +1,8 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ℕ
+
+-- Each call has a smaller number than the one before, so the calls end.
+abbrev pub steps-size : ℕ → ℕ
+steps-size from-number = from-number

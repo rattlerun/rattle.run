@@ -1,0 +1,17 @@
+/// Multiplies a number by itself, unless the answer gets too big.
+fn power(base: u32, exponent: u32) -> Option<u32>
+    ensures { (answer : ℕ) → result ≡ Some answer → answer ≡ base ^ exponent }
+{
+    let mut answer: u32 = 1;
+    let mut i = 0;
+    while i < exponent {
+        answer = answer.checked_mul(base)?;
+        i += 1;
+    }
+    Some(answer)
+}
+
+#[unconfined]
+fn main() {
+    println!("2 to the power 10: {:?}", power(2, 10));
+}

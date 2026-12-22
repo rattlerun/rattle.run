@@ -1,0 +1,18 @@
+#[derive(Drop)]
+struct Tank {
+    liters: u32,
+    ghost fits: { liters ≤ 50 },
+}
+
+/// Adds fuel until the tank is full.
+fn fill(tank: &mut Tank, liters: u32) {
+    let room = 50;
+    tank.liters += if liters < room { liters } else { room };
+}
+
+#[unconfined]
+fn main() {
+    let mut tank = Tank { liters: 30 };
+    fill(&mut tank, 45);
+    println!("{} of 50 liters", tank.liters);
+}

@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.CRATE.crate.given use count-given
+from Prim.Native.Nat use ◌+◌, ◌≤◌
+from native.List use length
+
+-- There's room in the count for everything that is left.
+abbrev pub count {𝓁} : count-given {𝓁, _}
+count = record {
+  loop-x = λ now. now.count + length now.x-iterator ≤ length now.list.now;
+}

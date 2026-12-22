@@ -1,0 +1,11 @@
+/// Counts down by one second, and stops at 0.
+fn tick(seconds: u32) -> u32
+    ensures { result ≤ seconds }
+{
+    seconds - 1
+}
+
+#[unconfined]
+fn main() {
+    println!("Seconds left: {}", tick(0));
+}

@@ -1,0 +1,14 @@
+/// Sends back a message, given how long its sender says it is.
+fn reply(message: &[u8], length: usize) -> &[u8] {
+    &message[..length]
+}
+
+#[unconfined]
+fn main() {
+    let memory = *b"bird, password: 1234";
+    let message = &memory[..4];
+    for &byte in reply(message, 20) {
+        print!("{}", byte as char);
+    }
+    println!();
+}

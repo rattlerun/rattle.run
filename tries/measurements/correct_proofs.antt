@@ -1,0 +1,32 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌<◌, ◌≤◌
+from Rattle.CRATE.crate.needs use average-not_nan_div-result-goal
+from RattleIeee.Float use Float, binary64, down, fin, inf, nan
+from RattleIntegers.Integer use pos
+from RattleSep.Proofs.Ieee.Class use IsFinite, NotNan, NotZero, is_finite, is_zero
+from RattleSep.Proofs.Ieee.Exact use HasValue, round_whole
+from RattleSep.Proofs.Ieee.Fits use down_pos
+from RattleSep.Proofs.Ieee.Nan use div_finite_nonzero, is_nan-of_int
+from RattleSep.Proofs.Ieee.Numbers use eqb-suc-zero
+from native.Nat use mul-pos
+from std.Bool use false
+from std.Path use ◌≡◌
+
+-- A decimal that equals a whole number above 0 isn't 0 or infinite.
+usable : (x : Float) (n : ℕ) → HasValue x false n 1 → 0 < n → IsFinite x × NotZero x
+unfolding is_finite is_zero
+usable (fin _ zero e) n it above = absurd (omega only (it.1, mul-pos above (down_pos e)))
+usable (fin _ (suc m) _) _ _ _ = (tt, rw (eqb-suc-zero m) tt)
+usable (inf _) _ never _ = absurd never
+usable (nan _ _ _) _ never _ = absurd never
+
+-- So dividing by the count always gives a number.
+pub average-not_nan_div-result {𝓁} : average-not_nan_div-result-goal {𝓁}
+average-not_nan_div-result known =
+    let count = known.args.count in
+    let whole = round_whole binary64 false count (omega only known.ranges.count) in
+    let (finite, nonzero) = usable _ count whole (omega only known.if-count-eq0.is) in
+    div_finite_nonzero binary64 _ _ (rw (is_nan-of_int binary64 (pos known.args.total)) tt) finite nonzero

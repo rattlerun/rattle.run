@@ -1,0 +1,11 @@
+/// Says whether a number is even.
+fn is_even(n: u32) -> bool
+    ensures { (result ≡ true) ↔ (n % 2 ≡ 0) }
+{
+    n % 2 != 0
+}
+
+#[unconfined]
+fn main() {
+    println!("Is 7 even? {}", is_even(7));
+}

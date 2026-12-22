@@ -1,0 +1,11 @@
+/// Finds the middle of two numbers.
+fn average(a: u8, b: u8) -> u8
+    ensures { result ≡ (a + b) / 2 }
+{
+    (a + b) / 2
+}
+
+#[unconfined]
+fn main() {
+    println!("Average: {}", average(200, 100));
+}

@@ -1,0 +1,18 @@
+ghost { from native.List use get_elem? };
+
+/// Finds where a number is in a list.
+fn find(list: &[u32], wanted: u32) -> Option<usize>
+    ensures { (place : ℕ) → result ≡ Some place → get_elem? list.now place ≡ Some wanted }
+{
+    for i in 0..list.len() {
+        if list[i] == wanted {
+            return Some(i);
+        }
+    }
+    None
+}
+
+#[unconfined]
+fn main() {
+    println!("20 is at {:?}", find(&[10, 20, 30], 20));
+}

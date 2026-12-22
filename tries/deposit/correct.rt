@@ -1,0 +1,15 @@
+/// Puts money into an account.
+fn deposit(balance: &mut u32, amount: u32)
+    ensures { balance.old ≤ balance.new }
+{
+    if amount <= u32::MAX - *balance {
+        *balance += amount;
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut balance = 4_294_967_290;
+    deposit(&mut balance, 50);
+    println!("Balance: {balance}");
+}

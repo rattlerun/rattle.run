@@ -1,0 +1,16 @@
+/// Finds the greatest common divisor of two numbers.
+#[total]
+fn common_divisor(first: u32, second: u32) -> u32 {
+    let (mut a, mut b) = (first, second);
+    while b != 0 {
+        let rest = a;
+        a = b;
+        b = rest;
+    }
+    a
+}
+
+#[unconfined]
+fn main() {
+    println!("Of 12 and 18: {}", common_divisor(12, 18));
+}

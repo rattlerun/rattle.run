@@ -1,0 +1,12 @@
+/// Moves to the next place in a ring, which starts again after its last one.
+fn next(place: usize, size: usize) -> usize
+    requires { place < size }
+    ensures { result < size }
+{
+    if place == size { 0 } else { place + 1 }
+}
+
+#[unconfined]
+fn main() {
+    println!("After place 9 of 10: {}", next(9, 10));
+}

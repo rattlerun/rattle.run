@@ -1,0 +1,21 @@
+#[derive(Drop)]
+struct Stack {
+    items: [u8; 4],
+    count: usize,
+    ghost fits: { count ≤ 4 },
+}
+
+/// Puts an item on top of a stack, if there's room.
+fn push(stack: &mut Stack, item: u8) {
+    if stack.count < 4 {
+        stack.items[stack.count] = item;
+        stack.count += 1;
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut stack = Stack { items: [1, 2, 3, 4], count: 4 };
+    push(&mut stack, 5);
+    println!("{} items in 4 places", stack.count);
+}

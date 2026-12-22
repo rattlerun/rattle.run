@@ -1,0 +1,18 @@
+/// Moves a number into a range, if it's outside.
+fn keep_between(low: u32, high: u32, n: u32) -> u32
+    requires { low ≤ high }
+    ensures { (low ≤ result) × (result ≤ high) }
+{
+    if n < low {
+        low
+    } else if n > high {
+        high
+    } else {
+        n
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("150, kept from 0 to 100: {}", keep_between(0, 100, 150));
+}

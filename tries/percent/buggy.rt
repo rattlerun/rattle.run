@@ -1,0 +1,9 @@
+/// Works out how much of a list of tasks is done.
+fn percent(done: u8, tasks: u8) -> u32 {
+    done as u32 * 100 / tasks as u32
+}
+
+#[unconfined]
+fn main() {
+    println!("{}% done", percent(0, 0));
+}

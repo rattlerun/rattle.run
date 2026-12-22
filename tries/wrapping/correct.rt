@@ -1,0 +1,13 @@
+/// Takes money out of an account.
+fn withdraw(balance: &mut u32, amount: u32) {
+    if amount <= *balance {
+        *balance -= amount;
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut balance = 50;
+    withdraw(&mut balance, 80);
+    println!("Balance: {balance}");
+}

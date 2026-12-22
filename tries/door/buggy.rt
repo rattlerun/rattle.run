@@ -1,0 +1,18 @@
+#[derive(Drop)]
+struct Door {
+    locked: bool,
+    is_open: bool,
+    ghost lock_works: { (is_open ≡ true) → (locked ≡ false) },
+}
+
+/// Opens a door, unless it's locked.
+fn open(door: &mut Door) {
+    door.is_open = true;
+}
+
+#[unconfined]
+fn main() {
+    let mut door = Door { locked: true, is_open: false };
+    open(&mut door);
+    println!("Locked: {}, open: {}", door.locked, door.is_open);
+}

@@ -1,0 +1,17 @@
+/// Sells some items, if there are enough.
+fn sell(stock: &mut u32, items: u32) -> bool
+    ensures { result ≡ true → stock.new + items ≡ stock.old }
+{
+    if items > *stock {
+        return false;
+    }
+    *stock -= items;
+    true
+}
+
+#[unconfined]
+fn main() {
+    let mut stock = 3;
+    let sold = sell(&mut stock, 5);
+    println!("Sold: {sold}, left: {stock}");
+}

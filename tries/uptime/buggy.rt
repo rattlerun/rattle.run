@@ -1,0 +1,11 @@
+/// Turns days into milliseconds.
+fn milliseconds(days: u32) -> u64
+    ensures { result ≡ days * 86400000 }
+{
+    (days * 86_400_000) as u64
+}
+
+#[unconfined]
+fn main() {
+    println!("50 days: {} ms", milliseconds(50));
+}

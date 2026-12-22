@@ -1,0 +1,10 @@
+/// Finds the middle score in a sorted list, or 0 if it's empty.
+fn middle(scores: &[u32]) -> u32 {
+    scores[scores.len() / 2]
+}
+
+#[unconfined]
+fn main() {
+    let scores = [70, 85, 92];
+    println!("Middle of no scores: {}", middle(&scores[..0]));
+}

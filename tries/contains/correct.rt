@@ -1,0 +1,16 @@
+/// Says whether a number is in a list.
+fn contains(list: &[u32], wanted: u32) -> bool
+    ensures { result ≡ specs.has wanted list.now }
+{
+    for &x in list {
+        if x == wanted {
+            return true;
+        }
+    }
+    false
+}
+
+#[unconfined]
+fn main() {
+    println!("Is 15 in the list? {}", contains(&[10, 20, 30], 15));
+}

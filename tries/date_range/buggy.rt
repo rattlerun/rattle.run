@@ -1,0 +1,18 @@
+#[derive(Drop)]
+struct Stay {
+    first_day: u32,
+    last_day: u32,
+    ghost in_order: { first_day ≤ last_day },
+}
+
+/// Changes the first day of a stay, if it isn't after the last.
+fn start_on(stay: &mut Stay, day: u32) {
+    stay.first_day = day;
+}
+
+#[unconfined]
+fn main() {
+    let mut stay = Stay { first_day: 5, last_day: 9 };
+    start_on(&mut stay, 12);
+    println!("From day {} to day {}", stay.first_day, stay.last_day);
+}

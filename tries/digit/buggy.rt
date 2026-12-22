@@ -1,0 +1,14 @@
+/// Turns a digit's character into its number, or 0 if it isn't one.
+fn digit(character: u8) -> u8
+    ensures { result < 10 }
+{
+    if character < b'0' {
+        return 0;
+    }
+    character - b'0'
+}
+
+#[unconfined]
+fn main() {
+    println!("x is {}", digit(b'x'));
+}

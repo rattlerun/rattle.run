@@ -1,0 +1,18 @@
+#[derive(Drop)]
+struct Thermostat {
+    heating: bool,
+    cooling: bool,
+    ghost not_both: { ¬ ((heating ≡ true) × (cooling ≡ true)) },
+}
+
+/// Starts cooling.
+fn cool(it: &mut Thermostat) {
+    it.cooling = true;
+}
+
+#[unconfined]
+fn main() {
+    let mut it = Thermostat { heating: true, cooling: false };
+    cool(&mut it);
+    println!("Heating: {}, cooling: {}", it.heating, it.cooling);
+}

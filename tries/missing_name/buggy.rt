@@ -1,0 +1,10 @@
+/// Finds a name to greet someone by.
+#[never_panics]
+fn name_or_guest(name: Option<&str>) -> &str {
+    name.unwrap()
+}
+
+#[unconfined]
+fn main() {
+    println!("Hello, {}!", name_or_guest(None));
+}

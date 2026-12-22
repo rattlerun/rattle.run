@@ -1,0 +1,11 @@
+/// Works out how far apart two numbers are.
+fn distance(a: u32, b: u32) -> u32
+    ensures { (a + result ≡ b) ⊎ (b + result ≡ a) }
+{
+    if a > b { a - b } else { b - a }
+}
+
+#[unconfined]
+fn main() {
+    println!("From 3 to 10: {}", distance(3, 10));
+}

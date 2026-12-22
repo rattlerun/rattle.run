@@ -1,0 +1,12 @@
+/// Finds how many days a month has, from 1 for January to 12 for December.
+fn days_in(month: usize) -> u8
+    requires { 1 ≤ month × month ≤ 12 }
+{
+    let days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    days[month - 1]
+}
+
+#[unconfined]
+fn main() {
+    println!("December has {} days", days_in(12));
+}

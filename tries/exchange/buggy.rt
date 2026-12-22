@@ -1,0 +1,14 @@
+/// Swaps two values.
+fn exchange(a: &mut u32, b: &mut u32)
+    ensures { (a.new ≡ b.old) × (b.new ≡ a.old) }
+{
+    *a = *b;
+    *b = *a;
+}
+
+#[unconfined]
+fn main() {
+    let (mut a, mut b) = (1, 2);
+    exchange(&mut a, &mut b);
+    println!("{a} {b}");
+}

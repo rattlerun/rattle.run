@@ -1,0 +1,16 @@
+/// Moves money from one account to another.
+fn transfer(from: &mut u32, to: &mut u32, amount: u32)
+    ensures { from.new + to.new ≡ from.old + to.old }
+{
+    if amount <= *from && amount <= u32::MAX - *to {
+        *from -= amount;
+        *to += amount;
+    }
+}
+
+#[unconfined]
+fn main() {
+    let (mut savings, mut checking) = (100, 20);
+    transfer(&mut savings, &mut checking, 50);
+    println!("Savings: {savings}, checking: {checking}");
+}

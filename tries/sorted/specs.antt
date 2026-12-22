@@ -1,0 +1,8 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use leb
+from std.Bool use Bool, true, ◌&&◌
+from std.List use List, [], ◌∷◌
+
+abbrev pub rises_from : ℕ → List ℕ → Bool
+rises_from _ [] = true
+rises_from previous (x ∷ rest) = leb previous x && rises_from x rest

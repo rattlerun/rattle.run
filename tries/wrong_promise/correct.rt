@@ -1,0 +1,11 @@
+/// Says whether someone is 18 or over.
+fn is_adult(age: u32) -> bool
+    ensures { (result ≡ true) ↔ (18 ≤ age) }
+{
+    age >= 18
+}
+
+#[unconfined]
+fn main() {
+    println!("Is 18 old enough? {}", is_adult(18));
+}

@@ -1,0 +1,10 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.CRATE.crate.needs use fill-loop-done-preserved-goal
+from native.List use elements, lengths
+
+-- Setting one item leaves the items before it as they were.
+pub fill-loop-done-preserved {𝓁} : fill-loop-done-preserved-goal {𝓁}
+fill-loop-done-preserved known = grind (elements, lengths)

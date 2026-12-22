@@ -1,0 +1,17 @@
+/// Counts how often a number is in a list.
+fn count(list: &[u32], wanted: u32) -> usize
+    ensures { result ≤ length list.now }
+{
+    let mut count = 0;
+    for &x in list {
+        if x == wanted {
+            count += 2;
+        }
+    }
+    count
+}
+
+#[unconfined]
+fn main() {
+    println!("How many of these 3 are 7? {}", count(&[7, 7, 7], 7));
+}

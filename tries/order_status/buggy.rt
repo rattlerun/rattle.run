@@ -1,0 +1,18 @@
+#[derive(Drop)]
+struct Order {
+    paid: bool,
+    shipped: bool,
+    ghost paid_first: { (shipped ≡ true) → (paid ≡ true) },
+}
+
+/// Ships an order, if it's paid for.
+fn ship(order: &mut Order) {
+    order.shipped = true;
+}
+
+#[unconfined]
+fn main() {
+    let mut order = Order { paid: false, shipped: false };
+    ship(&mut order);
+    println!("Paid: {}, shipped: {}", order.paid, order.shipped);
+}

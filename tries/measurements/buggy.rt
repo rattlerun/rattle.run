@@ -1,0 +1,9 @@
+/// Works out an average, or 0 if there are no measurements.
+fn average(total: u32, count: u32) -> f64 {
+    total as f64 / count as f64
+}
+
+#[unconfined]
+fn main() {
+    println!("Average: {}", average(0, 0));
+}

@@ -1,0 +1,19 @@
+#[derive(Drop)]
+struct Elevator {
+    floor: u32,
+    ghost in_building: { floor ≤ 9 },
+}
+
+/// Goes up one floor, unless it's at the top.
+fn up(elevator: &mut Elevator) {
+    if elevator.floor <= 9 {
+        elevator.floor += 1;
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut elevator = Elevator { floor: 9 };
+    up(&mut elevator);
+    println!("Floor {} of 9", elevator.floor);
+}

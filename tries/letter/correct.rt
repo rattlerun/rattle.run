@@ -1,0 +1,15 @@
+/// Turns a capital letter into a number, from 0 for A to 25 for Z.
+fn number(letter: u8) -> Option<u8> {
+    if letter < b'A' || letter > b'Z' {
+        return None;
+    }
+    Some(letter - b'A')
+}
+
+#[unconfined]
+fn main() {
+    match number(b' ') {
+        Some(number) => println!("{number}"),
+        None => println!("That isn't a capital letter"),
+    }
+}

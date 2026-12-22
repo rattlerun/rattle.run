@@ -1,0 +1,14 @@
+/// Works out how old someone turns this year.
+fn age(year: u32, born: u32) -> u32
+    ensures { result ≤ year }
+{
+    if born > year {
+        return 0;
+    }
+    year - born
+}
+
+#[unconfined]
+fn main() {
+    println!("Age: {}", age(2026, 2030));
+}

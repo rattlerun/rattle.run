@@ -1,0 +1,12 @@
+/// Mixes red, green and blue into one number.
+fn mix(red: u8, green: u8, blue: u8) -> u32
+    ensures { result ≡ red * 65536 + green * 256 + blue }
+{
+    let color = red as u32 * 65536 + green as u32 * 256 + blue as u32;
+    color as u16 as u32
+}
+
+#[unconfined]
+fn main() {
+    println!("Orange: {:06x}", mix(255, 165, 0));
+}

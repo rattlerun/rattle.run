@@ -1,0 +1,13 @@
+/// Splits a bill, and says how much is left over.
+fn split(bill: u32, people: u32) -> (u32, u32)
+    requires { 0 < people }
+    ensures { result.0 * people + result.1 ≡ bill }
+{
+    (bill / people, 0)
+}
+
+#[unconfined]
+fn main() {
+    let (each, left) = split(100, 3);
+    println!("Each pays {each}, and {left} is left over");
+}

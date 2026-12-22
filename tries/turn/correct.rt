@@ -1,0 +1,15 @@
+/// Picks whose turn it is.
+fn player(turn: u32, players: u32) -> Option<u32> {
+    if players == 0 {
+        return None;
+    }
+    Some(turn % players)
+}
+
+#[unconfined]
+fn main() {
+    match player(7, 0) {
+        Some(player) => println!("Player {player}"),
+        None => println!("Nobody is playing"),
+    }
+}

@@ -1,0 +1,12 @@
+/// Finds the middle of a range, as a search does.
+fn midpoint(low: u32, high: u32) -> u32
+    requires { low ≤ high }
+    ensures { low ≤ result × result ≤ high }
+{
+    low + (high - low) / 2
+}
+
+#[unconfined]
+fn main() {
+    println!("Middle: {}", midpoint(3_000_000_000, 4_000_000_000));
+}

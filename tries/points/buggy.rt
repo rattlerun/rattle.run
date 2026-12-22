@@ -1,0 +1,11 @@
+/// Adds loyalty points, up to the most that a card can hold.
+fn add_points(points: u8, earned: u8) -> u8
+    ensures { points ≤ result }
+{
+    points + earned
+}
+
+#[unconfined]
+fn main() {
+    println!("Points: {}", add_points(250, 20));
+}

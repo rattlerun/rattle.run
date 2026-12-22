@@ -1,0 +1,12 @@
+/// Works out a speed, unless no time has passed.
+fn speed(meters: u32, seconds: u32) -> Option<u32> {
+    Some(meters / seconds)
+}
+
+#[unconfined]
+fn main() {
+    match speed(100, 0) {
+        Some(speed) => println!("{speed} meters a second"),
+        None => println!("No time has passed"),
+    }
+}

@@ -1,0 +1,11 @@
+/// Makes a color brighter.
+fn brighten(color: u8) -> u8
+    ensures { color ≤ result }
+{
+    if color > 205 { 255 } else { color + 50 }
+}
+
+#[unconfined]
+fn main() {
+    println!("Brightness: {}", brighten(230));
+}

@@ -1,0 +1,11 @@
+/// Finds the last score in a list.
+fn last(scores: &[u32]) -> u32
+    requires { 0 < length scores.now }
+{
+    scores[scores.len()]
+}
+
+#[unconfined]
+fn main() {
+    println!("Last score: {}", last(&[70, 85, 92]));
+}

@@ -1,0 +1,9 @@
+/// Makes a number with one bit set, or 0 if there's no such bit.
+fn bit(n: u32) -> u32 {
+    if n <= 32 { 1 << n } else { 0 }
+}
+
+#[unconfined]
+fn main() {
+    println!("Bit 32: {}", bit(32));
+}

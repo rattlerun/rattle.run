@@ -1,0 +1,11 @@
+/// Takes 10% off a price.
+fn discounted(price: u32) -> u32
+    ensures { result + price / 10 ≡ price }
+{
+    price - price / 10
+}
+
+#[unconfined]
+fn main() {
+    println!("You pay: {}", discounted(200));
+}
