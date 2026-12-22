@@ -4,7 +4,7 @@
 
 <p align="center">Independent proof checks for projects written in <a href="https://github.com/anthropics/rattle">Rattle</a>.</p>
 
-<p align="center"><a href="https://rattle.run">Website</a> &nbsp; <a href="docs/checking.md">Checking projects</a> &nbsp; <a href="docs/examples.md">Guide and examples</a></p>
+<p align="center"><a href="https://rattle.run">Website</a> &nbsp; <a href="docs/check-yours.md">Check your own project</a> &nbsp; <a href="docs/checking.md">Checking for the site</a> &nbsp; <a href="docs/examples.md">Guide and examples</a></p>
 
 ![The list of projects on rattle.run, with the result of each check](assets/screenshot.png)
 
@@ -13,6 +13,7 @@ Rattle can prove that a program is free of memory errors and keeps the promises 
 - **A list of projects** with the result for each program and library, at an exact commit.
 - **A guide to Rattle** with 59 short examples, from easy to hard.
 - **100 examples to try**, each with a correct and a buggy version, and what Rattle says about both.
+- **The checker as a Docker image**, to check your own project on your computer.
 - **Badges** that projects can put in their README.
 
 ## What the results mean
@@ -34,7 +35,7 @@ Rattle can prove that a program is free of memory errors and keeps the promises 
 3. It decides the result from what Rattle accepted. The rules are in [`src/policy.js`](src/policy.js).
 4. A person reads the result before the site shows it.
 
-[Checking projects](docs/checking.md) explains how to run a check yourself.
+To check a project on your own computer, see [Check your own project](docs/check-yours.md). [Checking projects](docs/checking.md) is about the list on this site.
 
 ## Run the site
 
@@ -49,10 +50,12 @@ npm run dev
 |---|---|
 | `npm test` | Runs the tests |
 | `npm run build` | Writes the finished site to `dist/` |
+| `npm run deploy` | Builds the site and puts it online with Cloudflare |
 | `npm run add -- owner/repo "What it is"` | Adds a project to the list |
 | `npm run check -- owner/repo` | Checks a project, on a server that has the checker image |
+| `npm run screens` | Draws the terminal pictures in `docs/images/` from `data/screens.json` |
 
-`dist/` is plain files. The host has to serve `index.html` for addresses that aren't files, so that links such as `/owner/repo` open. Results are built in, so build again after changing `data/`.
+`dist/` is plain files, one for each page. The host has to serve `how.html` at `/how`, and `404.html` for any address without a file. Results and share images are built in, so build again after changing `data/`.
 
 ## What's where
 
@@ -60,6 +63,7 @@ npm run dev
 |---|---|
 | `checker/` | The checker, its container image and the script that protects its server |
 | `data/` | The projects, their results and the recordings |
+| `example/` | The smallest project with a promise, for a first check |
 | `lessons/`, `tries/` | The code for the guide and the examples |
 | `src/`, `server/` | The website, built with React and Vite |
 | `test/` | The tests |

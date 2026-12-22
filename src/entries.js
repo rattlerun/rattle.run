@@ -15,6 +15,9 @@ export function findEntry(entries, repo) {
   return entries.find((it) => it.repo.toLowerCase() === repo?.toLowerCase());
 }
 
+/** The main reason for a result in a few words, without the names of the parts that it's about. */
+export const shortReason = ({ result }) => (result?.reasons[0] ? `${result.reasons[0].split(': ')[0].replace(/\.$/, '')}.` : '');
+
 /** Before a check, a part's state is only what its build file says: 'on' or 'off'. Afterwards it's the outcome, or 'extra'. */
 export function partsOf({ scan, result }) {
   return result?.targets.length

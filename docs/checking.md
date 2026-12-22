@@ -1,5 +1,7 @@
 # Checking projects
 
+This is for adding results to the site. To check a project of your own, see [Check your own project](check-yours.md).
+
 ## Add a project
 
 This reads its build files at the latest commit. It proves nothing.
@@ -13,8 +15,10 @@ npm run add -- owner/repo "What it is, in a few words"
 Checks run in a Docker image on x86-64 Linux with AVX2. Build the image once, on a server with 12 cores and 32 GiB of memory. The Rattle compiler builds itself from source, which took three hours on 16 cores:
 
 ```sh
-docker build -t rattle-checker checker
+docker build -t rattle-checker -f checker/Dockerfile .
 ```
+
+The public image, `ghcr.io/rattlerun/checker`, is the same without the 8 GB cache for projects that name their own Rust compiler. To build that one, add `--build-arg PINNED=no`.
 
 The finished image also works on a smaller server with at least 16 GiB of memory, though big projects may need more. Copy it there with `docker save` and `docker load`.
 

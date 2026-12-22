@@ -1,6 +1,7 @@
+import Meta from '../components/Meta.jsx';
 import Ring from '../components/Ring.jsx';
 import Status from '../components/Status.jsx';
-import { partsOf } from '../entries.js';
+import { partsOf, shortReason } from '../entries.js';
 import { VERDICTS } from '../policy.js';
 
 const SITE = 'https://rattle.run';
@@ -15,16 +16,25 @@ function whyPending(parts) {
     : `Its build files leave proofs on for ${all}. We haven’t rebuilt it yet, so we don’t know if they pass.`;
 }
 
+/** The result in a sentence or two, for search engines and link previews. */
+function summarize({ about, result }, parts) {
+  if (!result) return `${about}. ${whyPending(parts)}`;
+  const passed = parts.filter((it) => it.state === 'passed').length;
+  const count = passed && result.verdict !== 'proved' ? `${passed} of ${plural(parts.length, 'part')} passed with proofs on. ` : '';
+  return `${about}. ${count}${shortReason({ result })} Checked at commit ${result.commit.slice(0, 7)}.`;
+}
+
 export default function Project({ entry }) {
   const { repo, about, scan, result } = entry;
   const parts = partsOf(entry);
   const { commit } = result ?? entry;
   const badge = `/badge/${repo}.svg`;
-  const { label, badge: badgeText } = VERDICTS[result?.verdict ?? 'pending'];
+  const { badge: badgeText } = VERDICTS[result?.verdict ?? 'pending'];
 
   return (
     <>
-      <title>{`${repo}: ${label}`}</title>
+      {/* Social sites keep a picture for as long as its address stays the same, so a new check needs a new one. */}
+      <Meta title={`${repo}: ${badgeText}`} about={summarize(entry, parts)} path={`/${repo}`} image={`/share/${repo}.png?v=${commit.slice(0, 7)}-${result?.checkedAt ?? 'new'}`} imageAlt={`${repo}: ${badgeText}`} />
       <div className="hero small">
         <div className="wide">
           <div>

@@ -1,11 +1,12 @@
 import { Link } from 'react-router';
+import Meta from '../components/Meta.jsx';
 import ProjectTable from '../components/ProjectTable.jsx';
 import ProofRing from '../components/ProofRing.jsx';
 
 export default function Home({ entries }) {
   return (
     <>
-      <title>Proved, or just compiled? Rattle proof checker</title>
+      <Meta title="rattle.run: independent proof checks for Rattle projects" about={`Rattle code can compile with its proofs switched off. We rebuild ${entries.length} public projects with them on, and show what passes.`} path="/" />
       <div className="hero">
         <div className="wide">
           <div>

@@ -1,0 +1,36 @@
+{
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "recordedAt": "2026-12-22",
+  "screens": {
+    "proved": {
+      "text": "\u001b[1mrattle.run checker\u001b[0m  \u001b[90mRattle 3237c14\u001b[0m\nBuilding each part with its proofs on.\n\n  \u001b[32m✓ Passed        \u001b[0m //:account\u001b[90m  48s\u001b[0m\n\n\u001b[1;32mProved\u001b[0m\n  Its only part built with proofs on, and nothing was assumed.",
+      "exit": 0
+    },
+    "failed": {
+      "text": "\u001b[1mrattle.run checker\u001b[0m  \u001b[90mRattle 3237c14\u001b[0m\nBuilding each part with its proofs on.\n\n  \u001b[31m✗ Failed        \u001b[0m //:account\u001b[90m  33s\u001b[0m\n\n\u001b[1mWhat the build said about //:account\u001b[0m\n  error: `withdraw` has goals that its tactic doesn't prove\n   --> src/main.rt:2:1\n    |\n  2 | fn withdraw(balance: &mut u32, amount: u32)\n    | ^\n        this-call : ThisCall\n        args : { balance : MutValue ℕ; amount : ℕ; }\n        ranges : { balance : args.balance.old < (2 ^ 32); amount : args.amount < (2 ^ 32); }\n      goal overflow_sub-balance, line 5 : args.amount ≤ args.balance.old\n        -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.\n        -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.amount known.args.balance.old`, at `known.args.balance.old` = `0`, `known.args.amount` = `1`\n      if a goal is false, fix the code, its contract or an invariant\n      otherwise answer each goal in proofs/, like this:\n        from RattleGenerated.Prelude use ThisTarget\n        mod proofs ⦃this_target : ThisTarget⦄ where\n        from Rattle.account.crate.needs use withdraw-overflow_sub-balance-goal\n        pub withdraw-overflow_sub-balance {𝓁} : withdraw-overflow_sub-balance-goal {𝓁}\n        -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n        withdraw-overflow_sub-balance known = grind_qf\n  found 1 error\n\n\u001b[1;31mFailed\u001b[0m\n  1 part didn't build with proofs on: //:account.",
+      "exit": 1
+    },
+    "partly": {
+      "text": "\u001b[1mrattle.run checker\u001b[0m  \u001b[90mRattle 3237c14\u001b[0m\nBuilding each part with its proofs on.\n\n  \u001b[32m✓ Passed        \u001b[0m //:account\u001b[90m  45s\u001b[0m\n  \u001b[90m○ Proofs off    \u001b[0m //:account_fast\n\n\u001b[1;33mPartly proved\u001b[0m\n  1 part of 2 switches proofs off: //:account_fast.",
+      "exit": 0
+    },
+    "download": {
+      "text": "\u001b[1mrattle.run checker\u001b[0m  \u001b[90mRattle 3237c14\u001b[0m\nBuilding each part with its proofs on.\n\n\u001b[1;90mCouldn't check\u001b[0m\n  Its build files didn't load on this machine. It may need a download, and checks run offline.\n\n\u001b[90mTo see everything the build said, run it again with --verbose.\u001b[0m",
+      "exit": 2
+    },
+    "json": {
+      "text": "{\n  \"verdict\": \"proved\",\n  \"reasons\": [\n    \"Its only part built with proofs on, and nothing was assumed.\"\n  ],\n  \"targets\": [\n    {\n      \"name\": \"//:account\",\n      \"kind\": \"program\",\n      \"axioms\": [],\n      \"unprovedModules\": [],\n      \"manual\": false,\n      \"outcome\": \"passed\"\n    }\n  ],\n  \"blocked\": [],\n  \"unusedCode\": []\n}",
+      "exit": 0
+    },
+    "empty": {
+      "text": "There's no project here to check.\n\nChecks a Rattle project with its proofs on, the way rattle.run does.\n\nStart it in your project's folder:\n  docker run --rm -t --platform linux/amd64 --network none -v \"$PWD:/src:ro\" ghcr.io/rattlerun/checker\n\nOptions, which go at the end:\n  --strict    Fail unless the result is \"Proved\"\n  --json      Print the result as JSON\n  --verbose   Print everything that the build says\n  --help      Print this\n\nIt exits with 0 if nothing failed, 1 if a proof failed, and 2 if it couldn't check.",
+      "exit": 2
+    },
+    "fast": {
+      "seconds": 59
+    },
+    "mac": {
+      "seconds": 132
+    }
+  }
+}

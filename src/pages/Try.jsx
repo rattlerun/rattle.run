@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router';
 import Bench, { Recorded } from '../components/Bench.jsx';
 import ExampleList from '../components/ExampleList.jsx';
+import Meta from '../components/Meta.jsx';
 
 export default function Try({ tries }) {
   const [search, setSearch] = useSearchParams();
@@ -14,7 +15,7 @@ export default function Try({ tries }) {
 
   return (
     <>
-      <title>Try it: what do proofs catch?</title>
+      <Meta title={`What do proofs catch? ${examples.length} Rattle examples to try`} about="Each example has a correct and a buggy version. Switch its bug and its proofs on or off, and see what Rattle really did." path="/try" />
       <div className="hero small"><div className="wide"><div>
         <h1>What do proofs catch?</h1>
         <p>Pick an example, then switch its bug and its proofs on or off. You’ll see what Rattle really did with each version.</p>

@@ -6,6 +6,6 @@ import './style.css';
 
 const root = document.getElementById('root');
 const site = <StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>;
-// The guide's pages come with their text in place. See server/pages.js.
+// Most pages come with their text in place. See server/pages.js.
 if (root.hasChildNodes()) hydrateRoot(root, site);
 else createRoot(root).render(site);

@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import { answerBadge } from '../server/badges.js';
+import { allPaths, fillIn } from '../server/pages.js';
+import { projectImage, siteImage, toPng } from '../server/shareImages.js';
 import { publicEntries } from '../src/entries.js';
 import { openVite } from './vite.js';
 
@@ -56,10 +59,48 @@ test('the home page lists every project', () => {
 });
 
 test('every page opens and says that it is unofficial', () => {
-  const pages = { '/': 'Proved, or just compiled?', '/how': 'What the results mean', '/benelog/keratine': 'What a proof would cover', '/BENELOG/keratine': 'What a proof would cover', '/some/body': 'on the list yet', '/a/b/c': 'No page here', '/a/%3Cb%3E': 'No page here' };
+  const pages = { '/': 'Proved, or just compiled?', '/how': 'What the results mean', '/check-yours': 'Before you start', '/benelog/keratine': 'What a proof would cover', '/BENELOG/keratine': 'What a proof would cover', '/some/body': 'on the list yet', '/a/b/c': 'No page here', '/a/%3Cb%3E': 'No page here' };
   for (const [path, text] of Object.entries(pages)) {
     const page = open(path);
     assert.ok(page.includes(text), `${path} should say ${text}`);
     assert.match(page, /Unofficial community site, not affiliated with Anthropic/);
+  }
+});
+
+test('every page tells search engines and social sites what it is', async () => {
+  const template = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const listed = await vite.load('virtual:entries');
+  const titles = new Set();
+  for (const path of allPaths(listed).filter((it) => !it.startsWith('/learn/'))) {
+    const page = await fillIn(template, App, path);
+    const head = page.slice(0, page.indexOf('</head>'));
+    const only = (pattern) => {
+      const found = [...head.matchAll(pattern)];
+      assert.equal(found.length, 1, `${path} ${pattern}`);
+      return found[0][1];
+    };
+    titles.add(only(/<title>([^<]+)</g));
+    const about = only(/<meta name="description" content="([^"]+)"/g);
+    assert.ok(about.length > 60 && about.length < 260, `${path}: ${about}`);
+    assert.equal(only(/<link rel="canonical" href="https:\/\/rattle\.run([^"]+)"/g), path);
+    assert.equal(only(/<meta property="og:url" content="https:\/\/rattle\.run([^"]+)"/g), path);
+    const image = only(/<meta property="og:image" content="https:\/\/rattle\.run([^"?]+)[^"]*"/g);
+    assert.equal(image, listed.some((it) => `/${it.repo}` === path) ? `/share${path}.png` : '/share/rattle-run.png');
+    only(/<meta name="twitter:card" content="(summary_large_image)"/g);
+  }
+  assert.equal(titles.size, listed.length + 5);
+  for (const [, file] of template.matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"/g)) assert.ok(existsSync(new URL(`../public${file}`, import.meta.url)), file);
+});
+
+test('share images have the size that social sites expect, and show reviewed results only', () => {
+  const [done, waiting] = entries;
+  assert.match(projectImage(done), />Proved</);
+  assert.match(projectImage(waiting), />Not checked yet</);
+  assert.doesNotMatch(projectImage(waiting), /SECRET|<script>/);
+  const long = projectImage({ ...waiting, repo: `${'a'.repeat(39)}/${'b'.repeat(100)}` });
+  assert.match(long, />b{20,40}…</);
+  for (const svg of [siteImage(entries), projectImage(done), long]) {
+    const png = Buffer.from(toPng(svg));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
   }
 });

@@ -1,25 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import Bench, { Program, Recorded } from '../components/Bench.jsx';
+import Meta from '../components/Meta.jsx';
 import Text from '../components/Text.jsx';
 import { CATEGORIES, LESSONS } from '../guide.js';
 import { EXAMPLES } from '../tries.js';
 import Missing from './Missing.jsx';
-
-const SITE = 'https://rattle.run';
-
-/** What search engines and link previews show. */
-function About({ title, about, path }) {
-  return (
-    <>
-      <title>{title}</title>
-      <meta name="description" content={about} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={about} />
-      <link rel="canonical" href={SITE + path} />
-    </>
-  );
-}
 
 function Contents({ current }) {
   // On a phone, the list stays closed until someone wants another example.
@@ -60,8 +46,8 @@ function Lesson({ lesson, tries, isStart }) {
   return (
     <article className="lesson">
       {isStart
-        ? <About title="Learn Rattle by example" about={`${LESSONS.length} short examples, from hello world to writing proofs. Each one shows what Rattle really did with it.`} path="/learn" />
-        : <About title={`${title}: learn Rattle by example`} about={lesson.about} path={lesson.path} />}
+        ? <Meta title="Learn Rattle by example" about={`${LESSONS.length} short examples, from hello world to writing proofs. Each one shows what Rattle really did with it.`} path="/learn" />
+        : <Meta title={`${title}: learn Rattle by example`} about={lesson.about} path={lesson.path} />}
       <h1>{title}</h1>
       <Text blocks={text} example={example.versions.buggy ? <Bench example={example} version={choice.code} proofs={choice.proofs} onChange={change} names={versions} alwaysProved={alwaysProved} /> : <Program example={example} />} />
       {more && (

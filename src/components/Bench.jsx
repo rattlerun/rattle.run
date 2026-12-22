@@ -1,4 +1,6 @@
 import { endingOf, goalsOf, outcomeOf } from '../tries.js';
+import Highlighted, { Pieces } from './Highlighted.jsx';
+import { colorLines } from './colorLines.js';
 
 const RATTLE = 'https://github.com/anthropics/rattle/tree/';
 
@@ -19,11 +21,14 @@ function Choice({ label, name, value, options, onChange }) {
 }
 
 /** Marks the lines that the other version doesn't have. */
-function Code({ source, other }) {
+function Code({ source, colors, other }) {
   const theirs = new Set(other.split('\n').map((it) => it.trim()));
   return (
     <pre className="code" tabIndex="0" aria-label="Rattle code">
-      {source.trimEnd().split('\n').map((line, i) => <span key={i} className={line.trim() && !theirs.has(line.trim()) ? 'changed' : undefined}>{line}{'\n'}</span>)}
+      {colorLines(source.trimEnd(), colors).map((line, i) => {
+        const text = line.map((it) => it.text).join('').trim();
+        return <span key={i} className={text && !theirs.has(text) ? 'changed' : undefined}><Pieces line={line} />{'\n'}</span>;
+      })}
     </pre>
   );
 }
@@ -33,16 +38,16 @@ const VERSIONS = { buggy: 'With a bug', correct: 'Correct' };
 /** The files that go with a version's code, such as definitions and proofs. */
 function Extras({ example, version }) {
   return EXTRAS.filter(([part]) => example.extras?.[part] && !(part === 'correct_proofs' && version !== 'correct')).map(([part, label]) => (
-    <details key={`${example.id} ${part}`}><summary>{label}</summary><pre tabIndex="0" aria-label={label}>{example.extras[part].trimEnd()}</pre></details>
+    <details key={`${example.id} ${part}`}><summary>{label}</summary><pre tabIndex="0" aria-label={label}><Highlighted code={example.extras[part].trimEnd()} colors={example.extraColors?.[part]} /></pre></details>
   ));
 }
 
 /** An example with nothing to switch: its code, and what it printed. */
 export function Program({ example }) {
-  const { source, on } = example.versions.correct;
+  const { source, colors, on } = example.versions.correct;
   return (
     <div className="bench program">
-      <section><Code source={source} other={source} /><Extras example={example} version="correct" /></section>
+      <section><Code source={source} colors={colors} other={source} /><Extras example={example} version="correct" /></section>
       <section className="outcome-panel passed">
         <h2>It printed</h2>
         <pre>{on.printed}</pre>
@@ -72,7 +77,7 @@ export default function Bench({ example, version, proofs, onChange, names = VERS
       </div>
       <div className="bench">
         <section>
-          <Code source={code.source} other={example.versions[version === 'buggy' ? 'correct' : 'buggy'].source} />
+          <Code source={code.source} colors={code.colors} other={example.versions[version === 'buggy' ? 'correct' : 'buggy'].source} />
           {children}
           <Extras example={example} version={version} />
         </section>

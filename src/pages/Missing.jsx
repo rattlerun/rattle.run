@@ -4,6 +4,7 @@ export default function Missing({ repo }) {
   return (
     <div className="hero small">
       <title>{repo ? `${repo}: not on the list` : 'Page not found'}</title>
+      <meta name="robots" content="noindex" />
       <div className="wide">
         <div>
           <h1>{repo ?? 'No page here'}</h1>

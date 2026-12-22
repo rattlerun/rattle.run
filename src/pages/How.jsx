@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+import Meta from '../components/Meta.jsx';
 import { VERDICTS } from '../policy.js';
 
 const MEANINGS = {
@@ -12,13 +14,14 @@ const MEANINGS = {
 export default function How() {
   return (
     <>
-      <title>How we check</title>
+      <Meta title="How we check Rattle projects" about="We rebuild each project with its proofs on, in a container without internet. Here’s what each result means, and what it doesn’t." path="/how" />
       <div className="hero small"><div className="wide"><div>
         <h1>How we check</h1>
         <p>We take one commit of a project and build each program and library in it with proofs on. Rattle refuses to finish a build if a proof fails, so we go by whether the build succeeds.</p>
       </div></div></div>
       <div className="wide prose">
         <p>Each check runs in a fresh container with no network, and we delete it afterwards. We ignore the project’s own Bazel settings, because those can skip proofs. A person looks at every result before it appears here.</p>
+        <p>You can run the same check on <Link to="/check-yours">your own project</Link>.</p>
         <p>Some projects keep parts that their own build leaves out, such as examples that Rattle should refuse. If one of those doesn’t build, we say so, but we don’t count it as a failure.</p>
         <h2>What the results mean</h2>
         <dl>{Object.entries(MEANINGS).map(([key, text]) => <div key={key}><dt><span className={`status ${key}`}>{VERDICTS[key].label}</span></dt><dd>{text}</dd></div>)}</dl>

@@ -17,7 +17,7 @@ An example’s link is made of its category and its folder’s name, such as `/l
 
 To add or change one, edit its folder and `src/guide.js`, then record it with the second command at the top of `tries/record.py` and copy the result to `data/guide.json`. The tests fail if the code and its recording don’t match, or if a text mentions code that its example doesn’t have.
 
-`npm run build` also writes a finished HTML file for every page of the guide, so search engines and link previews can read it. The host has to serve `learn/basics.html` at `/learn/basics`, and `index.html` for any address without a file.
+`npm run build` writes a finished HTML file for every page, so search engines and link previews can read it.
 
 ## Examples to try
 

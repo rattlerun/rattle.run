@@ -97,6 +97,9 @@ export default function ProofRing() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
+  // The page arrives with its text in place, but the count only goes up once its code runs. So the animation waits for that.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   useEffect(() => {
     const query = matchMedia(QUERY);
@@ -110,7 +113,7 @@ export default function ProofRing() {
   const shown = still ? 1 : index;
   return (
     <figure className="proof-ring">
-      <svg viewBox="-2 0 584 372" className={`${still ? 'still' : ''} ${paused ? 'paused' : ''}`} role="img" aria-label="Each part of a project travels into a ring and locks in place if its proofs pass. Parts with proofs off leave gaps.">
+      <svg viewBox="-2 0 584 372" className={`${still ? 'still' : ''} ${paused || !ready ? 'paused' : ''}`} role="img" aria-label="Each part of a project travels into a ring and locks in place if its proofs pass. Parts with proofs off leave gaps.">
         <Scene key={shown} example={EXAMPLES[shown]} still={still} onEnd={() => setIndex((i) => (i + 1) % EXAMPLES.length)} />
       </svg>
       {!still && (

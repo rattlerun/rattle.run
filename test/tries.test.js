@@ -21,9 +21,11 @@ name=\${last#//}
 echo "INFO: a line from Bazel"
 case $name in *buggy_on) echo "$PWD/$name/src/main.rt: STAND-IN message"; exit 1 ;; esac
 mkdir -p "bazel-bin/$name"
-{ echo '#!/bin/sh'; echo 'echo STAND-IN output'; case $name in *buggy_off) echo 'kill -SEGV $$' ;; esac; } > "bazel-bin/$name/$name"
-chmod +x "bazel-bin/$name/$name"
+case $name in *buggy_off) program=crashes ;; *) program=works ;; esac
+ln -sf "$(dirname "$0")/$program" "bazel-bin/$name/$name"
 `;
+// What it builds. Every example links to one of these two, since macOS takes a while over each new program.
+const PROGRAMS = { works: '#!/bin/sh\necho STAND-IN output\n', crashes: '#!/bin/sh\necho STAND-IN output\nkill -SEGV $$\n' };
 
 let folder;
 let recorded;
@@ -32,8 +34,10 @@ let Try;
 before(async () => {
   folder = mkdtempSync(join(tmpdir(), 'tries-'));
   mkdirSync(join(folder, 'bin'));
-  writeFileSync(join(folder, 'bin/bazel'), BAZEL);
-  chmodSync(join(folder, 'bin/bazel'), 0o755);
+  for (const [name, text] of Object.entries({ bazel: BAZEL, ...PROGRAMS })) {
+    writeFileSync(join(folder, 'bin', name), text);
+    chmodSync(join(folder, 'bin', name), 0o755);
+  }
   const env = { ...process.env, PATH: `${join(folder, 'bin')}:${process.env.PATH}`, TRIES, TRIES_WORK: join(folder, 'work'), TRIES_OUTPUT: join(folder, 'out') };
   execFileSync('python3', ['-I', join(TRIES, 'record.py')], { env, stdio: 'pipe' });
   recorded = JSON.parse(readFileSync(join(folder, 'out/recordings.json'), 'utf8'));
