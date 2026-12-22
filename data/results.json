@@ -1,0 +1,2028 @@
+{
+  "Amir-BK/FangEngine": {
+    "commit": "d2fa040c254c1615b51afe2742bcfa3a0ee8e703",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "partial",
+    "reasons": [
+      "3 parts that its normal build leaves out didn't build: //examples/rules/probe/bad:probe_bad, //examples/rules/probe/contract_in_rs:contract_in_rs, //examples/rules/probe/no_proofs_kill:probe_no_proofs_kill."
+    ],
+    "note": "Those three are examples that Rattle is meant to refuse, and it did.",
+    "targets": [
+      {
+        "name": "//examples/rules:rules",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/rules/app:rules_demo",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/rules/probe/bad:probe_bad",
+        "kind": "program",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": [],
+        "manual": true
+      },
+      {
+        "name": "//examples/rules/probe/contract_in_rs:contract_in_rs",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": [],
+        "manual": true
+      },
+      {
+        "name": "//examples/rules/probe/good:probe_good",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": [],
+        "manual": true
+      },
+      {
+        "name": "//examples/rules/probe/no_proofs_kill:probe_no_proofs_kill",
+        "kind": "program",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": [],
+        "manual": true
+      },
+      {
+        "name": "//examples/rules/probe/no_proofs_step:probe_no_proofs_step",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": [],
+        "manual": true
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "benelog/keratine": {
+    "commit": "5c8bd4f3b43c1c871f58eecb04871e693d90ae69",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "partial",
+    "reasons": [
+      "It relies on 1 fact assumed without proof: keratine_sqlite."
+    ],
+    "note": "The assumption is about its calls to SQLite, which is written in C.",
+    "targets": [
+      {
+        "name": "//example-todo:todo",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [
+          "keratine_sqlite"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//example-todo:todo_static",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-aead:kera_aead",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-aead/bench:bench",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-aead/bench:bench_o3",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-cgroup:kera_cgroup",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-ecc:kera_ecc",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-embed:kera_embed",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-embed/check:kera_embed_check",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-embed/check:kera_embed_check_data",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-embed/check:kera_embed_check_gzip",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-embed/tool:kera_embed_tool",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-gzip:kera_gzip",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-gzip/check:check",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-gzip/check:check_o3",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-h2:kera_h2",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-hpack:kera_hpack",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-json:kera_json",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-log:kera_log",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-otlp:kera_otlp",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-otlp:live_check",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-rsa:kera_rsa",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-sha:kera_sha",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-template:kera_template",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-template/check:kera_template_check",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-template/compiler:kera_template_compiler",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-time:kera_time",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-tls:kera_tls",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-tls:live_check",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-tls:live_server",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-webpki-algs:bench",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-webpki-algs:kera_webpki_algs",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-webpki-algs/chains:kera_webpki_chains",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//kera-wipe:kera_wipe",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-client:keratine_client",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-client:live_check",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-core:keratine",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-core/bench:load",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-core/stop:serve",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-db:keratine_db",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-gzip:keratine_gzip",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-libsql:keratine_libsql",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-libsql:live_check",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-mysql:keratine_mysql",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-mysql:live_check",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-otel:keratine_otel",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-postgres:keratine_postgres",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-postgres:live_check",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-sqlite:keratine_sqlite",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-static:gunzip_body",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-static:keratine_static",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-static:keratine_static_testdata",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-static:keratine_static_testdata_gzip",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-test:keratine_test",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-tls:keratine_tls",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//keratine-tls/bench:load",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//third_party/base64:base64",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//third_party/cfg-if:cfg_if",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//third_party/rustcrypto-sha2:bench",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//third_party/rustcrypto-sha2:bench_o3",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//third_party/rustcrypto-sha2:rustcrypto_sha2",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//third_party/rustls-pki-types:pki_types",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//third_party/rustls-webpki:webpki",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//third_party/untrusted:untrusted",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//third_party/zeroize:zeroize",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "guofeng201507/rattle-quant": {
+    "commit": "9bf4c7557ac0bbc3433ddf98931d83e340229bcd",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "partial",
+    "reasons": [
+      "5 parts of 11 switch proofs off: //rattle/bench_harness:bench_harness, //rattle/cost_harness:cost_harness, //rattle/exec_harness:exec_harness, //rattle/harness:ledger_harness, //rattle/order_harness:order_harness.",
+      "Only libraries were proved. Rattle needs a whole program to check everything."
+    ],
+    "targets": [
+      {
+        "name": "//rattle:spot_ledger",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//rattle/balance:balance",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//rattle/bench_harness:bench_harness",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//rattle/cost:cost_ledger",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//rattle/cost_harness:cost_harness",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//rattle/exec:exec_ledger",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//rattle/exec_harness:exec_harness",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//rattle/harness:ledger_harness",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//rattle/order:order_ledger",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//rattle/order_harness:order_harness",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//rattle/time:time_visibility",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "hipparchus2000/LenaOS-Rattle": {
+    "commit": "7a9f314fcc06dcbad7e929b0098b576cb4f84a75",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "failed",
+    "reasons": [
+      "4 parts didn't build with proofs on: //components/accessibility-state-machine:a11y, //components/fat-read-path:fat, //components/tlsf-allocator:tlsf, //userspace/supervisor:supervisor."
+    ],
+    "note": "Its README says that nothing has been compiled or proved yet.",
+    "targets": [
+      {
+        "name": "//components/accessibility-state-machine:a11y",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//components/accessibility-state-machine:a11y_unproved",
+        "kind": "library",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//components/fat-read-path:fat",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//components/fat-read-path:fat_unproved",
+        "kind": "library",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//components/locale-catalogue:locale",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//components/locale-catalogue:locale_unproved",
+        "kind": "library",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//components/tlsf-allocator:tlsf",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//components/tlsf-allocator:tlsf_unproved",
+        "kind": "library",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//userspace/supervisor:supervisor",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//userspace/supervisor:supervisor_unproved",
+        "kind": "library",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": [
+      "components/aes/src/lib.rt",
+      "components/ai-ask/src/lib.rt",
+      "components/ai-cmd/src/lib.rt",
+      "components/ai-eval/src/lib.rt",
+      "components/ai-knowledge/src/lib.rt",
+      "components/ai-math/src/lib.rt",
+      "components/ai-stream/src/lib.rt",
+      "components/ai-tools/src/lib.rt",
+      "components/app-isolation/src/lib.rt",
+      "components/appstore/src/lib.rt",
+      "components/backup/src/lib.rt",
+      "components/bidi/src/lib.rt",
+      "components/bignum/src/lib.rt",
+      "components/blake2s/src/lib.rt",
+      "components/bluetooth/src/lib.rt",
+      "components/brotli/src/lib.rt",
+      "components/browser-render/src/lib.rt",
+      "components/browser-session/src/lib.rt",
+      "components/bundle1/src/lib.rt",
+      "components/bundle2/src/lib.rt",
+      "components/bundle2-drive/src/lib.rt",
+      "components/bundle2-facepin/src/lib.rt",
+      "components/bundle2-music/src/lib.rt",
+      "components/bundle2-notify/src/lib.rt",
+      "components/bundle2-podcast/src/lib.rt",
+      "components/bundle2-selftest/src/lib.rt",
+      "components/bundle2-smb/src/lib.rt",
+      "components/bundle2-touch/src/lib.rt",
+      "components/bundle2-vnc/src/lib.rt",
+      "components/bundle2-wallpaper/src/lib.rt",
+      "components/bundle2-wireguard/src/lib.rt",
+      "components/chacha20-poly1305/src/lib.rt",
+      "components/cookies/src/lib.rt",
+      "components/css/src/lib.rt",
+      "components/dequant/src/lib.rt",
+      "components/desktop/src/lib.rt",
+      "components/desktop-apps/src/lib.rt",
+      "components/desktop-ui/src/lib.rt",
+      "components/ecdsa/src/lib.rt",
+      "components/exfat-read/src/lib.rt",
+      "components/exfat-write/src/lib.rt",
+      "components/ext2/src/lib.rt",
+      "components/ext4-read/src/lib.rt",
+      "components/ext4-write/src/lib.rt",
+      "components/fat32-write/src/lib.rt",
+      "components/folder-model/src/lib.rt",
+      "components/fs-boot-disk/src/lib.rt",
+      "components/fs-vfs/src/lib.rt",
+      "components/gguf/src/lib.rt",
+      "components/graphics/src/lib.rt",
+      "components/hid-report/src/lib.rt",
+      "components/hkdf/src/lib.rt",
+      "components/html/src/lib.rt",
+      "components/http-client/src/lib.rt",
+      "components/image/src/lib.rt",
+      "components/image-merged/src/lib.rt",
+      "components/imdct-fft/src/lib.rt",
+      "components/initrd/src/lib.rt",
+      "components/install/src/lib.rt",
+      "components/js/src/lib.rt",
+      "components/layout/src/lib.rt",
+      "components/login-screen/src/lib.rt",
+      "components/matmul/src/lib.rt",
+      "components/mp3/src/lib.rt",
+      "components/net/src/lib.rt",
+      "components/net-arp/src/lib.rt",
+      "components/net-dhcp/src/lib.rt",
+      "components/net-dns/src/lib.rt",
+      "components/net-ip/src/lib.rt",
+      "components/net-ntp/src/lib.rt",
+      "components/net-socket/src/lib.rt",
+      "components/net-tcp/src/lib.rt",
+      "components/net-udp/src/lib.rt",
+      "components/opus/src/lib.rt",
+      "components/opus-celt-alloc/src/lib.rt",
+      "components/opus-celt-energy/src/lib.rt",
+      "components/opus-celt-merged/src/lib.rt",
+      "components/opus-celt-pvq/src/lib.rt",
+      "components/opus-celt-rate/src/lib.rt",
+      "components/opus-celt-synth/src/lib.rt",
+      "components/opus-hybrid/src/lib.rt",
+      "components/opus-range/src/lib.rt",
+      "components/opus-silk/src/lib.rt",
+      "components/opus-silk-synth/src/lib.rt",
+      "components/ota/src/lib.rt",
+      "components/pcm/src/lib.rt",
+      "components/pdf/src/lib.rt",
+      "components/permissions/src/lib.rt",
+      "components/piper/src/lib.rt",
+      "components/platform/src/lib.rt",
+      "components/regex/src/lib.rt",
+      "components/revocation/src/lib.rt",
+      "components/rng/src/lib.rt",
+      "components/rsa/src/lib.rt",
+      "components/sbc/src/lib.rt",
+      "components/scheduler/src/lib.rt",
+      "components/setup/src/lib.rt",
+      "components/sha1/src/lib.rt",
+      "components/sha256/src/lib.rt",
+      "components/sha384/src/lib.rt",
+      "components/shared-types/src/lib.rt",
+      "components/syscall/src/lib.rt",
+      "components/testing/src/lib.rt",
+      "components/tls-client/src/lib.rt",
+      "components/tls-server/src/lib.rt",
+      "components/tokenizer/src/lib.rt",
+      "components/transformer/src/lib.rt",
+      "components/ttf/src/lib.rt",
+      "components/tts/src/lib.rt",
+      "components/users/src/lib.rt",
+      "components/vault/src/lib.rt",
+      "components/video/src/lib.rt",
+      "components/vorbis/src/lib.rt",
+      "components/vp8/src/lib.rt",
+      "components/wasm/src/lib.rt",
+      "components/webm/src/lib.rt",
+      "components/websocket/src/lib.rt",
+      "components/whisper/src/lib.rt",
+      "components/x25519/src/lib.rt",
+      "components/x509/src/lib.rt"
+    ]
+  },
+  "ivanmetrikin/rattle-eth": {
+    "commit": "00c8839b0159c751affe146aea5243c07f0e6ebd",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "failed",
+    "reasons": [
+      "1 part didn't build with proofs on: //:rattle_eth."
+    ],
+    "note": "Its rule in the build file lacks const_eval = True. When we added that, this part built with its proofs on too.",
+    "targets": [
+      {
+        "name": "//:rattle_eth",
+        "kind": "program",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//:rattle_eth.o3",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//:rattle_eth.unproved",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//verified:verified",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "jtrefry/rattle-todo": {
+    "commit": "f6176bd2c050d9ccdd01419f7c83e0c99f84bb9c",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "partial",
+    "reasons": [
+      "1 part of 2 switches proofs off: //:todo_unproved."
+    ],
+    "note": "That part is a second copy of the same program, for faster builds. The normal one passed.",
+    "targets": [
+      {
+        "name": "//:todo",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//:todo_unproved",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "KhairallahA/openchart": {
+    "commit": "d560d7dd9841b18400409dd0e4d17b02682b7576",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "failed",
+    "reasons": [
+      "7 parts didn't build with proofs on: //crates/adapters:openchart_adapters, //crates/engine:openchart_engine, //crates/indicators:openchart_indicators, //crates/series:openchart_series, //crates/server:openchart, //crates/types:openchart_types, //tests:conformance."
+    ],
+    "note": "Rattle’s compiler stops at errors in the code, such as <= in a promise, where it only accepts ≤.",
+    "targets": [
+      {
+        "name": "//crates/adapters:openchart_adapters",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/dom:openchart_dom",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/engine:openchart_engine",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/geometry:openchart_geometry",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/indicators:openchart_indicators",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/replay:openchart_replay",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/series:openchart_series",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/server:openchart",
+        "kind": "program",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/types:openchart_types",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//tests:conformance",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "LucasCzechia/rattlecord": {
+    "commit": "b6d309b78ceb04e07c97eed2a7239809f4c360a3",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "none",
+    "reasons": [
+      "Every part of this project switches its proofs off."
+    ],
+    "targets": [
+      {
+        "name": "//:hello",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//discord:discord",
+        "kind": "library",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/connect:connect",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/unbeatable:unbeatable",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//http:http",
+        "kind": "library",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//json:json",
+        "kind": "library",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//tictactoe:tictactoe",
+        "kind": "library",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//websocket:websocket",
+        "kind": "library",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "martinshane/rattle-web": {
+    "commit": "43223d283fa2a6bfd5558e240ffa3924608366f2",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "proved",
+    "reasons": [
+      "All 3 parts built with proofs on, and nothing was assumed."
+    ],
+    "targets": [
+      {
+        "name": "//http:http",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//pages:pages",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//site:site",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "mikamika06/lanternwold": {
+    "commit": "a75fd42c4a4dcd35b7b52dfd4421645942d38efc",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "proved",
+    "reasons": [
+      "All 7 parts built with proofs on, and nothing was assumed."
+    ],
+    "note": "This covers the Linux program. The version that runs in a browser isn’t proved, as its README says.",
+    "targets": [
+      {
+        "name": "//cellindex:cellindex",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/hello:hello",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/maze:maze",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/sand:sand",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//halfblock:halfblock",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//lanternwold:lanternwold",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//wold:wold",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "MuncleUscles/rattle-json-ratchets": {
+    "commit": "c6312647888fed4c6c266ac428847a60d19473e7",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "partial",
+    "reasons": [
+      "6 files of its code aren't in any part that its build files define, so we didn't check them: baselines/rfc8259-dom-tape-x86/src/lib.rt, candidate/dom_parser.rattle, candidate/parser.rattle, ffi/rattle_json_ffi/src/lib.rt, spec/json_dom_harness/src/main.rt, spec/json_dom_spec/src/lib.rt."
+    ],
+    "note": "Two of those files are its fast parsers, which its own scripts check.",
+    "targets": [
+      {
+        "name": "//baselines/rfc8259-json-x86:json_candidate",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//spec/rattle_cli:cli",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//spec/rattle_harness:json_runner",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//spec/rattle_spec_crate:json_spec",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": [
+      "baselines/rfc8259-dom-tape-x86/src/lib.rt",
+      "candidate/dom_parser.rattle",
+      "candidate/parser.rattle",
+      "ffi/rattle_json_ffi/src/lib.rt",
+      "spec/json_dom_harness/src/main.rt",
+      "spec/json_dom_spec/src/lib.rt"
+    ]
+  },
+  "nwnuyhs/ranotion": {
+    "commit": "0a8a976a4d14ed5d47ee587bad3dc112fdca0315",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "proved",
+    "reasons": [
+      "Its only part built with proofs on, and nothing was assumed."
+    ],
+    "note": "It makes no promises of its own, so this says that its server is free of memory errors, not that it does the right thing.",
+    "targets": [
+      {
+        "name": "//:ranotion",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "RattleSQL/RattleSQL": {
+    "commit": "53c69793f3dfeb74c2744cae5b1cabdd7d9ed439ee37cf9f20aed56be14477df",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "partial",
+    "reasons": [
+      "2 parts of 9 switch proofs off: //bindings:bridge, //bindings:librattlesql.so."
+    ],
+    "targets": [
+      {
+        "name": "//:engine",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//:rattlesql",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//bindings:bridge",
+        "kind": "library",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//bindings:librattlesql.so",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//transactions:transactions",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//wire:wire",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//writer:images",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//writer:scripts",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//writer:writer",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "RitOnchain/opentick": {
+    "commit": "5ca2a77fc4cc3e97cfd19509753653a6c237b265",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "failed",
+    "reasons": [
+      "2 parts didn't build with proofs on: //crates/server:opentick, //tests:conformance."
+    ],
+    "note": "Rattle’s compiler stops at type errors, such as using a lock without unwrapping it first.",
+    "targets": [
+      {
+        "name": "//crates/adapters:opentick_adapters",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/dom:opentick_dom",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/engine:opentick_engine",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/geometry:opentick_geometry",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/indicators:opentick_indicators",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/replay:opentick_replay",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/series:opentick_series",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/server:opentick",
+        "kind": "program",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/types:opentick_types",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//tests:conformance",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "RitOnchain/terminal-zero": {
+    "commit": "1ae0e1c6d4fc72da0b797bc2855db80ad5a6b96e",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "failed",
+    "reasons": [
+      "1 part didn't build with proofs on: //crates/server:terminal_zero."
+    ],
+    "note": "Rattle’s compiler stops at a type error in the server, which uses a lock without unwrapping it first.",
+    "targets": [
+      {
+        "name": "//crates/alerts:tz_alerts",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/analytics:tz_analytics",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/commands:tz_commands",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/json:tz_json",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/portfolio:tz_portfolio",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/screener:tz_screener",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/server:terminal_zero",
+        "kind": "program",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/time:tz_time",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/types:tz_types",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//tests:conformance",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "Silent-Wolf-Labs/rattle-pcap": {
+    "commit": "239fdda594fabc24d38a7b5b4feff19908da6e30",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "proved",
+    "reasons": [
+      "All 2 parts built with proofs on, and nothing was assumed."
+    ],
+    "targets": [
+      {
+        "name": "//cli:pcapinfo",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//pcap:pcap",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "usewisp/wisp-rattle": {
+    "commit": "bfc2ade4818886cbc5389857d4cd4e4ab0a6e1b1",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "partial",
+    "reasons": [
+      "3 parts of 33 switch proofs off: contracts//bench:field_bench, contracts//bench:poseidon_bench, contracts//buyback:buyback_bench.",
+      "2 files of its code aren't in any part that its build files define, so we didn't check them: contracts/buyback/rejected/takes-31-percent.rt, contracts/buyback/rejected/tighter-cap-than-the-code.rt."
+    ],
+    "targets": [
+      {
+        "name": "contracts//amounts:amounts",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//arithmetic:arithmetic",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//bench:field_bench",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//bench:poseidon_bench",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//buckets:buckets",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//buyback:buyback",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//buyback:buyback_bench",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//compare:compare",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//differential:differential",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//example:example",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//exercise:exercise",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//fees:fees",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//field:field",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//fq:fq",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//g1:g1",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//merkle:merkle",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//moneycheck:moneycheck",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//notes:notes",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//ntt:ntt",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//optimized:optimized",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//packed:packed",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//paircheck:paircheck",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//pairing:pairing",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//poseidon:poseidon",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//prover:prover",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//radix:radix",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//sample:sample",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//scalar_mul:scalar_mul",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//schedule:schedule",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//sparse:sparse",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//tower:tower",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//transfer:transfer",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "contracts//triggers:triggers",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": [
+      "contracts/buyback/rejected/takes-31-percent.rt",
+      "contracts/buyback/rejected/tighter-cap-than-the-code.rt"
+    ]
+  },
+  "xuckless/ratio": {
+    "commit": "e51953b2fc7b2333bd059c901036f5542170ba17",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "partial",
+    "reasons": [
+      "8 parts of 10 switch proofs off: //bench/echo_load_rs:echo_load_rs, //bench/ratio_tpc:ratio_tpc, //examples/echo:echo, //examples/files:files, //examples/pipeline:pipeline, //examples/rust_echo:rust_echo, //examples/timers:timers, //examples/udp_echo:udp_echo."
+    ],
+    "targets": [
+      {
+        "name": "//:ratio",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//bench/echo_load_rs:echo_load_rs",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//bench/echo_load_rs:echo_load_rs_proved",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//bench/ratio_tpc:ratio_tpc",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/echo:echo",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/files:files",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/pipeline:pipeline",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/rust_echo:rust_echo",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/timers:timers",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/udp_echo:udp_echo",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "zhao0112/qoi-rattle": {
+    "commit": "dae760a91aed83740f1158e9a0af8b1705a833e2",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "failed",
+    "reasons": [
+      "1 part didn't build with proofs on: //rattle_crate:qoi_rattle."
+    ],
+    "note": "Its README calls its Rattle code an unchecked draft that was never compiled.",
+    "targets": [
+      {
+        "name": "//rattle_crate:qoi_rattle",
+        "kind": "library",
+        "outcome": "failed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  },
+  "ZW471/ml-with-rattle": {
+    "commit": "1a5abb042afaebf0bb3996f31bef2174509c0153",
+    "checkedAt": "2026-12-22",
+    "reviewed": true,
+    "verdict": "unknown",
+    "reasons": [
+      "12 parts couldn't be built on our machine."
+    ],
+    "note": "Those are example programs that need NVIDIA’s compiler, which our server doesn’t have. Its libraries and tools passed.",
+    "targets": [
+      {
+        "name": "//crates/rt_data:rt_data",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/rt_nn:rt_nn",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/rt_plot:rt_plot",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//crates/rt_tensor:rt_tensor",
+        "kind": "library",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/autograd_demo:autograd_demo",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/autograd_demo:autograd_demo_o3",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/bench:bench",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/bench:bench_o3",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/mnist_ae:mnist_ae",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/mnist_ae:mnist_ae_o3",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/mnist_flow:mnist_flow",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/mnist_flow:mnist_flow_o3",
+        "kind": "program",
+        "outcome": "off",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/mnist_mlp:mnist_mlp",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/mnist_mlp:mnist_mlp_o3",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/sbm_gnn:sbm_gnn",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/sbm_gnn:sbm_gnn_o3",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/tiny_shakespeare:tiny_shakespeare",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//examples/tiny_shakespeare:tiny_shakespeare_o3",
+        "kind": "program",
+        "outcome": "blocked",
+        "axioms": [
+          "rt_tensor"
+        ],
+        "unprovedModules": []
+      },
+      {
+        "name": "//tools/mnist_to_rtd:mnist_to_rtd",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      },
+      {
+        "name": "//tools/text_to_rtd:text_to_rtd",
+        "kind": "program",
+        "outcome": "passed",
+        "axioms": [],
+        "unprovedModules": []
+      }
+    ],
+    "blocked": [],
+    "unusedCode": []
+  }
+}

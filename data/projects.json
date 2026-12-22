@@ -1,0 +1,1604 @@
+[
+  {
+    "repo": "Amir-BK/FangEngine",
+    "about": "Software 3D engine with an asteroids demo",
+    "commit": "d2fa040c254c1615b51afe2742bcfa3a0ee8e703",
+    "scan": {
+      "targets": [
+        {
+          "name": "examples/rules:rules",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/rules/app:rules_demo",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/rules/probe/bad:probe_bad",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/rules/probe/contract_in_rs:contract_in_rs",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/rules/probe/good:probe_good",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/rules/probe/no_proofs_kill:probe_no_proofs_kill",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/rules/probe/no_proofs_step:probe_no_proofs_step",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 44
+    }
+  },
+  {
+    "repo": "benelog/keratine",
+    "about": "Web framework",
+    "commit": "5c8bd4f3b43c1c871f58eecb04871e693d90ae69",
+    "scan": {
+      "targets": [
+        {
+          "name": "example-todo:todo",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [
+            "keratine_sqlite"
+          ],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-aead:kera_aead",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-aead/bench:bench",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-aead/bench:bench_o3",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-cgroup:kera_cgroup",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-ecc:kera_ecc",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-embed:kera_embed",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-embed/check:kera_embed_check",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-embed/tool:kera_embed_tool",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-gzip:kera_gzip",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-gzip/check:check",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-gzip/check:check_o3",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-h2:kera_h2",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-hpack:kera_hpack",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-json:kera_json",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-log:kera_log",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-otlp:kera_otlp",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-otlp:live_check",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-rsa:kera_rsa",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-sha:kera_sha",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-template:kera_template",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-template/check:kera_template_check",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-template/compiler:kera_template_compiler",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-time:kera_time",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-tls:kera_tls",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-tls:live_check",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-tls:live_server",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-webpki-algs:kera_webpki_algs",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-webpki-algs:bench",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-webpki-algs/chains:kera_webpki_chains",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "kera-wipe:kera_wipe",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-client:keratine_client",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-client:live_check",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-core:keratine",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-core/bench:load",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-core/stop:serve",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-db:keratine_db",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-gzip:keratine_gzip",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-libsql:keratine_libsql",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-libsql:live_check",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-mysql:keratine_mysql",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-mysql:live_check",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-otel:keratine_otel",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-postgres:keratine_postgres",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-postgres:live_check",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-sqlite:keratine_sqlite",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-static:keratine_static",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-static:gunzip_body",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-test:keratine_test",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-tls:keratine_tls",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "keratine-tls/bench:load",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 260
+    }
+  },
+  {
+    "repo": "guofeng201507/rattle-quant",
+    "about": "Quantitative finance library",
+    "commit": "9bf4c7557ac0bbc3433ddf98931d83e340229bcd",
+    "scan": {
+      "targets": [
+        {
+          "name": "rattle:spot_ledger",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "rattle/balance:balance",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "rattle/bench_harness:bench_harness",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "rattle/cost:cost_ledger",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "rattle/cost_harness:cost_harness",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "rattle/exec:exec_ledger",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "rattle/exec_harness:exec_harness",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "rattle/harness:ledger_harness",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "rattle/order:order_ledger",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "rattle/order_harness:order_harness",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "rattle/time:time_visibility",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 8
+    }
+  },
+  {
+    "repo": "hipparchus2000/LenaOS-Rattle",
+    "about": "Operating system port",
+    "commit": "7a9f314fcc06dcbad7e929b0098b576cb4f84a75",
+    "scan": {
+      "targets": [
+        {
+          "name": "components/accessibility-state-machine:a11y",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "components/accessibility-state-machine:a11y_unproved",
+          "kind": "library",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "components/fat-read-path:fat",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "components/fat-read-path:fat_unproved",
+          "kind": "library",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "components/locale-catalogue:locale",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "components/locale-catalogue:locale_unproved",
+          "kind": "library",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "components/tlsf-allocator:tlsf",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "components/tlsf-allocator:tlsf_unproved",
+          "kind": "library",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "userspace/supervisor:supervisor",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "userspace/supervisor:supervisor_unproved",
+          "kind": "library",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 1135
+    }
+  },
+  {
+    "repo": "ivanmetrikin/rattle-eth",
+    "about": "Ethereum execution client",
+    "commit": "00c8839b0159c751affe146aea5243c07f0e6ebd",
+    "scan": {
+      "targets": [
+        {
+          "name": ":rattle_eth",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": ":rattle_eth.o3",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": ":rattle_eth.unproved",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "verified:verified",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 22
+    }
+  },
+  {
+    "repo": "jtrefry/rattle-todo",
+    "about": "Command-line todo list",
+    "commit": "f6176bd2c050d9ccdd01419f7c83e0c99f84bb9c",
+    "scan": {
+      "targets": [
+        {
+          "name": ":todo",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": ":todo_unproved",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 0
+    }
+  },
+  {
+    "repo": "KhairallahA/openchart",
+    "about": "Desktop trading charts",
+    "commit": "d560d7dd9841b18400409dd0e4d17b02682b7576",
+    "scan": {
+      "targets": [
+        {
+          "name": "crates/adapters:openchart_adapters",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/dom:openchart_dom",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/engine:openchart_engine",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/geometry:openchart_geometry",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/indicators:openchart_indicators",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/replay:openchart_replay",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/series:openchart_series",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/server:openchart",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/types:openchart_types",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "tests:conformance",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 3
+    }
+  },
+  {
+    "repo": "LucasCzechia/rattlecord",
+    "about": "Discord bot library",
+    "commit": "b6d309b78ceb04e07c97eed2a7239809f4c360a3",
+    "scan": {
+      "targets": [
+        {
+          "name": ":hello",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "discord:discord",
+          "kind": "library",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/connect:connect",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/unbeatable:unbeatable",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "http:http",
+          "kind": "library",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "json:json",
+          "kind": "library",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "tictactoe:tictactoe",
+          "kind": "library",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "websocket:websocket",
+          "kind": "library",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 0
+    }
+  },
+  {
+    "repo": "martinshane/rattle-web",
+    "about": "Web server starter",
+    "commit": "43223d283fa2a6bfd5558e240ffa3924608366f2",
+    "scan": {
+      "targets": [
+        {
+          "name": "http:http",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "pages:pages",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "site:site",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 67
+    }
+  },
+  {
+    "repo": "mikamika06/lanternwold",
+    "about": "Voxel building game",
+    "commit": "a75fd42c4a4dcd35b7b52dfd4421645942d38efc",
+    "scan": {
+      "targets": [
+        {
+          "name": "cellindex:cellindex",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/hello:hello",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/maze:maze",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/sand:sand",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "halfblock:halfblock",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "lanternwold:lanternwold",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "wold:wold",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 2
+    }
+  },
+  {
+    "repo": "MuncleUscles/rattle-json-ratchets",
+    "about": "JSON parser",
+    "commit": "c6312647888fed4c6c266ac428847a60d19473e7",
+    "scan": {
+      "targets": [
+        {
+          "name": "baselines/rfc8259-json-x86:json_candidate",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "spec/rattle_cli:cli",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "spec/rattle_harness:json_runner",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "spec/rattle_spec_crate:json_spec",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 103
+    }
+  },
+  {
+    "repo": "nwnuyhs/ranotion",
+    "about": "Notes app backend",
+    "commit": "0a8a976a4d14ed5d47ee587bad3dc112fdca0315",
+    "scan": {
+      "targets": [
+        {
+          "name": ":ranotion",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 0
+    }
+  },
+  {
+    "repo": "RattleSQL/RattleSQL",
+    "about": "SQL database modeled on SQLite",
+    "commit": "53c69793f3dfeb74c2744cae5b1cabdd7d9ed439ee37cf9f20aed56be14477df",
+    "scan": {
+      "targets": [
+        {
+          "name": ":engine",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": ":rattlesql",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "bindings:bridge",
+          "kind": "library",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "transactions:transactions",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "wire:wire",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "writer:images",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "writer:scripts",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "writer:writer",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 69
+    }
+  },
+  {
+    "repo": "RitOnchain/opentick",
+    "about": "Desktop trading charts",
+    "commit": "5ca2a77fc4cc3e97cfd19509753653a6c237b265",
+    "scan": {
+      "targets": [
+        {
+          "name": "crates/adapters:opentick_adapters",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/dom:opentick_dom",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/engine:opentick_engine",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/geometry:opentick_geometry",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/indicators:opentick_indicators",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/replay:opentick_replay",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/series:opentick_series",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/server:opentick",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/types:opentick_types",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "tests:conformance",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 2
+    }
+  },
+  {
+    "repo": "RitOnchain/terminal-zero",
+    "about": "Financial data terminal",
+    "commit": "1ae0e1c6d4fc72da0b797bc2855db80ad5a6b96e",
+    "scan": {
+      "targets": [
+        {
+          "name": "crates/alerts:tz_alerts",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/analytics:tz_analytics",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/commands:tz_commands",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/json:tz_json",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/portfolio:tz_portfolio",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/screener:tz_screener",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/server:terminal_zero",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/time:tz_time",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/types:tz_types",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "tests:conformance",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 3
+    }
+  },
+  {
+    "repo": "Silent-Wolf-Labs/rattle-pcap",
+    "about": "Network capture file reader",
+    "commit": "239fdda594fabc24d38a7b5b4feff19908da6e30",
+    "scan": {
+      "targets": [
+        {
+          "name": "cli:pcapinfo",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "pcap:pcap",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 6
+    }
+  },
+  {
+    "repo": "usewisp/wisp-rattle",
+    "about": "Zero-knowledge proof generator",
+    "commit": "bfc2ade4818886cbc5389857d4cd4e4ab0a6e1b1",
+    "scan": {
+      "targets": [
+        {
+          "name": "contracts/amounts:amounts",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/arithmetic:arithmetic",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/bench:field_bench",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/bench:poseidon_bench",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/buckets:buckets",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/buyback:buyback",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/buyback:buyback_bench",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/compare:compare",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/differential:differential",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/example:example",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/exercise:exercise",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/fees:fees",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/field:field",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/fq:fq",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/g1:g1",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/merkle:merkle",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/moneycheck:moneycheck",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/notes:notes",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/ntt:ntt",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/optimized:optimized",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/packed:packed",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/paircheck:paircheck",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/pairing:pairing",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/poseidon:poseidon",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/prover:prover",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/radix:radix",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/sample:sample",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/scalar_mul:scalar_mul",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/schedule:schedule",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/sparse:sparse",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/tower:tower",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/transfer:transfer",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "contracts/triggers:triggers",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 230
+    }
+  },
+  {
+    "repo": "xuckless/ratio",
+    "about": "Async I/O runtime",
+    "commit": "e51953b2fc7b2333bd059c901036f5542170ba17",
+    "scan": {
+      "targets": [
+        {
+          "name": ":ratio",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "bench/echo_load_rs:echo_load_rs",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "bench/echo_load_rs:echo_load_rs_proved",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "bench/ratio_tpc:ratio_tpc",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/echo:echo",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/files:files",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/pipeline:pipeline",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/rust_echo:rust_echo",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/timers:timers",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/udp_echo:udp_echo",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 190
+    }
+  },
+  {
+    "repo": "zhao0112/qoi-rattle",
+    "about": "QOI image encoder and decoder",
+    "commit": "dae760a91aed83740f1158e9a0af8b1705a833e2",
+    "scan": {
+      "targets": [
+        {
+          "name": "rattle_crate:qoi_rattle",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 10
+    }
+  },
+  {
+    "repo": "ZW471/ml-with-rattle",
+    "about": "Machine learning library",
+    "commit": "1a5abb042afaebf0bb3996f31bef2174509c0153",
+    "scan": {
+      "targets": [
+        {
+          "name": "crates/rt_data:rt_data",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/rt_nn:rt_nn",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/rt_plot:rt_plot",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "crates/rt_tensor:rt_tensor",
+          "kind": "library",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/mnist_flow:mnist_flow",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "examples/mnist_flow:mnist_flow_o3",
+          "kind": "program",
+          "proofs": false,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "tools/mnist_to_rtd:mnist_to_rtd",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        },
+        {
+          "name": "tools/text_to_rtd:text_to_rtd",
+          "kind": "program",
+          "proofs": true,
+          "axioms": [],
+          "unprovedModules": []
+        }
+      ],
+      "contracts": 215
+    }
+  }
+]
