@@ -1,0 +1,10 @@
+# The only Bazel settings that a check uses. A project's own .bazelrc is ignored, since it could turn proofs off.
+common --override_module=rattle=/opt/rattle/rattle
+common --registry=file:///opt/registry
+common --repository_cache=/opt/cache/repositories
+build --disk_cache=/opt/cache/disk
+build --incompatible_strict_action_env
+build --sandbox_default_allow_network=false
+
+# Check every proof here, and never take a result that a project ships.
+build --define=checked=off

@@ -1,0 +1,25 @@
+{
+  "name": "rattle-run",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node server/pages.js",
+    "preview": "vite preview",
+    "test": "node --test \"test/*.test.js\"",
+    "add": "node checker/add.js",
+    "check": "node checker/check.js"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.5"
+  }
+}
